@@ -972,8 +972,8 @@ window.SK_BUILD = {
   version: '1.0.0-rc1',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: 'e6f0f09',
-  fingerprint: '646b70fc'
+  commit: 'be5c0bd',
+  fingerprint: 'a3817e99'
 };
 
 </script>
@@ -2143,16 +2143,31 @@ window.SK_BUILD = {
           <div class="switch"><span>تجربة الإشعار (بعد ٦٠ ثانية)</span>
             <button class="btn sm" onclick="SKNotify.testAfter(60)">جرّب الإشعار</button></div>
           <p class="muted" style="font-size:.72rem">ملف الأذان: تسجيل «The Adhan — Muslim Call to Prayer» من ويكيميديا كومنز بترخيص CC0 (ملك عام)، يجوز استخدامه تجاريًا بلا قيود.</p>
-          <div class="switch"><span>تنبيهات الصلاة</span>
+          ${(() => {
+            const N = window.SKNative;
+            if (N && N.available()) {
+              const st = N.canNotify();
+              const on = !!store.get('nativeAlarms');
+              const granted = st.permission === 'granted';
+              const label = on && granted ? 'مفعّلة' : (granted ? 'تفعيل' : 'سماح');
+              const warn = [];
+              if (on && granted && st.exact === false) warn.push(`<p class="muted" style="font-size:.76rem;margin-top:.5rem">التنبيهات مضبوطة، لكن «المنبهات الدقيقة» مغلقة في النظام فقد تتأخر دقائق. <button class="btn sm" onclick="SKNative.openExact()">فتح الإعدادات</button></p>`);
+              if (st.permission === 'denied') warn.push(`<p class="muted" style="font-size:.76rem;margin-top:.5rem">الإشعارات مرفوضة لهذا التطبيق. <button class="btn sm" onclick="SKNative.openSettings()">فتح إعدادات الإشعارات</button></p>`);
+              return `<div class="switch"><span>تنبيهات الصلاة (تعمل والتطبيق مغلق)</span>
+                <button class="btn sm" onclick="SKNative.${on ? 'cancelAll' : 'enable'}()">${label}</button></div>
+                <p class="muted" style="font-size:.76rem">يُجدول أسبوع كامل من المواقيت على الجهاز، بلا إنترنت.</p>${warn.join('')}`;
+            }
+            return `<div class="switch"><span>تنبيهات الصلاة</span>
             <button class="btn sm" onclick="SKP.notify()">${('Notification' in window) && Notification.permission === 'granted' ? 'مفعّلة' : 'تفعيل'}</button></div>
-          <p class="muted" style="font-size:.76rem">التنبيهات تصل والتطبيق مفتوح أو في الخلفية القريبة؛ نظام التشغيل قد يوقفها عند إغلاق التطبيق تمامًا. المواقيت تعمل دائمًا بلا إنترنت.</p>
+          <p class="muted" style="font-size:.76rem">التنبيهات تصل والتطبيق مفتوح أو في الخلفية القريبة؛ نظام التشغيل قد يوقفها عند إغلاق التطبيق تمامًا. المواقيت تعمل دائمًا بلا إنترنت.</p>`;
+          })()}
         </div></div>
       <div class="section"><h2>المناسبات الهجرية <span class="line"></span></h2>
         <div class="card"><small class="muted">تقويم هجري حسابي؛ قد يختلف يومًا عن الرؤية المحلية.</small>
           ${(() => { const oc = P.occasions(now); return oc.length ? oc.map(o => `<span class="pill warn">${esc(o.name)}</span>`).join(' ') : '<p class="muted">لا مناسبة اليوم.</p>'; })()}
         </div></div>`;
   };
-  prayerView.after = () => { if (window.SKP) window.SKP.startTick(); };
+  prayerView.after = () => { if (window.SKP) window.SKP.startTick(); if (window.SKNative) window.SKNative.refresh(); };
   route('prayer', prayerView);
 
   window.SKP = {
@@ -2203,6 +2218,7 @@ window.SK_BUILD = {
       this._iv = setInterval(paint, 1000);
     },
     async notify() {
+      if (window.SKNative && window.SKNative.available()) return window.SKNative.enable();
       if (!('Notification' in window)) return toast('المتصفح لا يدعم التنبيهات');
       const p = await Notification.requestPermission();
       if (p !== 'granted') return toast('لم يُسمح بالتنبيهات');
@@ -2960,6 +2976,82 @@ window.SK_BUILD = {
     }
   };
   window.SKNotify = SKNotify;
+
+  // ---- جسر أندرويد: تنبيهات المواقيت داخل الـAPK ----
+  const SKNative = {
+    bridge() { const b = window.SakinahNative; return (b && typeof b === 'object') ? b : null; },
+    available() { return !!this.bridge(); },
+    call(name, arg) {
+      const b = this.bridge(); if (!b || typeof b[name] !== 'function') return null;
+      try {
+        const raw = arg === undefined ? b[name]() : b[name](arg);
+        return raw ? JSON.parse(String(raw)) : {};
+      } catch (e) { return { ok: false, error: String((e && e.message) || e) }; }
+    },
+    canNotify() { return this.call('canNotify') || {}; },
+    buildWeek() {
+      const P = window.SK_PRAYER; if (!P) return null;
+      const KEYS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+      const now = new Date(), items = [];
+      const city = store.get('city') || '';
+      for (let d = 0; d < 7; d++) {
+        const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d);
+        const t = P.compute(day, store.get('lat'), store.get('lng'), store.get('tzId') || 'Africa/Cairo', { method: store.get('method'), madhab: store.get('madhab'), offsets: store.get('offsets', {}) });
+        if (!t || t.error) continue;
+        const y = day.getFullYear(), mo = day.getMonth(), dd = day.getDate();
+        const iso = y + '-' + String(mo + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+        const base = new Date(y, mo, dd, 0, 0, 0).getTime();
+        KEYS.forEach(k => {
+          const at = base + t[k] * 60000;
+          if (at <= Date.now() + 60000) return;
+          items.push({ id: k + '-' + iso, at: at, name: P.NAMES[k], title: 'حان وقت صلاة ' + P.NAMES[k], body: (city ? city + ' · ' : '') + (f => f.text + ' ' + f.suffix)(P.fmt(t[k])), sound: store.get('adhan') ? 'adhan' : 'silent' });
+        });
+      }
+      return { version: 1, city: city, route: '#/prayer', items: items };
+    },
+    schedule() {
+      if (!this.available()) return null;
+      const payload = this.buildWeek();
+      if (!payload || !payload.items.length) return { ok: false, error: 'no-items' };
+      const res = this.call('schedule', JSON.stringify(payload)) || {};
+      if (res.ok) store.set('nativeAlarms', true);
+      this._last = res;
+      return res;
+    },
+    cancelAll() {
+      const res = this.call('cancelAll') || {};
+      store.set('nativeAlarms', false);
+      return res;
+    },
+    refresh() { if (this.available() && store.get('nativeAlarms')) this.schedule(); },
+    enable() {
+      const st = this.canNotify();
+      if (st.supported === false) { toast('التنبيهات غير مدعومة على هذا الجهاز'); return; }
+      if (st.permission !== 'granted') { this.call('requestPermission'); toast('اسمح بالإشعارات من الرسالة التي ستظهر'); return; }
+      const r = this.schedule();
+      if (r && r.ok) toast('تم تفعيل تنبيهات المواقيت لسبعة أيام');
+      else toast('تعذر تفعيل التنبيهات' + (r && r.error ? ': ' + r.error : ''));
+      try { window.SK.render(); } catch (e) { }
+    },
+    openExact() { this.call('openExactAlarmSettings'); },
+    openSettings() { this.call('openNotificationSettings'); }
+  };
+  window.SKNative = SKNative;
+  // الـnative يستبدل الكائن عند التحميل، فنعيد تثبيت معالج التصريح
+  try {
+    let _evt = Object.assign({}, window.SakinahNativeEvent || {});
+    const handler = p => {
+      _evt.permission = p; _evt.available = true;
+      try { if (p === 'granted') SKNative.schedule(); } catch (e) { }
+      try { window.SK.render(); } catch (e) { }
+    };
+    _evt.onPermission = handler;
+    Object.defineProperty(window, 'SakinahNativeEvent', {
+      configurable: true,
+      get() { return _evt; },
+      set(v) { _evt = Object.assign({}, v || {}, { onPermission: handler }); }
+    });
+  } catch (e) { }
 
   // ---- صوت الأذان (ملف CC0 من ويكيميديا كومنز) ----
   const SKAdhan = {
