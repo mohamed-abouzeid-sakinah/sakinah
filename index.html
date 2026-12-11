@@ -1021,6 +1021,11 @@ body.sk-audio-route .sk-foot { display: none; }
   scrollbar-width: none;
 }
 .sk-audio-body::-webkit-scrollbar { width: 0; height: 0; }
+/* تلاشي خفيف على الحرف العلوي أثناء التمرير حتى لا يبان الكارت المقطوع مقصوصًا */
+.sk-audio-body.is-scrolled {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, #000 24px);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, #000 24px);
+}
 .sk-player-inline.idle .sk-player-art { opacity: .10; }
 .sk-player-inline.idle .sk-player-title { font-size: .95rem; color: #cbbf9e; font-family: inherit; margin: .35rem 0 .2rem; }
 .sk-player-inline.idle .sk-player-seek,
@@ -1171,11 +1176,11 @@ body.sk-audio-route .sk-foot { display: none; }
     <script>
 /* ختم البناء — يُولَّد آلياً بواسطة tools/stamp-build.mjs */
 window.SK_BUILD = {
-  version: '1.1.9',
+  version: '1.2.0',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: '01cec30',
-  fingerprint: '7e6b4bc7'
+  commit: '3596a35',
+  fingerprint: 'f3a2433a'
 };
 
 </script>
@@ -3570,7 +3575,16 @@ window.SK_BUILD = {
   };
 
   const audioRoute = async () => page();
-  audioRoute.after = () => { bound = false; bindCard(); layout(); paintUi(); };
+  audioRoute.after = () => {
+    bound = false; bindCard(); layout(); paintUi();
+    const sc = document.getElementById('sk-audio-body');
+    if (sc && !sc.dataset.skFade) {
+      sc.dataset.skFade = '1';
+      sc.addEventListener('scroll', () => {
+        sc.classList.toggle('is-scrolled', sc.scrollTop > 2);
+      }, { passive: true });
+    }
+  };
   route('audio', audioRoute);
 })();
 
