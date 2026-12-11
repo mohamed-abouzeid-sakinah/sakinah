@@ -734,8 +734,8 @@ window.SK_BUILD = {
   version: '1.0.0-rc1',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: '631ffaf',
-  fingerprint: '910fcaca'
+  commit: 'f01ca9a',
+  fingerprint: '2c08bc78'
 };
 
 </script>
@@ -2178,7 +2178,7 @@ window.SK_BUILD = {
   const buildCard = () => {
     const b = window.SK_BUILD || {};
     return `<div class="card" id="buildStamp">
-      <div class="row between"><b>نسخة الاختبار</b><span class="pill ok">الإصدار ${esc(b.version || '—')}</span></div>
+      <div class="row between"><b>نسخة الاختبار</b><span class="pill ok">الإصدار <span dir="ltr" style="unicode-bidi:isolate">${esc(b.version || '—')}</span></span></div>
       <table class="table" style="margin-top:.5rem">
         <tr><th>رقم الإصدار</th><td dir="ltr" style="unicode-bidi:isolate">${esc(b.version || '—')}</td></tr>
         <tr><th>تاريخ البناء</th><td>${esc(b.dateAr || '—')} <span class="muted" dir="ltr" style="unicode-bidi:isolate">(${esc(b.date || '')})</span></td></tr>
