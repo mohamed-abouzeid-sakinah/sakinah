@@ -994,13 +994,33 @@ button.iconbtn.playbtn { min-width: 0; }
 }
 .sk-player-in { position: relative; z-index: 1; padding: .6rem .75rem .55rem; }
 
-/* البطاقة داخل صفحة التلاوات: ملتصقة تحت الهيدر */
+/* صفحة التلاوات: الهيدر والبطاقة منطقة ثابتة فوق، وقائمة السور تتمرر في مساحة تحتها فقط */
+body.sk-audio-route { overflow: hidden; }
+body.sk-audio-route .sk-foot { display: none; }
 .sk-player-inline {
-  position: sticky;
-  top: var(--sk-appbar-h, 58px);
-  margin: 0 0 .9rem;
+  position: fixed;
+  top: calc(var(--sk-appbar-h, 58px) + 10px);
+  left: 0; right: 0;
+  width: min(calc(100% - 32px), 688px);
+  margin-inline: auto;
+  margin-bottom: 0;
   border-radius: 20px;
 }
+.sk-audio-body {
+  position: fixed;
+  top: calc(var(--sk-appbar-h, 58px) + var(--sk-card-h, 110px) + 22px);
+  bottom: var(--sk-nav-h, 84px);
+  left: 0; right: 0;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 0 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: none;
+}
+.sk-audio-body::-webkit-scrollbar { width: 0; height: 0; }
 .sk-player-inline.idle .sk-player-art { opacity: .10; }
 .sk-player-inline.idle .sk-player-title { font-size: .95rem; color: #cbbf9e; font-family: inherit; margin: .35rem 0 .2rem; }
 .sk-player-inline.idle .sk-player-seek,
@@ -1072,10 +1092,8 @@ button.iconbtn.playbtn { min-width: 0; }
 
 .sk-player-credit { display: block; text-align: center; font-size: .58rem; color: #b9b09a; margin-top: .4rem; letter-spacing: .01em; }
 
-body.sk-audio-on #view { padding-bottom: 0; }
-
 @media (max-width: 360px) {
-  .sk-player { inset-inline: .55rem; border-radius: 20px; }
+  .sk-player { border-radius: 20px; }
   .sk-player-in { padding: .5rem .6rem .45rem; }
   .sk-player-title { font-size: 1.15rem; margin: .2rem 0 0; }
   .sk-player-ctl { gap: .32rem; margin-top: .25rem; }
@@ -1156,8 +1174,8 @@ window.SK_BUILD = {
   version: '1.1.9',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: '31c75b0',
-  fingerprint: '574fb72a'
+  commit: '01cec30',
+  fingerprint: '7e6b4bc7'
 };
 
 </script>
@@ -1521,6 +1539,7 @@ window.SK_BUILD = {
     state.route = { parts, query };
     const main = document.getElementById('view');
     const key = parts[0] || 'home';
+    document.body.classList.toggle('sk-audio-route', key === 'audio');
     const handler = routes[key] || routes.home;
     try {
       main.innerHTML = '<div class="section"><div class="skel" style="height:2.2rem"></div><div style="height:.6rem"></div><div class="skel"></div></div>';
@@ -3293,6 +3312,24 @@ window.SK_BUILD = {
     return `<div id="sk-audiobar" class="sk-player sk-player-inline${playing ? '' : ' idle'}">${CARD_HTML()}</div>`;
   }
 
+  // يقيس ارتفاع الهيدر والبطاقة وشريط التنقل حتى تتمرر قائمة السور في مساحة تحتها فقط
+  function layout() {
+    try {
+      const root = document.documentElement;
+      const ab = document.querySelector('.appbar');
+      const c = document.getElementById('sk-audiobar');
+      const nav = document.querySelector('.bottomnav');
+      if (ab) root.style.setProperty('--sk-appbar-h', Math.round(ab.getBoundingClientRect().height) + 'px');
+      if (c) root.style.setProperty('--sk-card-h', Math.round(c.getBoundingClientRect().height) + 'px');
+      if (nav) root.style.setProperty('--sk-nav-h', Math.round(nav.getBoundingClientRect().height) + 'px');
+    } catch (e) { }
+  }
+  if (!window.__skAudioLayout) {
+    window.__skAudioLayout = true;
+    addEventListener('resize', () => layout());
+    addEventListener('orientationchange', () => setTimeout(layout, 250));
+  }
+
   let bound = false;
   function bindCard() {
     const b = document.getElementById('sk-audiobar');
@@ -3370,6 +3407,7 @@ window.SK_BUILD = {
         tog.setAttribute('aria-label', tog.title);
       }
     }
+    layout();
     const paused2 = !!(player && player.paused);
     document.querySelectorAll('[data-skplay]').forEach(el => {
       const isOn = on && playing.n === +el.dataset.skplay;
@@ -3450,7 +3488,7 @@ window.SK_BUILD = {
         </span></div>`;
     }).join('');
 
-    return `${cardBlock()}<div class="section"><h1>التلاوات</h1>
+    return `${cardBlock()}<div class="sk-audio-body" id="sk-audio-body"><div class="section"><h1>التلاوات</h1>
         <small class="muted">١١٤ سورة — بثّ فوري، وتنزيل بطلبك للاستماع دون إنترنت.</small></div>
       <div class="card">
         <div class="row between" style="align-items:center">
@@ -3467,7 +3505,7 @@ window.SK_BUILD = {
       </div>
       <div class="section"><h2>السور <span class="line"></span></h2>
         <div class="list">${grid}</div></div>
-      <div class="sk-credit-line">التلاوات من <a href="${RECITER.sourceUrl}" target="_blank" rel="noopener">Quran Foundation / QuranicAudio</a> — القارئ: ${esc(RECITER.name)}</div>`;
+      <div class="sk-credit-line">التلاوات من <a href="${RECITER.sourceUrl}" target="_blank" rel="noopener">Quran Foundation / QuranicAudio</a> — القارئ: ${esc(RECITER.name)}</div></div>`;
   }
 
   window.SKAudio = {
@@ -3532,7 +3570,7 @@ window.SK_BUILD = {
   };
 
   const audioRoute = async () => page();
-  audioRoute.after = () => { bound = false; bindCard(); paintUi(); };
+  audioRoute.after = () => { bound = false; bindCard(); layout(); paintUi(); };
   route('audio', audioRoute);
 })();
 
