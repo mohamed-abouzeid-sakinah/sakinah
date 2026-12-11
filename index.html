@@ -910,6 +910,70 @@ html[data-theme='dark'] .ic3d { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); 
   .appbar .brandmark { width: 32px; height: 32px; }
 }
 
+/* ---------- شرائط تبويب المصحف: موسّطة بمسافات متساوية ---------- */
+.qtabs {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: .45rem;
+  margin: 1.05rem 1rem .95rem;
+  padding: 0;
+  overflow: visible;
+}
+.qtabs .btn { flex: 0 0 auto; }
+@media (max-width: 380px) {
+  .qtabs { gap: .3rem; margin: 1rem .75rem .9rem; }
+  .qtabs .btn { padding-inline: .5rem; font-size: .74rem; }
+}
+@media (max-width: 340px) {
+  /* على 320px الأربعة لا تدخل في سطر واحد: شبكة 2×2 موسّطة بدل 3+1 */
+  .qtabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: .3rem; margin-inline: .6rem; }
+  .qtabs .btn { padding-inline: .42rem; font-size: .72rem; width: 100%; justify-content: center; }
+}
+
+/* ---------- أزرار تشغيل التلاوة داخل المصحف ---------- */
+.qitem { gap: .5rem; }
+.qitem .body { text-decoration: none; color: inherit; }
+.playbtn { min-width: 84px; }
+.playbtn.playing { background: var(--emerald); color: var(--ivory); border-color: transparent; }
+button.iconbtn.playbtn { min-width: 0; }
+
+/* ---------- المشغّل المصغّر ---------- */
+.sk-audiobar {
+  position: fixed; inset-inline: .7rem;
+  bottom: calc(var(--sk-nav-h, 74px) + 10px);
+  z-index: 44;
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(8, 40, 32, .18);
+  padding: .55rem .75rem .5rem;
+}
+.sk-audiobar-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.sk-audiobar-title { font-weight: 600; font-size: var(--fs-sm); }
+.sk-audiobar-prog { height: 4px; margin: .4rem 0 .35rem; background: color-mix(in srgb, var(--gold) 22%, transparent); border-radius: 99px; overflow: hidden; }
+.sk-audiobar-prog i { display: block; height: 100%; width: 0; background: var(--emerald); transition: width .25s linear; }
+.sk-audiobar-credit { display: block; font-size: .6rem; color: var(--muted); line-height: 1.35; }
+body.sk-audio-on #view { padding-bottom: 104px; }
+
+/* ---------- شريط سفلي بستة عناصر: مقاسات تناسب 320px ---------- */
+.bottomnav a { font-size: .62rem; padding-inline: 0; }
+.bottomnav a > span:last-child { white-space: nowrap; }
+@media (max-width: 380px) {
+  .bottomnav { padding: .3rem .18rem calc(.3rem + env(safe-area-inset-bottom)); }
+  .bottomnav a { font-size: .56rem; min-height: 48px; gap: .1rem; }
+  .bottomnav a .icwrap { width: 24px; height: 24px; }
+  .bottomnav a .icph svg, .bottomnav a svg.i { width: 19px; height: 19px; }
+}
+@media (max-width: 340px) {
+  .bottomnav a { font-size: .52rem; }
+  .bottomnav a .icwrap { width: 22px; height: 22px; }
+}
+
+/* ---------- أزرار المشغّل ---------- */
+.sk-audiobar-ctl { display: flex; align-items: center; gap: .3rem; flex: none; }
+.sk-audiobar-ctl .btn { min-width: 36px; padding-inline: .45rem; }
+.qitem-btns { display: flex; gap: .3rem; flex: none; }
+.qitem-btns .btn { min-width: 38px; padding-inline: .4rem; }
+
 </style>
   
 <link rel="manifest" href="manifest.webmanifest">
@@ -923,6 +987,7 @@ html[data-theme='dark'] .ic3d { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); 
   <symbol id="i-hadith" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 16.5h15"/><path d="M9 7.5h6"/></symbol>
   <symbol id="i-dua" viewBox="0 0 24 24"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V12"/><path d="M10 12V5a1.5 1.5 0 0 1 3 0v7"/><path d="M13 12V6a1.5 1.5 0 0 1 3 0v8"/><path d="M16 10.5c0-1 .6-1.5 1.5-1.5S19 9.6 19 11c0 4-2.5 9-7 9s-7-3.5-7-8"/></symbol>
   <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M12 3c2.5 2.2 4 3.7 4 5.5S14.5 12 12 12 8 10.3 8 8.5 9.5 5.2 12 3z"/><path d="M5 21v-5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5"/><path d="M10 21v-4h4v4"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3L12 6v12L7 14.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.7a7.5 7.5 0 0 1 0 10.6"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></symbol>
@@ -960,6 +1025,7 @@ html[data-theme='dark'] .ic3d { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); 
 <nav class="bottomnav">
   <a href="#/home" data-route="home"><span class="icwrap icph"><svg class="i"><use href="#i-home"/></svg></span><span>الرئيسية</span></a>
   <a href="#/quran" data-route="quran"><span class="icwrap"><img class="ic3d" src="assets/icons3d/quran-96.png" srcset="assets/icons3d/quran-96.png 96w, assets/icons3d/quran-192.png 192w" width="96" height="96" alt="" decoding="async"></span><span>المصحف</span></a>
+  <a href="#/audio" data-route="audio"><span class="icwrap icph"><svg class="i"><use href="#i-speaker"/></svg></span><span>التلاوات</span></a>
   <a href="#/hadith" data-route="hadith"><span class="icwrap"><img class="ic3d" src="assets/icons3d/hadith-96.png" srcset="assets/icons3d/hadith-96.png 96w, assets/icons3d/hadith-192.png 192w" width="96" height="96" alt="" decoding="async"></span><span>الحديث</span></a>
   <a href="#/adhkar" data-route="adhkar"><span class="icwrap"><img class="ic3d" src="assets/icons3d/adhkar-96.png" srcset="assets/icons3d/adhkar-96.png 96w, assets/icons3d/adhkar-192.png 192w" width="96" height="96" alt="" decoding="async"></span><span>الأذكار</span></a>
   <a href="#/prayer" data-route="prayer"><span class="icwrap"><img class="ic3d" src="assets/icons3d/prayer-96.png" srcset="assets/icons3d/prayer-96.png 96w, assets/icons3d/prayer-192.png 192w" width="96" height="96" alt="" decoding="async"></span><span>الصلاة</span></a>
@@ -974,11 +1040,11 @@ html[data-theme='dark'] .ic3d { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); 
     <script>
 /* ختم البناء — يُولَّد آلياً بواسطة tools/stamp-build.mjs */
 window.SK_BUILD = {
-  version: '1.1.6',
+  version: '1.1.7',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: '4c147aa',
-  fingerprint: 'fb401723'
+  commit: '9cf19fd',
+  fingerprint: '737a02d9'
 };
 
 </script>
@@ -1533,7 +1599,7 @@ window.SK_BUILD = {
         <input type="search" name="q" placeholder="ابحث باسم السورة أو رقمها" value="${esc(filter)}">
         <button class="btn primary sm" type="submit">بحث</button>
       </form>
-      <div class="tabs">
+      <div class="tabs qtabs">
         <a class="btn sm ${tab === 'sura' ? 'active' : ''}" href="#/quran?tab=sura">السور</a>
         <a class="btn sm ${tab === 'juz' ? 'active' : ''}" href="#/quran?tab=juz">الأجزاء</a>
         <a class="btn sm ${tab === 'page' ? 'active' : ''}" href="#/quran?tab=page">الصفحات</a>
@@ -3059,13 +3125,114 @@ window.SK_BUILD = {
   }
 
   let player = null;
-  let playing = null;
+  let playing = null;      // { n }
   let busy = false;
   let stopFlag = false;
-  let prog = null; // {n, done, total, bytes, totalBytes, allBytes}
+  let prog = null;         // {n, done, total, bytes, totalBytes, allBytes}
+  let suras = null;
+  let bar = null;
+
+  async function suraName(n) {
+    if (!suras) { try { suras = (await loadJSON('data/quran.json')).suras; } catch (e) { suras = []; } }
+    const s = suras.find(x => x.i === +n);
+    return s ? s.name.replace(/^سورة\s*/, '') : 'السورة ' + n;
+  }
+
+  function navHeight() {
+    const nav = document.querySelector('.bottomnav');
+    const h = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
+    return h > 40 ? h : 74;
+  }
+
+  function ensureBar() {
+    if (bar && document.body.contains(bar)) return bar;
+    bar = document.createElement('div');
+    bar.id = 'sk-audiobar';
+    bar.className = 'sk-audiobar';
+    bar.hidden = true;
+    bar.innerHTML = `<div class="sk-audiobar-top">
+        <span class="sk-audiobar-title" id="sk-audiobar-title"></span>
+        <span class="sk-audiobar-ctl">
+          <button class="btn sm" type="button" id="sk-audiobar-prev" title="السورة السابقة" aria-label="السورة السابقة">⏮</button>
+          <button class="btn sm primary" type="button" id="sk-audiobar-toggle" title="إيقاف مؤقت" aria-label="إيقاف مؤقت">⏸</button>
+          <button class="btn sm" type="button" id="sk-audiobar-next" title="السورة التالية" aria-label="السورة التالية">⏭</button>
+          <button class="btn sm" type="button" id="sk-audiobar-dl" title="تنزيل هذه السورة" aria-label="تنزيل هذه السورة" hidden>⬇</button>
+        </span>
+      </div>
+      <div class="sk-audiobar-prog"><i id="sk-audiobar-prog"></i></div>
+      <small class="sk-audiobar-credit">Quran data provided by Quran Foundation · القارئ: ${esc(RECITER.name)}</small>`;
+    document.body.appendChild(bar);
+    bar.querySelector('#sk-audiobar-toggle').addEventListener('click', () => toggle());
+    bar.querySelector('#sk-audiobar-prev').addEventListener('click', () => { if (playing && playing.n > 1) play(playing.n - 1); });
+    bar.querySelector('#sk-audiobar-next').addEventListener('click', () => { if (playing && playing.n < 114) play(playing.n + 1); });
+    bar.querySelector('#sk-audiobar-dl').addEventListener('click', async () => {
+      const n = playing && playing.n;
+      if (!n) return;
+      const btn = bar.querySelector('#sk-audiobar-dl');
+      btn.disabled = true; btn.textContent = 'جارٍ التنزيل…';
+      await window.SKAudio.get(n);
+      btn.disabled = false; btn.textContent = 'تنزيل';
+      paintUi();
+    });
+    return bar;
+  }
+
+  function paintProgress() {
+    if (!bar) return;
+    const i = bar.querySelector('#sk-audiobar-prog');
+    if (!i || !player) return;
+    const d = isFinite(player.duration) ? player.duration : 0;
+    i.style.width = d ? Math.round(player.currentTime / d * 100) + '%' : '0%';
+  }
+
+  // يضبط كل أزرار التشغيل في الشاشة الحالية + الشريط المصغّر
+  async function paintUi() {
+    const b = ensureBar();
+    const on = !!(playing && playing.n);
+    document.body.classList.toggle('sk-audio-on', on);
+    b.hidden = !on;
+    if (on) {
+      b.style.setProperty('--sk-nav-h', navHeight() + 'px');
+      b.querySelector('#sk-audiobar-title').textContent = 'سورة ' + await suraName(playing.n);
+      paintProgress();
+      let cached = false;
+      try { const c = await openCache(); cached = !!(c && await c.match(urlOf(playing.n))); } catch (e) { }
+      const dl = b.querySelector('#sk-audiobar-dl');
+      if (dl) { dl.hidden = cached; }
+    }
+    const paused = !!(player && player.paused);
+    const tog = b.querySelector('#sk-audiobar-toggle');
+    if (tog) {
+      tog.textContent = paused ? '▶' : '⏸';
+      tog.title = paused ? 'متابعة' : 'إيقاف مؤقت';
+      tog.setAttribute('aria-label', tog.title);
+    }
+    document.querySelectorAll('[data-skplay]').forEach(el => {
+      const isOn = on && playing.n === +el.dataset.skplay;
+      el.classList.toggle('playing', isOn);
+      el.textContent = isOn ? (paused ? '▶' : '⏸') : '▶';
+      el.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    });
+  }
+
+  function stop() {
+    try { if (player) player.pause(); } catch (e) { }
+    playing = null;
+    paintUi();
+  }
+
+  async function toggle() {
+    if (!player || !playing) return;
+    try {
+      if (player.paused) { await player.play(); } else { player.pause(); }
+    } catch (e) { }
+    paintUi();
+  }
 
   async function play(n) {
+    n = +n;
     try {
+      if (playing && playing.n === n) { stop(); return; }
       const c = await openCache();
       const u = urlOf(n);
       const hit = c && await c.match(u);
@@ -3077,14 +3244,27 @@ window.SK_BUILD = {
         player.id = 'sk-audio-player';
         player.setAttribute('playsinline', '');
         player.style.display = 'none';
+        player.addEventListener('timeupdate', paintProgress);
+        player.addEventListener('ended', () => {
+          const n = playing && playing.n;
+          if (n && n < 114) { play(n + 1); } else { playing = null; paintUi(); }
+        });
+        player.addEventListener('error', () => { playing = null; paintUi(); toast('تعذر تشغيل التلاوة'); });
         document.body.appendChild(player);
       }
-      if (playing && playing.n === n) { player.pause(); playing = null; render(); return; }
       player.src = src;
       await player.play();
       playing = { n };
-      render();
-    } catch (e) { toast('تعذر تشغيل التلاوة'); }
+      try {
+        if ('mediaSession' in navigator && typeof window.MediaMetadata === 'function') {
+          navigator.mediaSession.metadata = new window.MediaMetadata({
+            title: 'سورة ' + await suraName(n), artist: RECITER.name, album: 'Quran Foundation'
+          });
+          navigator.mediaSession.playbackState = 'playing';
+        }
+      } catch (e) { }
+      paintUi();
+    } catch (e) { toast('تعذر تشغيل التلاوة — تحقق من الاتصال'); }
   }
 
   async function page() {
@@ -3095,19 +3275,19 @@ window.SK_BUILD = {
     const grid = suras.map(s => {
       const have = st.have[s.i];
       const pct = prog && prog.n === s.i && prog.totalBytes ? Math.round(prog.bytes / prog.totalBytes * 100) : null;
-      return `<div class="item" style="gap:.5rem">
+      return `<div class="item qitem">
         <span class="num">${ar(s.i)}</span>
         <span class="body"><b>${esc(s.name.replace(/^سورة\s*/, ''))}</b>
-          <small>${have ? 'منزّلة على جهازك' : (pct !== null ? 'جارٍ التنزيل ' + ar(pct) + '%' : 'غير منزّلة')}</small></span>
-        <span style="display:flex;gap:.35rem">
-          <button class="btn sm" onclick="SKAudio.play(${s.i})">${playing && playing.n === s.i ? 'إيقاف' : 'تشغيل'}</button>
-          ${have ? `<button class="btn sm" onclick="SKAudio.del(${s.i})">حذف</button>`
-            : (pct !== null ? '' : `<button class="btn sm primary" onclick="SKAudio.get(${s.i})">تنزيل</button>`)}
+          <small>${ar(s.ayas)} آية · ${have ? 'منزّلة على جهازك' : (pct !== null ? 'جارٍ التنزيل ' + ar(pct) + '%' : 'بثّ من الشبكة')}</small></span>
+        <span class="qitem-btns">
+          <button class="btn sm playbtn" data-skplay="${s.i}" aria-pressed="false" aria-label="تشغيل سورة ${esc(s.name)}" onclick="SKAudio.play(${s.i})">▶</button>
+          ${have ? `<button class="btn sm" title="حذف من الجهاز" aria-label="حذف من الجهاز" onclick="SKAudio.del(${s.i})">✕</button>`
+            : (pct !== null ? '' : `<button class="btn sm" title="تنزيل للاستماع دون إنترنت" aria-label="تنزيل" onclick="SKAudio.get(${s.i})">⬇</button>`)}
         </span></div>`;
     }).join('');
 
     return `<div class="section"><h1>التلاوات</h1>
-        <small class="muted">بصوت ${esc(RECITER.name)} — بجودة ١٢٨ كيلوبت، تُبَثّ من خوادم Quran Foundation وتُنزَّل بطلبك للاستماع دون إنترنت.</small></div>
+        <small class="muted">بصوت ${esc(RECITER.name)} — ١١٤ سورة، تُبَثّ من خوادم Quran Foundation وتُنزَّل بطلبك للاستماع دون إنترنت.</small></div>
       <div class="notice" style="font-size:.8rem">
         <b>المصدر والترخيص:</b> التسجيلات من <a href="${RECITER.sourceUrl}" target="_blank" rel="noopener">QuranicAudio — Quran Foundation</a>.
         مسموح استخدامها داخل التطبيق مع ذكر المصدر والقارئ، وتُحفظ في مساحة التطبيق الخاصة بلا أي تصدير.
@@ -3185,10 +3365,15 @@ window.SK_BUILD = {
       toast('حُذفت كل التلاوات المنزّلة');
       await render();
     },
-    play(n) { return play(n); }
+    play(n) { return play(n); },
+    stop,
+    sync: paintUi,
+    nowPlaying() { return playing ? playing.n : null; }
   };
 
-  route('audio', page);
+  const audioRoute = async () => page();
+  audioRoute.after = () => { paintUi(); };
+  route('audio', audioRoute);
 })();
 
 </script>
