@@ -319,6 +319,104 @@ svg.i { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -0
 .bottomnav a svg.i { width: 1.25rem; height: 1.25rem; }
 .iconbtn svg.i { width: 1.1rem; height: 1.1rem; }
 
+/* ---------- mushaf: قراءة متصلة (بدون بطاقة لكل آية) ---------- */
+.mushaf {
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.05rem 1.5rem;
+  margin: 0 0 1rem;
+}
+.mflow {
+  font-family: var(--quran-font);
+  font-size: var(--quran-size);
+  line-height: var(--quran-line);
+  color: var(--ink);
+  text-align: right;
+  word-spacing: normal;
+  font-variant-ligatures: common-ligatures contextual;
+  font-kerning: normal;
+}
+#qtext .ayah {
+  display: inline;
+  padding: .04em .1em;
+  margin-inline-end: .12em;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+#qtext .ayah.hl { background: rgba(201, 162, 39, .13); }
+#qtext .ayah.sel {
+  background: rgba(16, 77, 56, .14);
+  box-shadow: inset 0 -2px 0 rgba(201, 162, 39, .55);
+}
+html[data-theme='dark'] #qtext .ayah.sel { background: rgba(120, 200, 165, .16); }
+html[data-theme='dark'] #qtext .ayah.hl { background: rgba(216, 180, 81, .16); }
+#qtext .ayah.sajda::after { content: ' ۩'; color: var(--gold); }
+#qtext .aya-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4em;
+  height: 1.4em;
+  padding: 0 .1em;
+  margin: 0 .2em;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(201, 162, 39, .10);
+  color: var(--gold);
+  font-family: var(--ui);
+  font-size: .42em;
+  vertical-align: .22em;
+  line-height: 1;
+}
+#qtext .ayah.has-note::before {
+  content: '•';
+  color: var(--gold);
+  font-size: .5em;
+  vertical-align: .6em;
+  margin-inline-start: .12em;
+}
+
+/* شريط عمليات الآية: يظهر عند الضغط على آية ويختفي خارجها */
+.ayamenu {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 70px);
+  margin: 0 auto;
+  width: min(94%, 520px);
+  display: flex;
+  gap: .3rem;
+  padding: .42rem;
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  border-radius: 15px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .26);
+  z-index: 45;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.ayamenu[hidden] { display: none; }
+.ayamenu.on { opacity: 1; transform: none; }
+.ayamenu button {
+  flex: 1;
+  border: 1px solid var(--gold-line);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: 11px;
+  padding: .52rem .15rem;
+  font-family: var(--ui);
+  font-size: .73rem;
+  font-weight: 500;
+}
+.ayamenu button:active { background: var(--gold-line); }
+@media (max-width: 380px) {
+  .ayamenu { width: 96%; gap: .22rem; padding: .35rem; }
+  .ayamenu button { font-size: .66rem; padding: .48rem .1rem; }
+}
+
 /* ============================================================
    SAKINAH — Design system v2 (UI/UX pass, Dec 2026)
    Layer added on top of the existing rules: no markup contract
@@ -822,8 +920,8 @@ window.SK_BUILD = {
   version: '1.0.0-rc1',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: '1eb9db5',
-  fingerprint: '4584c299'
+  commit: '77797c3',
+  fingerprint: '8484568c'
 };
 
 </script>
@@ -1397,6 +1495,7 @@ window.SK_BUILD = {
     const bm = store.get('bookmarks').some(b => b.sura === s.i);
     const notes = store.get('notes');
     const sajdaSet = new Set(q.sajda.filter(x => x.sura === s.i).map(x => x.aya));
+    // قراءة متصلة: كل الآيات في مساحة واحدة، بلا بطاقة لكل آية وبلا أزرار دائمة
     let html = '';
     for (let a = 1; a <= s.ayas; a++) {
       const raw = ayahText(q, s.i, a);
@@ -1405,15 +1504,7 @@ window.SK_BUILD = {
       const text = showBasmala ? stripBasmala(raw, q.meta.basmala) : raw;
       if (showBasmala) html += `<div class="basmala">${esc(q.meta.basmala)}</div>`;
       const note = notes[s.i + ':' + a];
-      html += `<div class="ayah ${jump === a ? 'hl' : ''} ${sajdaSet.has(a) ? 'sajda' : ''}" id="a${a}" data-a="${a}">
-        ${esc(text)} <span class="aya-num">${ar(a)}</span>
-        ${note ? `<div class="notice" style="font-family:var(--ui);font-size:.8rem">📝 ${esc(note)}</div>` : ''}
-        <div class="actions">
-          <button onclick="SKQ.act('copy',${s.i},${a})">نسخ</button>
-          <button onclick="SKQ.act('note',${s.i},${a})">ملاحظة</button>
-          <button onclick="SKQ.act('share',${s.i},${a})">مشاركة</button>
-          <button onclick="SKQ.act('tafsir',${s.i},${a})">تفسير</button>
-        </div></div>`;
+      html += `<span class="ayah${jump === a ? ' hl' : ''}${sajdaSet.has(a) ? ' sajda' : ''}${note ? ' has-note' : ''}" id="a${a}" data-a="${a}" data-sura="${s.i}" role="button" tabindex="0">${esc(text)}<span class="aya-num">${ar(a)}</span></span>`;
     }
     const prev = s.i > 1 ? `<a class="btn" href="#/quran/${s.i - 1}">‹ ${esc(suraOf(q, s.i - 1).name)}</a>` : '';
     const next = s.i < 114 ? `<a class="btn" href="#/quran/${s.i + 1}">${esc(suraOf(q, s.i + 1).name)} ›</a>` : '';
@@ -1421,6 +1512,7 @@ window.SK_BUILD = {
     const rl = store.get('readingLog', {}); const day = new Date().toISOString().slice(0, 10);
     rl[day] = (rl[day] || 0) + 1; store.set('readingLog', rl);
 
+    if (jump) setTimeout(() => { const el = document.getElementById('a' + jump); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); }, 120);
     return `<div class="section">
       <div class="row between">
         <div><h1>سورة ${esc(s.name)}</h1>
@@ -1430,8 +1522,15 @@ window.SK_BUILD = {
           <button class="iconbtn" style="background:var(--surface);color:var(--ink)" onclick="SKQ.font()" title="حجم الخط">أ</button>
         </div>
       </div></div>
-      <div class="card" style="padding:.4rem .9rem">
-        <div id="qtext" style="--quran-size:${size}px">${html}</div>
+      <div class="mushaf">
+        <div id="qtext" class="mflow" style="--quran-size:${size}px">${html}</div>
+      </div>
+      <div class="ayamenu" id="ayamenu" hidden>
+        <button data-op="tafsir">التفسير</button>
+        <button data-op="copy">نسخ</button>
+        <button data-op="share">مشاركة</button>
+        <button data-op="note">ملاحظة</button>
+        <button data-op="bookmark">علامة مرجعية</button>
       </div>
       <div class="navbtns">${prev}<a class="btn" href="#/quran">الفهرس</a>${next}</div>
       <div class="notice">النص من ${esc(q.meta.source)} — نسخ حرفي بلا تعديل. <a href="#/integrity">تحقق من السلامة</a></div>`;
@@ -1560,7 +1659,55 @@ window.SK_BUILD = {
       </div>`;
   });
 
+  // ---------- قائمة عمليات الآية (تظهر عند الضغط على آية، وتختفي خارجه أو بعد اختيار عملية) ----------
+  function hideAyaMenu() {
+    const m = document.getElementById('ayamenu');
+    if (m) { m.hidden = true; m.classList.remove('on'); }
+    document.querySelectorAll('#qtext .ayah.sel').forEach(e => { e.classList.remove('sel'); e.removeAttribute('aria-selected'); });
+  }
+  function showAyaMenu(span) {
+    const m = document.getElementById('ayamenu');
+    if (!m) return;
+    document.querySelectorAll('#qtext .ayah.sel').forEach(e => { e.classList.remove('sel'); e.removeAttribute('aria-selected'); });
+    span.classList.add('sel');
+    span.setAttribute('aria-selected', 'true');
+    m.dataset.sura = span.dataset.sura || '';
+    m.dataset.aya = span.dataset.a || '';
+    m.hidden = false;
+    m.classList.add('on');
+  }
+  if (typeof document !== 'undefined' && !window.__SKQ_AYA_BOUND) {
+    window.__SKQ_AYA_BOUND = 1;
+    document.addEventListener('click', e => {
+      const menu = document.getElementById('ayamenu');
+      if (!menu) return;
+      const btn = e.target.closest && e.target.closest('#ayamenu [data-op]');
+      if (btn) {
+        const op = btn.dataset.op, sura = +menu.dataset.sura, aya = +menu.dataset.aya;
+        hideAyaMenu();
+        if (op === 'tafsir') {
+          if (typeof window.openTafsir === 'function') window.openTafsir(sura, aya);
+          else window.SKQ.act('tafsir', sura, aya);
+        } else if (op === 'bookmark') window.SKQ.ayaBookmark(sura, aya);
+        else window.SKQ.act(op, sura, aya);
+        return;
+      }
+      const span = e.target.closest && e.target.closest('#qtext .ayah');
+      if (span) { showAyaMenu(span); return; }
+      hideAyaMenu();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hideAyaMenu(); });
+  }
+
   window.SKQ = {
+    ayaBookmark(sura, aya) {
+      const b = store.get('bookmarks');
+      const i = b.findIndex(x => x.sura === sura && x.aya === aya);
+      if (i >= 0) { b.splice(i, 1); toast('أُزيلت العلامة'); }
+      else { b.push({ sura, aya, at: new Date().toISOString() }); toast('أُضيفت علامة على الآية ' + aya); }
+      store.set('bookmarks', b); window.SK.render();
+    },
+    hideAyaMenu,
     filter(form) { go('#/quran?tab=' + (window.SK.state.route.query.get('tab') || 'sura') + '&q=' + encodeURIComponent(form.q.value)); return false; },
     bookmark(sura) {
       const b = store.get('bookmarks'); const i = b.findIndex(x => x.sura === sura);
