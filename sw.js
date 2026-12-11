@@ -1,6 +1,6 @@
 /* SAKINAH - service worker (GitHub Pages build) */
-const SHELL = 'sakinah-shell-v3';
-const PACKS = 'sakinah-packs-v3';
+const SHELL = 'sakinah-shell-v4';
+const PACKS = 'sakinah-packs-v4';
 const SHELL_FILES = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-32.png', './icons/icon-180.png', './icons/icon-192.png',
