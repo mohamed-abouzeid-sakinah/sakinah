@@ -325,8 +325,6 @@ svg.i { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -0
   border: 1px solid var(--gold-line);
   border-radius: var(--radius);
   padding: 1.15rem 1.05rem 1.5rem;
-  /* مساحة سفلية تساوي شريط التنقل + شريط العمليات، فمافيش نص يتغطى في أي حالة تمرير */
-  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8.2rem);
   margin: 0 0 1rem;
 }
 .mflow {
@@ -417,6 +415,8 @@ html[data-theme='dark'] #qtext .ayah.hl { background: rgba(216, 180, 81, .16); }
   font-weight: 500;
 }
 .ayamenu button:active { background: var(--gold-line); }
+/* مساحة سفلية في آخر شاشة القراءة تساوي شريط التنقل + شريط العمليات */
+.mushaf-end { margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 7.8rem); }
 @media (max-width: 380px) {
   .ayamenu { width: 96%; gap: .22rem; padding: .35rem; }
   .ayamenu button { font-size: .66rem; padding: .48rem .1rem; }
@@ -926,8 +926,8 @@ window.SK_BUILD = {
   version: '1.0.0-rc1',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: '695b5a1',
-  fingerprint: 'ff146d29'
+  commit: '7f83fc4',
+  fingerprint: 'f5ed69e4'
 };
 
 </script>
@@ -1539,7 +1539,7 @@ window.SK_BUILD = {
         <button data-op="bookmark">علامة مرجعية</button>
       </div>
       <div class="navbtns">${prev}<a class="btn" href="#/quran">الفهرس</a>${next}</div>
-      <div class="notice">النص من ${esc(q.meta.source)} — نسخ حرفي بلا تعديل. <a href="#/integrity">تحقق من السلامة</a></div>`;
+      <div class="notice mushaf-end">النص من ${esc(q.meta.source)} — نسخ حرفي بلا تعديل. <a href="#/integrity">تحقق من السلامة</a></div>`;
   }
 
   // ---------------- PAGE VIEW ----------------
