@@ -24,7 +24,9 @@ const SHELL_FILES = [
   './assets/icons3d/settings-96.png',
   './assets/icons3d/settings-192.png',
   './assets/icons3d/reading-96.png',
-  './assets/icons3d/reading-192.png'
+  './assets/icons3d/reading-192.png',
+  './assets/icons3d/tilawat-96.png',
+  './assets/icons3d/tilawat-192.png'
 ];
 
 self.addEventListener('install', e => {
