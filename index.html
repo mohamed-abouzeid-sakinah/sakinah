@@ -972,8 +972,8 @@ window.SK_BUILD = {
   version: '1.0.0-rc1',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: 'be5c0bd',
-  fingerprint: 'a3817e99'
+  commit: '4e630d5',
+  fingerprint: '1c8a9219'
 };
 
 </script>
@@ -2369,6 +2369,12 @@ window.SK_BUILD = {
     return `<div class="section"><h1>التنزيلات والعمل دون إنترنت</h1>
       <small class="muted">${storage || 'مساحة التخزين غير متاحة للقراءة'}</small></div>
       <div class="card"><div class="row between"><div><b>القرآن والأذكار والأسماء</b><br><small class="muted">محفوظة دائمًا للعمل دون إنترنت</small></div><span class="pill ok">جاهزة</span></div></div>
+      <div class="section"><h2>تطبيق أندرويد <span class="line"></span></h2>
+        <div class="card"><div class="row between">
+          <div><b>سكينة لأندرويد</b><br><small class="muted">الإصدار 1.1.0 · <span style="unicode-bidi:isolate">11.3 م.ب</span> · ملف <span dir="ltr" style="unicode-bidi:isolate">APK</span></small></div>
+          <a class="btn primary sm" href="download/sakinah-1.1.0.apk" download>تحميل التطبيق</a>
+        </div>
+        <p class="muted" style="font-size:.74rem">بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر.</p></div></div>
       <div class="section"><h2>كتب الحديث <span class="line"></span></h2>
         <div class="list">${rows.map(b => `<div class="item">
           <span class="body"><b>${esc(b.name)}</b><small>${ar(b.count)} حديثًا · ${(b.bytes / 1048576).toFixed(1)} م.ب</small></span>
