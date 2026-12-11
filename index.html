@@ -977,8 +977,8 @@ window.SK_BUILD = {
   version: '1.0.0-rc1',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: '4ee6cfc',
-  fingerprint: '554157f7'
+  commit: '179a31d',
+  fingerprint: '5aa227d9'
 };
 
 </script>
@@ -2103,13 +2103,14 @@ window.SK_BUILD = {
 
     return `<div class="section"><h1>مواقيت الصلاة</h1>
       <small class="muted">${esc(store.get('city'))} · <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">${(+lat).toFixed(3)}, ${(+lng).toFixed(3)}</span> · ${P.toHijri(now).text} · ${now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</small>
-      ${locSet ? '' : '<div class="notice warn" style="margin-top:.6rem">لم يُضبط موقعك بعد؛ تُعرض مواقيت القاهرة الافتراضية. اضغط «تحديد موقعي الآن» أو اختر مدينتك من القائمة لتصحيح المواقيت.</div>'}</div>
+      ${locSet ? '' : '<div class="notice warn" style="margin-top:.6rem">لم يُضبط موقعك بعد؛ تُعرض مواقيت القاهرة الافتراضية. اضغط «تحديد موقعي الآن» أو اختر مدينتك من القائمة لتصحيح المواقيت.</div>'}
+      ${(window.SKP && SKP._locFail) ? `<div class="notice bad" style="margin-top:.6rem">${SKP._locFail === 'denied' ? 'الإذن بالموقع مرفوض.' : 'تعذر تحديد موقعك تلقائيًا.'} اختار مدينتك من القائمة وستُحسب المواقيت فورًا. <button class="btn sm" style="margin-top:.45rem" onclick="SKP.cityHint()">اختار مدينتك</button></div>` : ''}</div>
       ${body}
       <div class="section"><h2>الموقع <span class="line"></span></h2>
         <div class="card">
           <button class="btn primary block" onclick="SKP.locate()">تحديد موقعي الآن (GPS)</button>
           <label class="field" style="margin-top:.7rem"><span>المدينة</span>
-            <select onchange="SKP.pickCity(this.value)">
+            <select id="cityPick" onchange="SKP.pickCity(this.value)">
               <option value="">— اختر مدينتك —</option>
               ${cityOptions}
             </select></label>
@@ -2146,8 +2147,13 @@ window.SK_BUILD = {
             <button class="btn sm" onclick="SKAdhan.toggle()">${store.get('adhan') ? 'مفعّل' : 'مغلق'}</button></div>
           <div class="switch"><span>تجربة الصوت (لا تفعّل المفتاح الدائم)</span>
             <button class="btn sm" onclick="SKAdhan.play(null)">جرّب صوت الأذان</button></div>
-          <div class="switch"><span>تجربة الإشعار (بعد ٦٠ ثانية)</span>
-            <button class="btn sm" onclick="SKNotify.testAfter(60)">جرّب الإشعار</button></div>
+          ${(() => {
+            const N = window.SKNative;
+            if (N && N.available()) return `<div class="switch"><span>تجربة الإشعار (بعد ٥ ثوانٍ)</span>
+              <button class="btn sm" onclick="SKNotify.testNative(5)">جرّب الإشعار</button></div>`;
+            return `<div class="switch"><span>تجربة الإشعار</span>
+              <span class="muted" style="font-size:.74rem;text-align:center">متاحة داخل تطبيق أندرويد</span></div>`;
+          })()}
           <p class="muted" style="font-size:.72rem">ملف الأذان: تسجيل «The Adhan — Muslim Call to Prayer» من ويكيميديا كومنز بترخيص CC0 (ملك عام)، يجوز استخدامه تجاريًا بلا قيود.</p>
           ${(() => {
             const N = window.SKNative;
@@ -2195,8 +2201,25 @@ window.SK_BUILD = {
       store.set('locSet', true); store.set('cityId', ''); store.set('city', 'إحداثيات يدوية');
       window.SK.render();
     },
+    cityHint() {
+      const el = document.getElementById('cityPick');
+      if (!el) { location.hash = '#/prayer'; return; }
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (e) { } }, 300);
+    },
     locate() {
-      if (!navigator.geolocation) return toast('جهازك لا يدعم تحديد الموقع');
+      const fail = code => {
+        this._locFail = code === 1 ? 'denied' : 'failed';
+        const msg = code === 1
+          ? 'الإذن بالموقع مرفوض. اختار مدينتك من القائمة.'
+          : code === 3
+            ? 'تحديد الموقع استغرق وقتًا. اختار مدينتك من القائمة.'
+            : 'تعذر تحديد موقعك. اختار مدينتك من القائمة.';
+        toast(msg);
+        try { window.SK.render(); } catch (e) { }
+        setTimeout(() => this.cityHint(), 450);
+      };
+      if (!navigator.geolocation) return fail(0);
       toast('جارٍ تحديد موقعك…');
       navigator.geolocation.getCurrentPosition(pos => {
         store.set('lat', +pos.coords.latitude.toFixed(4));
@@ -2207,7 +2230,7 @@ window.SK_BUILD = {
         store.set('tz', -new Date().getTimezoneOffset() / 60);
         store.set('city', 'موقعي الحالي'); store.set('cityId', ''); store.set('locSet', true);
         log('locate', 'ok'); toast('تم تحديد الموقع'); window.SK.render();
-      }, err => toast('تعذر تحديد الموقع: ' + err.message), { enableHighAccuracy: true, timeout: 12000 });
+      }, err => fail(err && err.code), { enableHighAccuracy: true, timeout: 12000 });
     },
     startTick() {
       if (this._iv) clearInterval(this._iv);
@@ -2225,7 +2248,7 @@ window.SK_BUILD = {
     },
     async notify() {
       if (window.SKNative && window.SKNative.available()) return window.SKNative.enable();
-      if (!('Notification' in window)) return toast('المتصفح لا يدعم التنبيهات');
+      if (!('Notification' in window)) return toast('تنبيهات المواقيت تعمل داخل تطبيق أندرويد؛ في المتصفح يمكنك تفعيل صوت الأذان فقط');
       const p = await Notification.requestPermission();
       if (p !== 'granted') return toast('لم يُسمح بالتنبيهات');
       const now = new Date();
@@ -2252,6 +2275,7 @@ window.SK_BUILD = {
         <p class="muted">وجّه أعلى الشاشة نحو الشمال، ثم اتّبع سهم الكعبة.</p>
         <button class="btn primary block" onclick="SKQb.start()">استخدم بوصلة الجهاز</button>
         <button class="btn block" style="margin-top:.4rem" onclick="SKP.locate()">تحديث الموقع</button>
+        <a class="btn block" style="margin-top:.4rem" href="#/prayer">اختار مدينتك من القائمة</a>
         <p class="muted" style="font-size:.76rem">البوصلة تعمل فقط على الأجهزة التي بها مستشعر اتجاه، وقد تحتاج تحريك الجهاز على شكل ∞ للمعايرة. الاتجاه المحسوب أدق من المستشعر.</p>
       </div>`;
   });
@@ -2960,9 +2984,10 @@ window.SK_BUILD = {
 
   // ---- مسار واحد للإشعارات (تستخدمه الصلاة والاختبار معًا) ----
   const SKNotify = {
+    inApp() { try { return !!(window.SKNative && window.SKNative.available()); } catch (e) { return false; } },
     supported() { return 'Notification' in window; },
     async ensure() {
-      if (!this.supported()) { toast('المتصفح لا يدعم التنبيهات'); return false; }
+      if (!this.supported()) { toast('إشعارات التنبيه غير مدعومة في هذا المتصفح — استخدم تطبيق أندرويد'); return false; }
       if (Notification.permission === 'granted') return true;
       if (Notification.permission === 'denied') { toast('الإشعارات مرفوضة من إعدادات المتصفح — اسمح بها من إعدادات الموقع'); return false; }
       const p = await Notification.requestPermission();
@@ -2970,6 +2995,8 @@ window.SK_BUILD = {
       return true;
     },
     async show(title, body) {
+      // داخل التطبيق: الإشعارات مسؤولية الطبقة الأصلية، فلا نستدعي واجهة المتصفح
+      if (this.inApp()) return true;
       try {
         if (navigator.serviceWorker && navigator.serviceWorker.ready) {
           const reg = await navigator.serviceWorker.ready;
@@ -2980,7 +3007,35 @@ window.SK_BUILD = {
         return true;
       } catch (e) { toast('تعذر إظهار الإشعار'); return false; }
     },
+    async testNative(seconds) {
+      const N = window.SKNative;
+      if (!N || !N.available()) return false;
+      const st = N.canNotify() || {};
+      if (st.permission !== 'granted') {
+        N.call('requestPermission');
+        toast('اسمح بالإشعارات من الرسالة التي ستظهر، ثم أعد المحاولة');
+        return false;
+      }
+      const P = window.SK_PRAYER;
+      const city = store.get('city') || '';
+      let time = '';
+      try {
+        const t = P.compute(new Date(), store.get('lat'), store.get('lng'), store.get('tzId') || 'Africa/Cairo', { method: store.get('method'), madhab: store.get('madhab'), offsets: store.get('offsets', {}) });
+        if (!t.error) { const f = P.fmt(t.fajr); time = f.text + ' ' + f.suffix; }
+      } catch (e) { }
+      const payload = {
+        title: 'حان وقت صلاة الفجر',
+        body: (city ? city + ' · ' : '') + (time || 'إشعار تجريبي'),
+        sound: store.get('adhan') ? 'adhan' : 'silent',
+        delaySeconds: 5
+      };
+      const r = N.call('testNotification', JSON.stringify(payload)) || {};
+      toast(r.ok ? 'سيظهر إشعار تجريبي بعد ٥ ثوانٍ' : 'تعذر إرسال الإشعار التجريبي');
+      return !!r.ok;
+    },
     async testAfter(seconds) {
+      if (this.inApp()) return this.testNative(seconds);
+      if (!this.supported()) { toast('إشعارات التجربة متاحة في تطبيق أندرويد فقط'); return false; }
       const ok = await this.ensure();
       if (!ok) return false;
       toast('سيظهر إشعار الاختبار بعد ٦٠ ثانية — اقفل التطبيق الآن');
