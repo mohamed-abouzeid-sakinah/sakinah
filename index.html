@@ -936,23 +936,6 @@ html[data-theme='dark'] .ic3d { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); 
 .playbtn.playing { background: var(--emerald); color: var(--ivory); border-color: transparent; }
 button.iconbtn.playbtn { min-width: 0; }
 
-/* ---------- المشغّل المصغّر ---------- */
-.sk-audiobar {
-  position: fixed; inset-inline: .7rem;
-  bottom: calc(var(--sk-nav-h, 74px) + 10px);
-  z-index: 44;
-  background: var(--surface);
-  border: 1px solid var(--gold-line);
-  border-radius: 16px;
-  box-shadow: 0 10px 28px rgba(8, 40, 32, .18);
-  padding: .55rem .75rem .5rem;
-}
-.sk-audiobar-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
-.sk-audiobar-title { font-weight: 600; font-size: var(--fs-sm); }
-.sk-audiobar-prog { height: 4px; margin: .4rem 0 .35rem; background: color-mix(in srgb, var(--gold) 22%, transparent); border-radius: 99px; overflow: hidden; }
-.sk-audiobar-prog i { display: block; height: 100%; width: 0; background: var(--emerald); transition: width .25s linear; }
-.sk-audiobar-credit { display: block; font-size: .6rem; color: var(--muted); line-height: 1.35; }
-body.sk-audio-on #view { padding-bottom: 104px; }
 
 /* ---------- شريط سفلي بستة عناصر: مقاسات تناسب 320px ---------- */
 .bottomnav a { font-size: .62rem; padding-inline: 0; }
@@ -981,6 +964,113 @@ body.sk-audio-on #view { padding-bottom: 104px; }
   margin: 0 0 .7rem;
   border: 1px solid var(--gold-line);
   box-shadow: var(--shadow-sm);
+}
+
+/* ---------- سطر الترخيص المختصر ---------- */
+.sk-credit-line { font-size: .68rem; color: var(--muted); margin: .9rem 0 .4rem; line-height: 1.6; text-align: center; }
+.sk-credit-line a { color: var(--emerald); text-decoration: none; border-bottom: 1px dotted var(--gold-line); }
+
+/* ---------- بطاقة المشغّل ---------- */
+.sk-player {
+  position: fixed; inset-inline: .7rem;
+  bottom: calc(var(--sk-nav-h, 74px) + 8px);
+  z-index: 44;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--gold-line);
+  box-shadow: 0 14px 34px rgba(6, 26, 20, .34);
+  background: #08281e;
+  color: #f6efdc;
+}
+.sk-player-art {
+  position: absolute; inset: 0;
+  background: url('../assets/img/tilawat-hero.jpg') center 32% / cover no-repeat;
+  opacity: .22;
+  filter: saturate(.9);
+  pointer-events: none;
+}
+.sk-player::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 30, 22, .55) 0%, rgba(6, 30, 22, .82) 55%, rgba(6, 30, 22, .93) 100%);
+}
+.sk-player-in { position: relative; z-index: 1; padding: .6rem .75rem .55rem; }
+
+.sk-player-chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .18rem .55rem .18rem .45rem;
+  border-radius: 999px;
+  background: rgba(9, 48, 34, .72);
+  border: 1px solid rgba(232, 199, 106, .55);
+  font-size: .66rem; color: #f3e6c4;
+  max-width: 100%;
+}
+.sk-player-chip svg { width: 14px; height: 14px; fill: none; stroke: #e8c76a; stroke-width: 1.7; flex: none; }
+.sk-player-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sk-player-title {
+  font-family: var(--naskh, serif);
+  font-size: 1.35rem; line-height: 1.5;
+  color: #f0d68a;
+  margin: .3rem 0 .1rem;
+  text-align: center;
+}
+
+.sk-player-seek {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 22px; background: transparent; margin: .1rem 0 0; display: block;
+}
+.sk-player-seek::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 99px;
+  background: linear-gradient(90deg, #46c07a var(--sk-fill, 0%), rgba(255, 255, 255, .22) var(--sk-fill, 0%));
+}
+.sk-player-seek::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 15px; height: 15px; margin-top: -4.5px; border-radius: 50%;
+  background: #e8c76a; border: 2px solid #0d3a2a; box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+}
+.sk-player-seek::-moz-range-track { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .22); }
+.sk-player-seek::-moz-range-progress { height: 6px; border-radius: 99px; background: #46c07a; }
+.sk-player-seek::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: #e8c76a; border: 2px solid #0d3a2a; }
+
+.sk-player-times { display: flex; justify-content: space-between; font-size: .66rem; color: #d8cdb4; margin-top: -.1rem; font-variant-numeric: tabular-nums; }
+
+.sk-player-ctl { display: flex; align-items: center; justify-content: center; gap: .45rem; margin-top: .35rem; }
+.sk-pbtn {
+  display: grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(232, 199, 106, .45);
+  color: #f3e6c4; font-size: 1rem; line-height: 1;
+  padding: 0;
+}
+.sk-pbtn:active { transform: scale(.96); }
+.sk-pbtn-play {
+  width: 54px; height: 54px; font-size: 1.4rem;
+  background: radial-gradient(circle at 50% 35%, #2f9d63, #12704a 70%);
+  border: 2px solid #e8c76a;
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(232, 199, 106, .18);
+}
+.sk-pbtn-10 { position: relative; font-size: .58rem; }
+.sk-pbtn-10 b { font-weight: 700; }
+.sk-pbtn-10 i { position: absolute; top: 2px; inset-inline-end: 4px; font-style: normal; font-size: .6rem; color: #e8c76a; }
+.sk-pbtn-dl { width: 34px; height: 34px; font-size: .95rem; }
+
+.sk-player-credit { display: block; text-align: center; font-size: .58rem; color: #b9b09a; margin-top: .4rem; letter-spacing: .01em; }
+
+body.sk-audio-on #view { padding-bottom: 300px; }
+
+@media (max-width: 360px) {
+  .sk-player { inset-inline: .55rem; border-radius: 20px; }
+  .sk-player-in { padding: .5rem .6rem .45rem; }
+  .sk-player-title { font-size: 1.15rem; margin: .2rem 0 0; }
+  .sk-player-ctl { gap: .32rem; margin-top: .25rem; }
+  .sk-pbtn { width: 34px; height: 34px; font-size: .9rem; }
+  .sk-pbtn-play { width: 48px; height: 48px; font-size: 1.2rem; }
+  .sk-pbtn-dl { width: 30px; height: 30px; font-size: .85rem; }
+  .sk-player-chip { font-size: .6rem; padding: .14rem .45rem .14rem .38rem; }
+  .sk-player-credit { font-size: .54rem; margin-top: .3rem; }
+  body.sk-audio-on #view { padding-bottom: 280px; }
 }
 
 </style>
@@ -1052,8 +1142,8 @@ window.SK_BUILD = {
   version: '1.1.7',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: '6a3d5a5',
-  fingerprint: '31d50642'
+  commit: '04d9c6b',
+  fingerprint: 'c75fc8f6'
 };
 
 </script>
@@ -3070,7 +3160,7 @@ window.SK_BUILD = {
   const BASE = 'https://download.quranicaudio.com/quran/';
   const RECITER = {
     dir: 'mishaari_raashid_al_3afaasee/',
-    name: 'مشاري راشد العفاسي',
+    name: 'الشيخ مشاري راشد العفاسي',
     credit: 'Quran data provided by Quran Foundation',
     sourceUrl: 'https://quranicaudio.com/'
   };
@@ -3153,45 +3243,81 @@ window.SK_BUILD = {
     return h > 40 ? h : 74;
   }
 
+  const fmt = t => {
+    if (!isFinite(t) || t < 0) t = 0;
+    const m = Math.floor(t / 60), sec = Math.floor(t % 60);
+    return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+  };
+
   function ensureBar() {
     if (bar && document.body.contains(bar)) return bar;
     bar = document.createElement('div');
     bar.id = 'sk-audiobar';
-    bar.className = 'sk-audiobar';
+    bar.className = 'sk-player';
     bar.hidden = true;
-    bar.innerHTML = `<div class="sk-audiobar-top">
-        <span class="sk-audiobar-title" id="sk-audiobar-title"></span>
-        <span class="sk-audiobar-ctl">
-          <button class="btn sm" type="button" id="sk-audiobar-prev" title="السورة السابقة" aria-label="السورة السابقة">⏮</button>
-          <button class="btn sm primary" type="button" id="sk-audiobar-toggle" title="إيقاف مؤقت" aria-label="إيقاف مؤقت">⏸</button>
-          <button class="btn sm" type="button" id="sk-audiobar-next" title="السورة التالية" aria-label="السورة التالية">⏭</button>
-          <button class="btn sm" type="button" id="sk-audiobar-dl" title="تنزيل هذه السورة" aria-label="تنزيل هذه السورة" hidden>⬇</button>
-        </span>
-      </div>
-      <div class="sk-audiobar-prog"><i id="sk-audiobar-prog"></i></div>
-      <small class="sk-audiobar-credit">Quran data provided by Quran Foundation · القارئ: ${esc(RECITER.name)}</small>`;
+    bar.innerHTML = `
+      <div class="sk-player-art" aria-hidden="true"></div>
+      <div class="sk-player-in">
+        <div class="sk-player-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.6 20c1.4-3.7 4.1-5.4 7.4-5.4s6 1.7 7.4 5.4"/></svg><span>${esc(RECITER.name)}</span></div>
+        <div class="sk-player-title" id="sk-audiobar-title">—</div>
+        <input class="sk-player-seek" id="sk-audiobar-seek" type="range" min="0" max="1000" value="0" step="1" dir="ltr" aria-label="موضع التشغيل">
+        <div class="sk-player-times"><span id="sk-audiobar-total">00:00</span><span id="sk-audiobar-elapsed">00:00</span></div>
+        <div class="sk-player-ctl">
+          <button class="sk-pbtn" type="button" id="sk-audiobar-prev" aria-label="السورة السابقة" title="السورة السابقة">⏮</button>
+          <button class="sk-pbtn sk-pbtn-10" type="button" id="sk-audiobar-back10" aria-label="رجوع ١٠ ثوان" title="رجوع ١٠ ثوان"><b>10</b><i>↺</i></button>
+          <button class="sk-pbtn sk-pbtn-play" type="button" id="sk-audiobar-toggle" aria-label="إيقاف مؤقت" title="إيقاف مؤقت">⏸</button>
+          <button class="sk-pbtn sk-pbtn-10" type="button" id="sk-audiobar-fwd10" aria-label="تقدّم ١٠ ثوان" title="تقدّم ١٠ ثوان"><b>10</b><i>↻</i></button>
+          <button class="sk-pbtn" type="button" id="sk-audiobar-next" aria-label="السورة التالية" title="السورة التالية">⏭</button>
+          <button class="sk-pbtn sk-pbtn-dl" type="button" id="sk-audiobar-dl" aria-label="تنزيل هذه السورة" title="تنزيل هذه السورة" hidden>⬇</button>
+        </div>
+        <small class="sk-player-credit">Quran data provided by Quran Foundation · QuranicAudio</small>
+      </div>`;
     document.body.appendChild(bar);
     bar.querySelector('#sk-audiobar-toggle').addEventListener('click', () => toggle());
     bar.querySelector('#sk-audiobar-prev').addEventListener('click', () => { if (playing && playing.n > 1) play(playing.n - 1); });
     bar.querySelector('#sk-audiobar-next').addEventListener('click', () => { if (playing && playing.n < 114) play(playing.n + 1); });
+    bar.querySelector('#sk-audiobar-back10').addEventListener('click', () => skip(-10));
+    bar.querySelector('#sk-audiobar-fwd10').addEventListener('click', () => skip(10));
+    bar.querySelector('#sk-audiobar-seek').addEventListener('input', ev => {
+      if (!player || !isFinite(player.duration) || !player.duration) return;
+      player.currentTime = (+ev.target.value / 1000) * player.duration;
+      paintProgress();
+    });
     bar.querySelector('#sk-audiobar-dl').addEventListener('click', async () => {
       const n = playing && playing.n;
       if (!n) return;
       const btn = bar.querySelector('#sk-audiobar-dl');
-      btn.disabled = true; btn.textContent = 'جارٍ التنزيل…';
+      btn.disabled = true; btn.textContent = '…';
       await window.SKAudio.get(n);
-      btn.disabled = false; btn.textContent = 'تنزيل';
+      btn.disabled = false; btn.textContent = '⬇';
       paintUi();
     });
     return bar;
   }
 
+  function skip(sec) {
+    if (!player) return;
+    try {
+      const d = isFinite(player.duration) ? player.duration : 0;
+      player.currentTime = Math.max(0, Math.min(d || 1e9, player.currentTime + sec));
+      paintProgress();
+    } catch (e) { }
+  }
+
   function paintProgress() {
-    if (!bar) return;
-    const i = bar.querySelector('#sk-audiobar-prog');
-    if (!i || !player) return;
+    if (!bar || !player) return;
     const d = isFinite(player.duration) ? player.duration : 0;
-    i.style.width = d ? Math.round(player.currentTime / d * 100) + '%' : '0%';
+    const t = player.currentTime || 0;
+    const pct = d ? Math.min(1, t / d) : 0;
+    const seek = bar.querySelector('#sk-audiobar-seek');
+    if (seek) {
+      seek.style.setProperty('--sk-fill', Math.round(pct * 100) + '%');
+      if (document.activeElement !== seek) seek.value = String(Math.round(pct * 1000));
+    }
+    const el = bar.querySelector('#sk-audiobar-elapsed');
+    const tt = bar.querySelector('#sk-audiobar-total');
+    if (el) el.textContent = fmt(t);
+    if (tt) tt.textContent = fmt(d);
   }
 
   // يضبط كل أزرار التشغيل في الشاشة الحالية + الشريط المصغّر
@@ -3296,12 +3422,7 @@ window.SK_BUILD = {
     }).join('');
 
     return `<div class="section"><img class="section-hero" src="assets/img/tilawat-hero.jpg" alt="" width="720" height="601" decoding="async"><h1>التلاوات</h1>
-        <small class="muted">بصوت ${esc(RECITER.name)} — ١١٤ سورة، تُبَثّ من خوادم Quran Foundation وتُنزَّل بطلبك للاستماع دون إنترنت.</small></div>
-      <div class="notice" style="font-size:.8rem">
-        <b>المصدر والترخيص:</b> التسجيلات من <a href="${RECITER.sourceUrl}" target="_blank" rel="noopener">QuranicAudio — Quran Foundation</a>.
-        مسموح استخدامها داخل التطبيق مع ذكر المصدر والقارئ، وتُحفظ في مساحة التطبيق الخاصة بلا أي تصدير.
-        «${RECITER.credit}» — القارئ: ${esc(RECITER.name)}.
-      </div>
+        <small class="muted">١١٤ سورة — بثّ فوري، وتنزيل بطلبك للاستماع دون إنترنت.</small></div>
       <div class="card">
         <div class="row between" style="align-items:center">
           <div><b>القرآن كامل</b><br><small class="muted">${mb(TOTAL_BYTES)} م.ب · ١١٤ سورة</small></div>
@@ -3316,7 +3437,8 @@ window.SK_BUILD = {
         ${st.count ? `<button class="btn sm" style="margin-top:.5rem" onclick="SKAudio.delAll()">حذف كل التلاوات المنزّلة</button>` : ''}
       </div>
       <div class="section"><h2>السور <span class="line"></span></h2>
-        <div class="list">${grid}</div></div>`;
+        <div class="list">${grid}</div></div>
+      <div class="sk-credit-line">التلاوات من <a href="${RECITER.sourceUrl}" target="_blank" rel="noopener">Quran Foundation / QuranicAudio</a> — القارئ: ${esc(RECITER.name)}</div>`;
   }
 
   window.SKAudio = {
