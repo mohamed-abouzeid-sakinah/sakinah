@@ -1,11 +1,29 @@
 /* SAKINAH - service worker (GitHub Pages build) */
-const SHELL = 'sakinah-shell-v4';
-const PACKS = 'sakinah-packs-v4';
+const SHELL = 'sakinah-shell-v5';
+const PACKS = 'sakinah-packs-v5';
 const SHELL_FILES = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-32.png', './icons/icon-180.png', './icons/icon-192.png',
   './icons/icon-512.png', './icons/maskable-512.png',
-  './assets/logo-square.jpg', './data/hadith/index.json'
+  './assets/logo-square.jpg', './data/hadith/index.json',
+'./assets/icons3d/quran-96.png',
+  './assets/icons3d/quran-192.png',
+  './assets/icons3d/hadith-96.png',
+  './assets/icons3d/hadith-192.png',
+  './assets/icons3d/adhkar-96.png',
+  './assets/icons3d/adhkar-192.png',
+  './assets/icons3d/prayer-96.png',
+  './assets/icons3d/prayer-192.png',
+  './assets/icons3d/library-96.png',
+  './assets/icons3d/library-192.png',
+  './assets/icons3d/search-96.png',
+  './assets/icons3d/search-192.png',
+  './assets/icons3d/times-96.png',
+  './assets/icons3d/times-192.png',
+  './assets/icons3d/settings-96.png',
+  './assets/icons3d/settings-192.png',
+  './assets/icons3d/reading-96.png',
+  './assets/icons3d/reading-192.png'
 ];
 
 self.addEventListener('install', e => {
