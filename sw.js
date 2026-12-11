@@ -1,0 +1,68 @@
+/* SAKINAH - service worker (GitHub Pages build) */
+const SHELL = 'sakinah-shell-v3';
+const PACKS = 'sakinah-packs-v3';
+const SHELL_FILES = [
+  './', './index.html', './manifest.webmanifest',
+  './icons/icon-32.png', './icons/icon-180.png', './icons/icon-192.png',
+  './icons/icon-512.png', './icons/maskable-512.png',
+  './assets/logo-square.jpg', './data/hadith/index.json'
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    const c = await caches.open(SHELL);
+    for (const f of SHELL_FILES) {
+      try { await c.add(new Request(f, { cache: 'reload' })); } catch (err) { }
+    }
+    self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k !== SHELL && k !== PACKS).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  if (req.mode === 'navigate') {
+    e.respondWith((async () => {
+      const c = await caches.open(SHELL);
+      return (await c.match('./index.html')) || fetch(req);
+    })());
+    return;
+  }
+
+  e.respondWith((async () => {
+    const packs = await caches.open(PACKS);
+    const shell = await caches.open(SHELL);
+    const hit = (await packs.match(req)) || (await shell.match(req));
+    if (hit) return hit;
+    try {
+      const res = await fetch(req);
+      if (res && res.ok && /\/data\//.test(url.pathname)) await packs.put(req, res.clone());
+      else if (res && res.ok) await shell.put(req, res.clone());
+      return res;
+    } catch (err) {
+      if (/\/data\//.test(url.pathname)) {
+        return new Response(JSON.stringify({ error: 'offline', path: url.pathname }), { status: 503, headers: { 'Content-Type': 'application/json' } });
+      }
+      throw err;
+    }
+  })());
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(list => {
+    for (const c of list) { if ('focus' in c) return c.focus(); }
+    if (self.clients.openWindow) return self.clients.openWindow('./index.html#/prayer');
+  }));
+});
