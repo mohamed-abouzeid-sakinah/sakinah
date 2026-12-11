@@ -1828,8 +1828,10 @@ a, button, .item, .tile { -webkit-tap-highlight-color: transparent; }
         <div class="card">
           <div class="switch"><span>صوت الأذان عند دخول الوقت</span>
             <button class="btn sm" onclick="SKAdhan.toggle()">${store.get('adhan') ? 'مفعّل' : 'مغلق'}</button></div>
-          <div class="switch"><span>تجربة الصوت</span>
-            <button class="btn sm" onclick="SKAdhan.play(null)">استمع</button></div>
+          <div class="switch"><span>تجربة الصوت (لا تفعّل المفتاح الدائم)</span>
+            <button class="btn sm" onclick="SKAdhan.play(null)">جرّب صوت الأذان</button></div>
+          <div class="switch"><span>تجربة الإشعار (بعد ٦٠ ثانية)</span>
+            <button class="btn sm" onclick="SKNotify.testAfter(60)">جرّب الإشعار</button></div>
           <p class="muted" style="font-size:.72rem">ملف الأذان: تسجيل «The Adhan — Muslim Call to Prayer» من ويكيميديا كومنز بترخيص CC0 (ملك عام)، يجوز استخدامه تجاريًا بلا قيود.</p>
           <div class="switch"><span>تنبيهات الصلاة</span>
             <button class="btn sm" onclick="SKP.notify()">${('Notification' in window) && Notification.permission === 'granted' ? 'مفعّلة' : 'تفعيل'}</button></div>
@@ -1898,11 +1900,7 @@ a, button, .item, .tile { -webkit-tap-highlight-color: transparent; }
       const t = P.compute(now, store.get('lat'), store.get('lng'), store.get('tzId') || 'Africa/Cairo', { method: store.get('method'), madhab: store.get('madhab'), offsets: store.get('offsets', {}) });
       if (t.error) return toast('تعذر حساب المواقيت');
       const nx = P.nextPrayer(now.getHours() * 60 + now.getMinutes(), t);
-      setTimeout(() => {
-        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
-          navigator.serviceWorker.ready.then(r => r.showNotification('حان وقت ' + nx.name, { body: 'سكينة — مواقيت الصلاة', icon: 'icons/icon-192.png' }));
-        } else new Notification('حان وقت ' + nx.name);
-      }, Math.min(nx.diff * 60000, 2147483647));
+      setTimeout(() => { SKNotify.show('حان وقت ' + nx.name, 'سكينة — مواقيت الصلاة'); }, Math.min(nx.diff * 60000, 2147483647));
       toast('سنُنبّهك عند ' + nx.name);
     }
   };
@@ -2363,6 +2361,38 @@ a, button, .item, .tile { -webkit-tap-highlight-color: transparent; }
   };
   window.SKTheme = SKTheme;
 
+  // ---- مسار واحد للإشعارات (تستخدمه الصلاة والاختبار معًا) ----
+  const SKNotify = {
+    supported() { return 'Notification' in window; },
+    async ensure() {
+      if (!this.supported()) { toast('المتصفح لا يدعم التنبيهات'); return false; }
+      if (Notification.permission === 'granted') return true;
+      if (Notification.permission === 'denied') { toast('الإشعارات مرفوضة من إعدادات المتصفح — اسمح بها من إعدادات الموقع'); return false; }
+      const p = await Notification.requestPermission();
+      if (p !== 'granted') { toast('لم يُسمح بالتنبيهات'); return false; }
+      return true;
+    },
+    async show(title, body) {
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          const reg = await navigator.serviceWorker.ready;
+          await reg.showNotification(title, { body, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'sakinah', renotify: true });
+          return true;
+        }
+        new Notification(title, { body, icon: 'icons/icon-192.png' });
+        return true;
+      } catch (e) { toast('تعذر إظهار الإشعار'); return false; }
+    },
+    async testAfter(seconds) {
+      const ok = await this.ensure();
+      if (!ok) return false;
+      toast('سيظهر إشعار الاختبار بعد ٦٠ ثانية — اقفل التطبيق الآن');
+      setTimeout(() => { this.show('اختبار إشعار سكينة', 'لو وصلك الإشعار فالمسار يعمل.'); }, seconds * 1000);
+      return true;
+    }
+  };
+  window.SKNotify = SKNotify;
+
   // ---- صوت الأذان (ملف CC0 من ويكيميديا كومنز) ----
   const SKAdhan = {
     src: 'assets/audio/adhan.mp3',
@@ -2385,9 +2415,7 @@ a, button, .item, .tile { -webkit-tap-highlight-color: transparent; }
         const pr = this.audio.play();
         if (pr && pr.catch) pr.catch(() => toast('تعذر تشغيل الصوت — اضغط مرة على الشاشة ثم أعد التفعيل'));
       } catch (e) { }
-      if (name && 'Notification' in window && Notification.permission === 'granted') {
-        try { new Notification('حان وقت ' + name, { body: 'سكينة — مواقيت الصلاة', icon: 'icons/icon-192.png' }); } catch (e) { }
-      }
+      if (name) SKNotify.show('حان وقت ' + name, 'سكينة — مواقيت الصلاة');
     },
     toggle() {
       const on = !store.get('adhan');
