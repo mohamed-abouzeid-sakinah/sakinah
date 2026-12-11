@@ -12,15 +12,15 @@
   "theme_color": "#0b3d2e",
   "categories": ["books", "education", "lifestyle"],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/appicon-a-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/appicon-a-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "icons/appicon-a-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/appicon-a-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/appicon-a-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "المصحف", "url": "./index.html#/quran", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "مواقيت الصلاة", "url": "./index.html#/prayer", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "الأذكار", "url": "./index.html#/adhkar", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "المصحف", "url": "./index.html#/quran", "icons": [{ "src": "icons/appicon-a-192.png", "sizes": "192x192" }] },
+    { "name": "مواقيت الصلاة", "url": "./index.html#/prayer", "icons": [{ "src": "icons/appicon-a-192.png", "sizes": "192x192" }] },
+    { "name": "الأذكار", "url": "./index.html#/adhkar", "icons": [{ "src": "icons/appicon-a-192.png", "sizes": "192x192" }] }
   ]
 }

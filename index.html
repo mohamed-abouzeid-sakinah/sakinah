@@ -760,7 +760,8 @@ html[data-theme='dark'] .ic3d { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); 
 </style>
   
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-32.png" sizes="32x32">
+<link rel="icon" href="icons/appicon-a-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/appicon-a-180.png">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -821,8 +822,8 @@ window.SK_BUILD = {
   version: '1.0.0-rc1',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: '2ca9d03',
-  fingerprint: 'caee1a03'
+  commit: '73a8a37',
+  fingerprint: '4584c299'
 };
 
 </script>
@@ -2494,10 +2495,10 @@ window.SK_BUILD = {
       try {
         if (navigator.serviceWorker && navigator.serviceWorker.ready) {
           const reg = await navigator.serviceWorker.ready;
-          await reg.showNotification(title, { body, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'sakinah', renotify: true });
+          await reg.showNotification(title, { body, icon: 'icons/appicon-a-192.png', badge: 'icons/appicon-a-192.png', tag: 'sakinah', renotify: true });
           return true;
         }
-        new Notification(title, { body, icon: 'icons/icon-192.png' });
+        new Notification(title, { body, icon: 'icons/appicon-a-192.png' });
         return true;
       } catch (e) { toast('تعذر إظهار الإشعار'); return false; }
     },
