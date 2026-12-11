@@ -5,7 +5,7 @@ const SHELL_FILES = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-32.png', './icons/icon-180.png', './icons/icon-192.png',
   './icons/icon-512.png', './icons/maskable-512.png',
-  './assets/logo-square.jpg', './data/hadith/index.json',
+  './assets/logo-square.jpg', './assets/logo-mark.png', './data/hadith/index.json',
 './assets/icons3d/quran-96.png',
   './assets/icons3d/quran-192.png',
   './assets/icons3d/hadith-96.png',
