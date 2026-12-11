@@ -1,0 +1,1899 @@
+{
+ "schema": 1,
+ "obtainedAt": "2026-12-11",
+ "license": {
+  "type": "explicit_redistribution_permission_with_conditions",
+  "holder": "QuranEnc.com (موسوعة القرآن الكريم)",
+  "page": "https://quranenc.com/ar (قسم «الشروط والسياسات»)",
+  "pageEn": "https://quranenc.com/en",
+  "checkedAt": "2026-12-11",
+  "text": [
+   "يتاح تنزيل محتوى الترجمات وإعادة نشره، بالشروط والضوابط التالية:",
+   "عدم التعديل أو الإضافة أو الحذف على المحتوى.",
+   "الإشارة بوضوح للناشر وللمصدر (QuranEnc.com).",
+   "ذكر رقم الإصدار عند إعادة نشر الترجمة.",
+   "إبقاء معلومات نسخة الترجمة الموجودة داخل المستند.",
+   "إفادة المصدر (QuranEnc.com) بأي ملاحظة على الترجمة.",
+   "تطوير الترجمات وفق النسخ الجديدة الصادرة من المصدر (QuranEnc.com).",
+   "عدم تضمين إعلانات لا تليق بترجمات معاني القرآن الكريم عند العرض."
+  ]
+ },
+ "sources": {
+  "moyassar": {
+   "id": "moyassar",
+   "apiKey": "arabic_moyassar",
+   "title": "التفسير الميسر",
+   "author": "لجنة من مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة",
+   "publisher": "مجمع الملك فهد لطباعة المصحف الشريف",
+   "version": "1.0.1",
+   "versionDate": "2026-11-09",
+   "url": "https://quranenc.com/ar/browse/arabic_moyassar",
+   "filePattern": "data/tafsir/moyassar/NNN.json",
+   "suras": 114,
+   "ayatTotal": 6236,
+   "files": [
+    {
+     "sura": 1,
+     "path": "moyassar/001.json",
+     "ayat": 7,
+     "bytes": 4562,
+     "sha256": "4588b42bda9900a3210ab5b1634f2bfc2c0df1f53ae6ca307f53e2f0b0257502"
+    },
+    {
+     "sura": 2,
+     "path": "moyassar/002.json",
+     "ayat": 286,
+     "bytes": 156385,
+     "sha256": "aa6b284bccbc6c98777bc3b237fce194cb23e3c9ee6bb124dcc4935ee878a394"
+    },
+    {
+     "sura": 3,
+     "path": "moyassar/003.json",
+     "ayat": 200,
+     "bytes": 87832,
+     "sha256": "ae01afaa2b3ca6deac56246b4a61778036c3e88292425693e2f6d2bf7dd54889"
+    },
+    {
+     "sura": 4,
+     "path": "moyassar/004.json",
+     "ayat": 176,
+     "bytes": 87700,
+     "sha256": "7b9c5c862a4ffeb96c02978202bf27023012d83aad4118af2114ff7c5f0191c8"
+    },
+    {
+     "sura": 5,
+     "path": "moyassar/005.json",
+     "ayat": 120,
+     "bytes": 67312,
+     "sha256": "7783b84009cd44db44298149c387944dad3602edd8c9af32a8de3a7dc36bab26"
+    },
+    {
+     "sura": 6,
+     "path": "moyassar/006.json",
+     "ayat": 165,
+     "bytes": 79919,
+     "sha256": "8d4acf09b97a56b5cb337d641bc61aa84bb87d501ab08d6d6d3d1acc126d4a40"
+    },
+    {
+     "sura": 7,
+     "path": "moyassar/007.json",
+     "ayat": 206,
+     "bytes": 88495,
+     "sha256": "5097b306ff836cecfa6026156d66065cf1b1b0dc8203d58b0b5ba5f01cb1e051"
+    },
+    {
+     "sura": 8,
+     "path": "moyassar/008.json",
+     "ayat": 75,
+     "bytes": 33541,
+     "sha256": "c0396b2ea40801288191aa6796a84b4cae39647f00d6d331218e6050dc571989"
+    },
+    {
+     "sura": 9,
+     "path": "moyassar/009.json",
+     "ayat": 129,
+     "bytes": 61079,
+     "sha256": "9a40cfa218d9a2191c5554c05801cea0f67b959666149596334517d660b658b0"
+    },
+    {
+     "sura": 10,
+     "path": "moyassar/010.json",
+     "ayat": 109,
+     "bytes": 46137,
+     "sha256": "c00fcc9eb30b80e0ec49e78a8efe4601dcf711c7475447032e899cf9ef6acdb8"
+    },
+    {
+     "sura": 11,
+     "path": "moyassar/011.json",
+     "ayat": 123,
+     "bytes": 48478,
+     "sha256": "11963de2449dd253a30aa6b057bf487d8721ba7952873b41010c2da949934f04"
+    },
+    {
+     "sura": 12,
+     "path": "moyassar/012.json",
+     "ayat": 111,
+     "bytes": 40266,
+     "sha256": "57eaf85170bf93363df4b41e4e504c30bfb9a113d9fddeb1a3b0d7ad66720128"
+    },
+    {
+     "sura": 13,
+     "path": "moyassar/013.json",
+     "ayat": 43,
+     "bytes": 21235,
+     "sha256": "e8279a9bf49ac79ae45d81adb6ae494f0c6ad1807a06fc6ed17650e6bc1fcfdf"
+    },
+    {
+     "sura": 14,
+     "path": "moyassar/014.json",
+     "ayat": 52,
+     "bytes": 22192,
+     "sha256": "51d94e6945725b3e03ea81b3b8aaace6d14487430f7358879bc328f022f32f25"
+    },
+    {
+     "sura": 15,
+     "path": "moyassar/015.json",
+     "ayat": 99,
+     "bytes": 30327,
+     "sha256": "10eff8fbe80ab99dae48f6becdeaaabb7d2518e53773eb4600bc28def81006e9"
+    },
+    {
+     "sura": 16,
+     "path": "moyassar/016.json",
+     "ayat": 128,
+     "bytes": 52851,
+     "sha256": "5e426c085fda21b9a29e38400aece3eaf9451830cd40ce317f3aeb2a9dc8f364"
+    },
+    {
+     "sura": 17,
+     "path": "moyassar/017.json",
+     "ayat": 111,
+     "bytes": 42405,
+     "sha256": "f5ed34917e380a7500a5c5121d3d4305a76c61b44dab63b2e400df9d7e892296"
+    },
+    {
+     "sura": 18,
+     "path": "moyassar/018.json",
+     "ayat": 110,
+     "bytes": 39397,
+     "sha256": "88d65f748dbee5d9352b453e38c882a73f077346b08cf79797f00704638832cb"
+    },
+    {
+     "sura": 19,
+     "path": "moyassar/019.json",
+     "ayat": 98,
+     "bytes": 23685,
+     "sha256": "1a49a4ce245ef3708b20b708a930fcbaf7c6a5b3d76e6ada70fe1e6607480e7c"
+    },
+    {
+     "sura": 20,
+     "path": "moyassar/020.json",
+     "ayat": 135,
+     "bytes": 41355,
+     "sha256": "58f2994e6d9456899465f87c8c3409df3579ec9669a55b949e542a9ed8ed091e"
+    },
+    {
+     "sura": 21,
+     "path": "moyassar/021.json",
+     "ayat": 112,
+     "bytes": 34528,
+     "sha256": "d13bd5baf45da74b2670c60882db1cf219d8d2b2f31eb58ed973c8fad9c48ac5"
+    },
+    {
+     "sura": 22,
+     "path": "moyassar/022.json",
+     "ayat": 78,
+     "bytes": 44489,
+     "sha256": "1ac20370c40367fe5c09da3d0abc29b0ad48dc27ae5501b362cf5970b8de2975"
+    },
+    {
+     "sura": 23,
+     "path": "moyassar/023.json",
+     "ayat": 118,
+     "bytes": 27761,
+     "sha256": "faea7b988a37826758222e58ac201f99d15e79ce153b9a03d1b1bd37aa439ad9"
+    },
+    {
+     "sura": 24,
+     "path": "moyassar/024.json",
+     "ayat": 64,
+     "bytes": 31632,
+     "sha256": "6125314f9bef6b2a9ab509f3cc4cd503e69876f2886eaebff56bafb3425229a4"
+    },
+    {
+     "sura": 25,
+     "path": "moyassar/025.json",
+     "ayat": 77,
+     "bytes": 32589,
+     "sha256": "ba40b46f0bf16c3b73e2fd674fdc39be28e3a5763158a74c9bf2c2536fe2e543"
+    },
+    {
+     "sura": 26,
+     "path": "moyassar/026.json",
+     "ayat": 227,
+     "bytes": 82757,
+     "sha256": "bc1ab04ec86a38acc6ee7f026bc45ca318f070221d6cf0adfd3f3c26c61aece4"
+    },
+    {
+     "sura": 27,
+     "path": "moyassar/027.json",
+     "ayat": 93,
+     "bytes": 42731,
+     "sha256": "ca9a6a9c67cdd8b621dd907bf98e60308b0693d588b02ed38946acdf8f804fd7"
+    },
+    {
+     "sura": 28,
+     "path": "moyassar/028.json",
+     "ayat": 88,
+     "bytes": 33053,
+     "sha256": "1e1ab6af1507dd06e0be80fc6d8beec90e2c8a6ab153ce1fb352bcdf1472cfde"
+    },
+    {
+     "sura": 29,
+     "path": "moyassar/029.json",
+     "ayat": 69,
+     "bytes": 27179,
+     "sha256": "d162731a50cef7981f243ce3b1d7bfefdaf0eae9da0657c0a575375b1274fbd2"
+    },
+    {
+     "sura": 30,
+     "path": "moyassar/030.json",
+     "ayat": 60,
+     "bytes": 24804,
+     "sha256": "f541176787a28de7663efcd08929cecf25d32c15cc71c30b203d851773ce17cc"
+    },
+    {
+     "sura": 31,
+     "path": "moyassar/031.json",
+     "ayat": 34,
+     "bytes": 13102,
+     "sha256": "84606893fcfe142a4922a844b7d067f0d6095fd5253bd342bb5d82e9f61410cc"
+    },
+    {
+     "sura": 32,
+     "path": "moyassar/032.json",
+     "ayat": 30,
+     "bytes": 10912,
+     "sha256": "642c982188e4ef0097f16ef058bbf70e47340c582e6aad7a8fa3fba5b693192b"
+    },
+    {
+     "sura": 33,
+     "path": "moyassar/033.json",
+     "ayat": 73,
+     "bytes": 37366,
+     "sha256": "62824ad79dea2eab8944686081d4ad9bbdcf54b9c0855cb6690a847426a8d5d9"
+    },
+    {
+     "sura": 34,
+     "path": "moyassar/034.json",
+     "ayat": 54,
+     "bytes": 22955,
+     "sha256": "ec931d7517a09ee1d0b655fa5df096878e9016104f97d2a30dd634ef8aae5d61"
+    },
+    {
+     "sura": 35,
+     "path": "moyassar/035.json",
+     "ayat": 45,
+     "bytes": 25095,
+     "sha256": "003462e02abac5c588779365f0fd3cc222c44dab1e2a3c7c2fe8cb91029c3ba5"
+    },
+    {
+     "sura": 36,
+     "path": "moyassar/036.json",
+     "ayat": 83,
+     "bytes": 24116,
+     "sha256": "ab9eb8ad1d5cb53a572d1e056185dcb0e29098588f28ecc8b1c90487bdddd8f3"
+    },
+    {
+     "sura": 37,
+     "path": "moyassar/037.json",
+     "ayat": 182,
+     "bytes": 47535,
+     "sha256": "4881a4e85a48446e300f341e33c28793b4d7385de8abd7f2ee3d22552fa990c5"
+    },
+    {
+     "sura": 38,
+     "path": "moyassar/038.json",
+     "ayat": 88,
+     "bytes": 28177,
+     "sha256": "27700bfb6f0c112e65ff4dbc543b2b22b055d75c13d3d541971a2f8e9fd1aca0"
+    },
+    {
+     "sura": 39,
+     "path": "moyassar/039.json",
+     "ayat": 75,
+     "bytes": 33990,
+     "sha256": "cfd0384d76fc32e5aa62897c8f256d8e26bae224c987a9e8cc49928355e22c5f"
+    },
+    {
+     "sura": 40,
+     "path": "moyassar/040.json",
+     "ayat": 85,
+     "bytes": 34865,
+     "sha256": "1085f3a7739711366d87fc9ba24ddbf6ba7fdd33d6dd733c8e6d93cd9a793a56"
+    },
+    {
+     "sura": 41,
+     "path": "moyassar/041.json",
+     "ayat": 54,
+     "bytes": 23981,
+     "sha256": "370c4d7dd65a7b58e0c04fdbd76560e941ad49b6e1a4cb3e68a8479fe5d215bb"
+    },
+    {
+     "sura": 42,
+     "path": "moyassar/042.json",
+     "ayat": 53,
+     "bytes": 24504,
+     "sha256": "fb59205279a3cc1da133cc339decced367b8ea9c158365310b03a690ae97b5e4"
+    },
+    {
+     "sura": 43,
+     "path": "moyassar/043.json",
+     "ayat": 89,
+     "bytes": 33500,
+     "sha256": "fc730ac81ff5f721d95031ebda9576162801f2449f2eb64afe0fa425806bdc71"
+    },
+    {
+     "sura": 44,
+     "path": "moyassar/044.json",
+     "ayat": 59,
+     "bytes": 25477,
+     "sha256": "a72ea1f244c35d95a3bfc46cbaa813b3afcb1ae87c169427a6c883c333e83067"
+    },
+    {
+     "sura": 45,
+     "path": "moyassar/045.json",
+     "ayat": 37,
+     "bytes": 13610,
+     "sha256": "fa153368d12a514f9c9352ef0b49cf82b85bffa080074a1cc0e04144954cb710"
+    },
+    {
+     "sura": 46,
+     "path": "moyassar/046.json",
+     "ayat": 35,
+     "bytes": 14360,
+     "sha256": "f55576b34f5168be6466627111f90e1816bace5d713d5f64025f9df394ab0c3e"
+    },
+    {
+     "sura": 47,
+     "path": "moyassar/047.json",
+     "ayat": 38,
+     "bytes": 18642,
+     "sha256": "288d6822b0209106e77d3fbce35b7275b48a26c0c4ad7483d2f1bc2f59b2a010"
+    },
+    {
+     "sura": 48,
+     "path": "moyassar/048.json",
+     "ayat": 29,
+     "bytes": 19555,
+     "sha256": "2ec8f8deaaa49da43ff448c98ccc0601f4908029687ffd6aed910d69b25c8e4b"
+    },
+    {
+     "sura": 49,
+     "path": "moyassar/049.json",
+     "ayat": 18,
+     "bytes": 8575,
+     "sha256": "503b2e0d15a5290c189cbdc07e52f65ed66ff25e2249fa20b66b186d5f613078"
+    },
+    {
+     "sura": 50,
+     "path": "moyassar/050.json",
+     "ayat": 45,
+     "bytes": 13382,
+     "sha256": "be61ecf95db65cc63963507701868beac375a17628b192ccfea464a7ab9ca869"
+    },
+    {
+     "sura": 51,
+     "path": "moyassar/051.json",
+     "ayat": 60,
+     "bytes": 19043,
+     "sha256": "92f531625b18802783f2f96528a68e7d0faf8267146fb6ee573189ac789d7f4f"
+    },
+    {
+     "sura": 52,
+     "path": "moyassar/052.json",
+     "ayat": 49,
+     "bytes": 18081,
+     "sha256": "f98d4c5073e948ff64da951b331d55e5c1a8156bcb25b1447edaaae2ef1d18f8"
+    },
+    {
+     "sura": 53,
+     "path": "moyassar/053.json",
+     "ayat": 62,
+     "bytes": 29123,
+     "sha256": "f144e0b103b6ed6678774542505c8f52c7db9c6e3bbe3685a5a6b4b69f73fdf9"
+    },
+    {
+     "sura": 54,
+     "path": "moyassar/054.json",
+     "ayat": 55,
+     "bytes": 14481,
+     "sha256": "6f1fa1baa4ea5dc410111598e7031fe6df6130e794965a1524d8e2845edbd691"
+    },
+    {
+     "sura": 55,
+     "path": "moyassar/055.json",
+     "ayat": 78,
+     "bytes": 14456,
+     "sha256": "a019dbc35249daf7b2dad94f09f6155f26b88a453d53c9a1172cd06aaf12d886"
+    },
+    {
+     "sura": 56,
+     "path": "moyassar/056.json",
+     "ayat": 96,
+     "bytes": 26649,
+     "sha256": "eab9b38e1e3b222fa90c918fc1dc19a1881948addc29bbdab403731be2e24f5f"
+    },
+    {
+     "sura": 57,
+     "path": "moyassar/057.json",
+     "ayat": 29,
+     "bytes": 13525,
+     "sha256": "adef04b8506b8e58b488ed5c6163b9f0a27a50551cca9c08a4d732d5bec24af5"
+    },
+    {
+     "sura": 58,
+     "path": "moyassar/058.json",
+     "ayat": 22,
+     "bytes": 11914,
+     "sha256": "c15331c031a812e1ca7e4f4fff3e7be0ba0072b0542af18e04f4dfd5bfc6ec28"
+    },
+    {
+     "sura": 59,
+     "path": "moyassar/059.json",
+     "ayat": 24,
+     "bytes": 11927,
+     "sha256": "4df5cbe481b46f3d4036f63bc0041663aa9ab3274cac22e42653a735c815c143"
+    },
+    {
+     "sura": 60,
+     "path": "moyassar/060.json",
+     "ayat": 13,
+     "bytes": 8374,
+     "sha256": "1737791c16c7f357d74ec186b8a15bfdbb1fa63edd4e1fa69f5ff05323854aa8"
+    },
+    {
+     "sura": 61,
+     "path": "moyassar/061.json",
+     "ayat": 14,
+     "bytes": 5974,
+     "sha256": "54d877be996462bc3068d1f91917d670359ff36cde44212d6ee04dd35ea84e38"
+    },
+    {
+     "sura": 62,
+     "path": "moyassar/062.json",
+     "ayat": 11,
+     "bytes": 5484,
+     "sha256": "e20fa6d836d686f10fcce9d01059d0a6a9461da13aeba42ff3492514ea29211e"
+    },
+    {
+     "sura": 63,
+     "path": "moyassar/063.json",
+     "ayat": 11,
+     "bytes": 5571,
+     "sha256": "b77c4e4629654820e02789991b340a231439bb1ca464777363a735423e636587"
+    },
+    {
+     "sura": 64,
+     "path": "moyassar/064.json",
+     "ayat": 18,
+     "bytes": 6893,
+     "sha256": "ef8df74e646609400dd4f248346d0bb38eeed15dbbf361d16b066f1cb345f80a"
+    },
+    {
+     "sura": 65,
+     "path": "moyassar/065.json",
+     "ayat": 12,
+     "bytes": 9261,
+     "sha256": "b0de67626617c1b5d618c9d137f07e546fdfb9b0c4663b38f46acfe4aa15acd1"
+    },
+    {
+     "sura": 66,
+     "path": "moyassar/066.json",
+     "ayat": 12,
+     "bytes": 6687,
+     "sha256": "d1ccf3ffbd744d235460e403c8ed0d64a320fecaf69634b8a54bccc41af485f7"
+    },
+    {
+     "sura": 67,
+     "path": "moyassar/067.json",
+     "ayat": 30,
+     "bytes": 12544,
+     "sha256": "f52a91feb37912517d9f7cf775a139671404c3d375360ae5b9a49309d7fe9c5b"
+    },
+    {
+     "sura": 68,
+     "path": "moyassar/068.json",
+     "ayat": 52,
+     "bytes": 32213,
+     "sha256": "b8861b8ba82663c1f97d9c314a84a8c9e08aaa3f86073ea1fb50477a0ab3744b"
+    },
+    {
+     "sura": 69,
+     "path": "moyassar/069.json",
+     "ayat": 52,
+     "bytes": 27458,
+     "sha256": "958449731912eab40244e66ecdd13988cd80829836fd09e46787c1fc07d59828"
+    },
+    {
+     "sura": 70,
+     "path": "moyassar/070.json",
+     "ayat": 44,
+     "bytes": 27987,
+     "sha256": "83efea8fbbab7fc5d5d53fb37946a9d8b253f4f53dfa862a498ee14c6b2f1bba"
+    },
+    {
+     "sura": 71,
+     "path": "moyassar/071.json",
+     "ayat": 28,
+     "bytes": 27811,
+     "sha256": "34ff3737134a8f796249f674dbd7690af32a2029a800ec6d9aa0987a41c8c98a"
+    },
+    {
+     "sura": 72,
+     "path": "moyassar/072.json",
+     "ayat": 28,
+     "bytes": 13197,
+     "sha256": "354533584a30b303325e064e0d804fb16f54523e84a1f45b6f06a98d8a4985fa"
+    },
+    {
+     "sura": 73,
+     "path": "moyassar/073.json",
+     "ayat": 20,
+     "bytes": 7770,
+     "sha256": "2845337a7797af3a671a1db7f21b4d2ba6efc7b5b24ffde0c650819ac5af6d3c"
+    },
+    {
+     "sura": 74,
+     "path": "moyassar/074.json",
+     "ayat": 56,
+     "bytes": 35385,
+     "sha256": "ad51301a9f53afbe185cd3d342c7ce94ca0ccf17fc6e15c77959b89c24839bfc"
+    },
+    {
+     "sura": 75,
+     "path": "moyassar/075.json",
+     "ayat": 40,
+     "bytes": 16596,
+     "sha256": "c0da65f3608679836626fd0ecf197cd5f41fdab944430bcff8a9b9e4f3d0956c"
+    },
+    {
+     "sura": 76,
+     "path": "moyassar/076.json",
+     "ayat": 31,
+     "bytes": 17393,
+     "sha256": "47d71436e636fb968493546c11fb420f69342fb95d2787410e3570c1abd0e36c"
+    },
+    {
+     "sura": 77,
+     "path": "moyassar/077.json",
+     "ayat": 50,
+     "bytes": 24777,
+     "sha256": "b906e1e1a3a50d2e1cce1cbab6410f4d8c4b8cea32c67311b66a2f856e035f3c"
+    },
+    {
+     "sura": 78,
+     "path": "moyassar/078.json",
+     "ayat": 40,
+     "bytes": 14394,
+     "sha256": "0d57a03dc5ffb1e9866fd2300a591d387ba41df607ee9e2262a1cd34129d0020"
+    },
+    {
+     "sura": 79,
+     "path": "moyassar/079.json",
+     "ayat": 46,
+     "bytes": 21423,
+     "sha256": "0e95225c937234374aca124b4909f2bab680fa0bbcdc2bbfe35398edeee64cb7"
+    },
+    {
+     "sura": 80,
+     "path": "moyassar/080.json",
+     "ayat": 42,
+     "bytes": 19966,
+     "sha256": "8ed6aa1769e76e8c02acb5b038c47e003f8d56ded0846f9a6a3eeb3666c5679b"
+    },
+    {
+     "sura": 81,
+     "path": "moyassar/081.json",
+     "ayat": 29,
+     "bytes": 23516,
+     "sha256": "aa017b84f0de0c01945c581509099053dae5c805fab5f693b2d576acd8ed21a6"
+    },
+    {
+     "sura": 82,
+     "path": "moyassar/082.json",
+     "ayat": 19,
+     "bytes": 7066,
+     "sha256": "414c9719b1bd00a75a40aa2bd6afe53c5b9df1a71eb1f2c23883f9c53c345aa4"
+    },
+    {
+     "sura": 83,
+     "path": "moyassar/083.json",
+     "ayat": 36,
+     "bytes": 21111,
+     "sha256": "16875aebbb5b0e5a1ca11b0db3edb6e750c899a00ad421443fb08cf0ace2d452"
+    },
+    {
+     "sura": 84,
+     "path": "moyassar/084.json",
+     "ayat": 25,
+     "bytes": 12963,
+     "sha256": "64181ceaa4bfa3ba3b601527fe2e6e824ad241d78897e77f494b75b46d1c6d36"
+    },
+    {
+     "sura": 85,
+     "path": "moyassar/085.json",
+     "ayat": 22,
+     "bytes": 17489,
+     "sha256": "365716e9e3f820ef55706ca73129c1f65b875fa629dba1e4d3edb902f84a09f4"
+    },
+    {
+     "sura": 86,
+     "path": "moyassar/086.json",
+     "ayat": 17,
+     "bytes": 7077,
+     "sha256": "479fef2a8fdbd22d4c48997c9d2ddd75197978a2c7629fdf96e597c91e277a0b"
+    },
+    {
+     "sura": 87,
+     "path": "moyassar/087.json",
+     "ayat": 19,
+     "bytes": 7676,
+     "sha256": "bd58b1328c370c240d6fce8d3301add3f58331a145a9633f850ba1a7cd9ebf2c"
+    },
+    {
+     "sura": 88,
+     "path": "moyassar/088.json",
+     "ayat": 26,
+     "bytes": 10257,
+     "sha256": "3ed6c6b585ccb0fc2b393fb2c86cbfc7b22556130a89c5cc38ab9819c74b9720"
+    },
+    {
+     "sura": 89,
+     "path": "moyassar/089.json",
+     "ayat": 30,
+     "bytes": 10374,
+     "sha256": "5d2ef3254d84abd78193d329e88ae7313a76e48c931f82f0a473de721938b5b5"
+    },
+    {
+     "sura": 90,
+     "path": "moyassar/090.json",
+     "ayat": 20,
+     "bytes": 5550,
+     "sha256": "04e98745c335055a223302e24bd5d9d1d8ea7dbb023deb90ab2a09d5f0374ae6"
+    },
+    {
+     "sura": 91,
+     "path": "moyassar/091.json",
+     "ayat": 15,
+     "bytes": 11165,
+     "sha256": "a0004be1d9f72a19e5ab52643d480c4a6615806ac6acc2cdb8bd3ec2aab3ad0e"
+    },
+    {
+     "sura": 92,
+     "path": "moyassar/092.json",
+     "ayat": 21,
+     "bytes": 6211,
+     "sha256": "526ec75141b45cfd798e7fb46996912245d1431f4d80358f37e6420ff0d8eff9"
+    },
+    {
+     "sura": 93,
+     "path": "moyassar/093.json",
+     "ayat": 11,
+     "bytes": 4148,
+     "sha256": "27395ce8d6d7a6057102465762a533a72559b7de156b24fb89c0b33aa469b652"
+    },
+    {
+     "sura": 94,
+     "path": "moyassar/094.json",
+     "ayat": 8,
+     "bytes": 1901,
+     "sha256": "c76291608a9d4144b3a66118cfe3ab66bcd6606fac8550f858b40c7b28ebb8e8"
+    },
+    {
+     "sura": 95,
+     "path": "moyassar/095.json",
+     "ayat": 8,
+     "bytes": 4639,
+     "sha256": "2cc84949ed0c8b36ec4c24f0f35534370c3dac7f35ca5f22e465abb06c42e104"
+    },
+    {
+     "sura": 96,
+     "path": "moyassar/096.json",
+     "ayat": 19,
+     "bytes": 11616,
+     "sha256": "c1c8f7a6b3caec0f52098e501b4b33de25a8f94371a779a3ffd6aa9fac3ef2d8"
+    },
+    {
+     "sura": 97,
+     "path": "moyassar/097.json",
+     "ayat": 5,
+     "bytes": 1269,
+     "sha256": "161c9d54205cf46ea2d0699e9bc5e6ec0a0f85bd60f61f3fefb80e5ff5ca5227"
+    },
+    {
+     "sura": 98,
+     "path": "moyassar/098.json",
+     "ayat": 8,
+     "bytes": 2645,
+     "sha256": "5a09ddf251d2eca3ae5c42eb65538b73bb0c77d48f12ac7cf4ce6cf3fbd3ab6b"
+    },
+    {
+     "sura": 99,
+     "path": "moyassar/099.json",
+     "ayat": 8,
+     "bytes": 2147,
+     "sha256": "e080d79e4a3bf1f070cd23a764991426dd43cd5830200118ab3aaace03edf82b"
+    },
+    {
+     "sura": 100,
+     "path": "moyassar/100.json",
+     "ayat": 11,
+     "bytes": 1964,
+     "sha256": "839c5cbc69be6e59426e6544809c997596a81755da3b890240e893ca9bd8a9a5"
+    },
+    {
+     "sura": 101,
+     "path": "moyassar/101.json",
+     "ayat": 11,
+     "bytes": 1681,
+     "sha256": "90a12a356cc91a886466463549369a3eb373b0d848a17f7c0078680afcc38cb2"
+    },
+    {
+     "sura": 102,
+     "path": "moyassar/102.json",
+     "ayat": 8,
+     "bytes": 2506,
+     "sha256": "402f65c00647855c2a83c82273e7455aa776e541d01c8b0cf5acd50524986939"
+    },
+    {
+     "sura": 103,
+     "path": "moyassar/103.json",
+     "ayat": 3,
+     "bytes": 1375,
+     "sha256": "dd198641e363d09647aeaccea40cc5ae3504978fc317cd511fbc3da75cfd426f"
+    },
+    {
+     "sura": 104,
+     "path": "moyassar/104.json",
+     "ayat": 9,
+     "bytes": 1653,
+     "sha256": "57a580eec95c864ddfb402b3ee9f54cfac881b3a666876087e434af7105796c7"
+    },
+    {
+     "sura": 105,
+     "path": "moyassar/105.json",
+     "ayat": 5,
+     "bytes": 1258,
+     "sha256": "8fbeb69ec3f3d895bff943be86b80bcc53ee02acfbe57c4afa6673fe1d695e44"
+    },
+    {
+     "sura": 106,
+     "path": "moyassar/106.json",
+     "ayat": 4,
+     "bytes": 1446,
+     "sha256": "861cbac1fc059cd8b2619a1bbc07c71eeaa7b8c43805e5309fce2e3c9853a410"
+    },
+    {
+     "sura": 107,
+     "path": "moyassar/107.json",
+     "ayat": 7,
+     "bytes": 1601,
+     "sha256": "fe968d01b4bbaf275f242ec0a811ca96ac98b5b7def66ce09e5864e9e5e02fae"
+    },
+    {
+     "sura": 108,
+     "path": "moyassar/108.json",
+     "ayat": 3,
+     "bytes": 1089,
+     "sha256": "d5d0b1561c2bc5b8bf693e831464c940a681d478686f9f16b87168dc71b3be7f"
+    },
+    {
+     "sura": 109,
+     "path": "moyassar/109.json",
+     "ayat": 6,
+     "bytes": 1385,
+     "sha256": "dc53e16f5d9bfd2f9923a8d570b856244140563cd00129b9df1bf37531c371a7"
+    },
+    {
+     "sura": 110,
+     "path": "moyassar/110.json",
+     "ayat": 3,
+     "bytes": 1110,
+     "sha256": "859a0cccdd996e8ef1915e04b540198a5162d100fba20a7d9a812e45e838f75d"
+    },
+    {
+     "sura": 111,
+     "path": "moyassar/111.json",
+     "ayat": 5,
+     "bytes": 1424,
+     "sha256": "46374ba2e6a4b005bb4330358b7e8aa9cff53f2db656089c103ac055421502cb"
+    },
+    {
+     "sura": 112,
+     "path": "moyassar/112.json",
+     "ayat": 4,
+     "bytes": 1202,
+     "sha256": "c21650545a88c0d63121efe3990352b3c0f651a41204aeef077eee5687c54870"
+    },
+    {
+     "sura": 113,
+     "path": "moyassar/113.json",
+     "ayat": 5,
+     "bytes": 1169,
+     "sha256": "8764c1ea91f21dc54eb45705a04a46eb518a8d84b5f6970e649920ee8470b1ef"
+    },
+    {
+     "sura": 114,
+     "path": "moyassar/114.json",
+     "ayat": 6,
+     "bytes": 1121,
+     "sha256": "620a2acf20728927bfb6a85609d1e34b991fc207f1578fce5017572766817d7c"
+    }
+   ]
+  },
+  "mokhtasar": {
+   "id": "mokhtasar",
+   "apiKey": "arabic_mokhtasar",
+   "title": "المختصر في تفسير القرآن الكريم",
+   "author": "مركز تفسير للدراسات القرآنية",
+   "publisher": "مركز تفسير للدراسات القرآنية",
+   "version": "1.0.0",
+   "versionDate": "2017-02-15",
+   "url": "https://quranenc.com/ar/browse/arabic_mokhtasar",
+   "filePattern": "data/tafsir/mokhtasar/NNN.json",
+   "suras": 114,
+   "ayatTotal": 6236,
+   "files": [
+    {
+     "sura": 1,
+     "path": "mokhtasar/001.json",
+     "ayat": 7,
+     "bytes": 2821,
+     "sha256": "fd99f03d7f4b89f147ab575df4a00450c7a98140252dbb3ba61546e823b072cd"
+    },
+    {
+     "sura": 2,
+     "path": "mokhtasar/002.json",
+     "ayat": 286,
+     "bytes": 158574,
+     "sha256": "99f114ef1d2c37ca7be8eb413c9e9cd9e51f45daa6ce1655115b69abef7f4f2e"
+    },
+    {
+     "sura": 3,
+     "path": "mokhtasar/003.json",
+     "ayat": 200,
+     "bytes": 89262,
+     "sha256": "67bbe5a45cabab1c3b1106c1023542d9b5fe0ea26187f6c8fcbc6924052e493f"
+    },
+    {
+     "sura": 4,
+     "path": "mokhtasar/004.json",
+     "ayat": 176,
+     "bytes": 90418,
+     "sha256": "98a3a347f1af470e52f0ec30139bd6ded33187ae233d5574a7322a43424b19de"
+    },
+    {
+     "sura": 5,
+     "path": "mokhtasar/005.json",
+     "ayat": 120,
+     "bytes": 67434,
+     "sha256": "35b3b5c31bac978f1974ca5a5c62d57b818b2e985652103d98c000a0631a0152"
+    },
+    {
+     "sura": 6,
+     "path": "mokhtasar/006.json",
+     "ayat": 165,
+     "bytes": 77454,
+     "sha256": "b7e468b4c972ff1c75b3b9876718f278001a21ec9e0157ab6624668f8a5dcea4"
+    },
+    {
+     "sura": 7,
+     "path": "mokhtasar/007.json",
+     "ayat": 206,
+     "bytes": 90285,
+     "sha256": "bb263ff2c0f4688623a44e434b632795622323498f5e750b918ba3c78e2300a0"
+    },
+    {
+     "sura": 8,
+     "path": "mokhtasar/008.json",
+     "ayat": 75,
+     "bytes": 36023,
+     "sha256": "031848ac05b08f976650d981142dae445d338775d30b7a603fa0cf6e8ce29744"
+    },
+    {
+     "sura": 9,
+     "path": "mokhtasar/009.json",
+     "ayat": 129,
+     "bytes": 66211,
+     "sha256": "f689fbaab17ff7864e1602f2dff321dc7b1acadb10070594b888a4c73151d4b3"
+    },
+    {
+     "sura": 10,
+     "path": "mokhtasar/010.json",
+     "ayat": 109,
+     "bytes": 43952,
+     "sha256": "cb9419d48c44de608d6f556702806b8a9609c54d7a558b61e16a016595bc64a8"
+    },
+    {
+     "sura": 11,
+     "path": "mokhtasar/011.json",
+     "ayat": 123,
+     "bytes": 45502,
+     "sha256": "50b8eb7a577998845fd6c9171120c88af4e68a5e6a63140179627a9b7272dbc7"
+    },
+    {
+     "sura": 12,
+     "path": "mokhtasar/012.json",
+     "ayat": 111,
+     "bytes": 40526,
+     "sha256": "99ee4a92b920dad1f44f7a3baf90689289baddd94518d6efb753e2c4d9408b00"
+    },
+    {
+     "sura": 13,
+     "path": "mokhtasar/013.json",
+     "ayat": 43,
+     "bytes": 23318,
+     "sha256": "0ea019c12297635cb95a9b3e2083cf164fd9ff2040143ebae0ed55a5b5f997ad"
+    },
+    {
+     "sura": 14,
+     "path": "mokhtasar/014.json",
+     "ayat": 52,
+     "bytes": 22532,
+     "sha256": "c2fe388049730f9f150dae423b7955090f2377db5e93a96f6c9f2b14dc931ebe"
+    },
+    {
+     "sura": 15,
+     "path": "mokhtasar/015.json",
+     "ayat": 99,
+     "bytes": 17041,
+     "sha256": "69aeb721d310490803dbc72b076f7178be2969ee89bcc316eba4ea8cf7fc860f"
+    },
+    {
+     "sura": 16,
+     "path": "mokhtasar/016.json",
+     "ayat": 128,
+     "bytes": 49554,
+     "sha256": "aba73154290c7786e9a7223a9ba4855b0d1d5d9c17dc70dcbb928e5537186234"
+    },
+    {
+     "sura": 17,
+     "path": "mokhtasar/017.json",
+     "ayat": 111,
+     "bytes": 39749,
+     "sha256": "c26bcd41598b6423d38e43baf709683906e6765abf2257047197e7d6f872b8d9"
+    },
+    {
+     "sura": 18,
+     "path": "mokhtasar/018.json",
+     "ayat": 110,
+     "bytes": 38018,
+     "sha256": "d00887f475a2f0e74a7dfc7771f142c185bb86a410b24655ecf130005ad3429f"
+    },
+    {
+     "sura": 19,
+     "path": "mokhtasar/019.json",
+     "ayat": 98,
+     "bytes": 23234,
+     "sha256": "1709b0dba8b252737bedf9c98d6703d0b8584f35d6504c23696673cf5641c9f7"
+    },
+    {
+     "sura": 20,
+     "path": "mokhtasar/020.json",
+     "ayat": 135,
+     "bytes": 30911,
+     "sha256": "b803713986a19ed19803db620df9b6620b43a68d52945ae9c5c684dd967c8def"
+    },
+    {
+     "sura": 21,
+     "path": "mokhtasar/021.json",
+     "ayat": 112,
+     "bytes": 30148,
+     "sha256": "2114fbfe6bf67e4be82fb9aa7c2cd0e90b8a680b9a7e7942e4db65b7eaf5fa69"
+    },
+    {
+     "sura": 22,
+     "path": "mokhtasar/022.json",
+     "ayat": 78,
+     "bytes": 31375,
+     "sha256": "346ca6ea7661d164c38a1a748f25c409d6d11aee0ba6248bab7b8f80cca862a9"
+    },
+    {
+     "sura": 23,
+     "path": "mokhtasar/023.json",
+     "ayat": 118,
+     "bytes": 26882,
+     "sha256": "6f040fafc591c650f6ee1129e46c2169f973aaebe84563d504bd2e79138efd88"
+    },
+    {
+     "sura": 24,
+     "path": "mokhtasar/024.json",
+     "ayat": 64,
+     "bytes": 29600,
+     "sha256": "578583af3e7265aaa983f27d9ffd2b34ab8baaf7fca9b634cf07420049062c2d"
+    },
+    {
+     "sura": 25,
+     "path": "mokhtasar/025.json",
+     "ayat": 77,
+     "bytes": 22580,
+     "sha256": "cd1ca8eac5cde4bb0a91fd145270e5d37009d587d50b9ffb1b01a1a404a34a23"
+    },
+    {
+     "sura": 26,
+     "path": "mokhtasar/026.json",
+     "ayat": 227,
+     "bytes": 34950,
+     "sha256": "79373ac1be643810c6c431edb7dcd30fc3bc8adca6e3020f3514f94062e4b82c"
+    },
+    {
+     "sura": 27,
+     "path": "mokhtasar/027.json",
+     "ayat": 93,
+     "bytes": 26972,
+     "sha256": "f717a7103e17dfca62fef7a1031fbdd9f8f478575f2ee5bb2bf582f7d802d479"
+    },
+    {
+     "sura": 28,
+     "path": "mokhtasar/028.json",
+     "ayat": 88,
+     "bytes": 32780,
+     "sha256": "72713ffc11064a6fc2b32d444a8c1444d01e7b6184657be90f4d83bfaaaf18ad"
+    },
+    {
+     "sura": 29,
+     "path": "mokhtasar/029.json",
+     "ayat": 69,
+     "bytes": 25744,
+     "sha256": "f6a729735464a3cb21ac589b3f47d8dc5ae67e3807503ae7e7a630670af0999c"
+    },
+    {
+     "sura": 30,
+     "path": "mokhtasar/030.json",
+     "ayat": 60,
+     "bytes": 20925,
+     "sha256": "558e67f0a7d4dde2eaef1efaf33c6379f3413a44d845ef46c2a93433cd1e55f8"
+    },
+    {
+     "sura": 31,
+     "path": "mokhtasar/031.json",
+     "ayat": 34,
+     "bytes": 12575,
+     "sha256": "d0d318eaf872727175b906ee436d77978de5f2d0b4c4a711b929ce32e95d8a1d"
+    },
+    {
+     "sura": 32,
+     "path": "mokhtasar/032.json",
+     "ayat": 30,
+     "bytes": 10275,
+     "sha256": "1126bc2d2958b9047f5d5161b3be750c499fab16678d75535a75886e5c7b8542"
+    },
+    {
+     "sura": 33,
+     "path": "mokhtasar/033.json",
+     "ayat": 73,
+     "bytes": 33916,
+     "sha256": "cd0d30597fe33dd9b0aec1287439bf649ea5ae63a3b5642bb2a3146a86be08d4"
+    },
+    {
+     "sura": 34,
+     "path": "mokhtasar/034.json",
+     "ayat": 54,
+     "bytes": 22737,
+     "sha256": "4dcbaaf133dcc617b990cd4422d345d3b0b9f203cdc59447ff70e589f082fdcc"
+    },
+    {
+     "sura": 35,
+     "path": "mokhtasar/035.json",
+     "ayat": 45,
+     "bytes": 18858,
+     "sha256": "a1a6d9f64270dc42192e52a50d0524dc8a278bde687a281c1d0b74f11b21299c"
+    },
+    {
+     "sura": 36,
+     "path": "mokhtasar/036.json",
+     "ayat": 83,
+     "bytes": 23622,
+     "sha256": "a37c9ee2db0795ca61651227790ba64737c27d250290fa2d2ad52ba3818f51ff"
+    },
+    {
+     "sura": 37,
+     "path": "mokhtasar/037.json",
+     "ayat": 182,
+     "bytes": 32251,
+     "sha256": "94badbae5a3bb9d1ab804ffd72754db5c668e77699afde94e896ecb560900492"
+    },
+    {
+     "sura": 38,
+     "path": "mokhtasar/038.json",
+     "ayat": 88,
+     "bytes": 20669,
+     "sha256": "5a2590ed05b7c839774027478df565227595ada6ad4364d1ba0a5c84a944f210"
+    },
+    {
+     "sura": 39,
+     "path": "mokhtasar/039.json",
+     "ayat": 75,
+     "bytes": 28319,
+     "sha256": "6477d0ab1d67350f3c266560a66a0c783733da0cf9c033a9f5ee5c10953270f0"
+    },
+    {
+     "sura": 40,
+     "path": "mokhtasar/040.json",
+     "ayat": 85,
+     "bytes": 29564,
+     "sha256": "40998928db60253bc931c63d76db43b53655268a7cc9c1fe41341ae1865fbc22"
+    },
+    {
+     "sura": 41,
+     "path": "mokhtasar/041.json",
+     "ayat": 54,
+     "bytes": 19481,
+     "sha256": "d48a9c75da088f56267edc0dbeea969fe6b4e0d9a6eef516c3c98c45d8801c5a"
+    },
+    {
+     "sura": 42,
+     "path": "mokhtasar/042.json",
+     "ayat": 53,
+     "bytes": 21263,
+     "sha256": "b21ac5ba8679d2ecb29170273c51c6e3b8492c0a6db31185ec8cbd48a9910e44"
+    },
+    {
+     "sura": 43,
+     "path": "mokhtasar/043.json",
+     "ayat": 89,
+     "bytes": 21075,
+     "sha256": "c132207efdf50fc2001d33ca8078fc113869a1a913d4eeb74209cacd4b6645ea"
+    },
+    {
+     "sura": 44,
+     "path": "mokhtasar/044.json",
+     "ayat": 59,
+     "bytes": 9510,
+     "sha256": "cb89aa7000831286dd52162c5054159e797846e01391c6670804277e46fe8bea"
+    },
+    {
+     "sura": 45,
+     "path": "mokhtasar/045.json",
+     "ayat": 37,
+     "bytes": 12298,
+     "sha256": "dbca10f10e37e14c32d1878ee9f1be32153df8643d3fce3c5354e6b365062187"
+    },
+    {
+     "sura": 46,
+     "path": "mokhtasar/046.json",
+     "ayat": 35,
+     "bytes": 15153,
+     "sha256": "5e9de52b86f677e4546df86928169334050b584628d137dbdfa582f7be8c3175"
+    },
+    {
+     "sura": 47,
+     "path": "mokhtasar/047.json",
+     "ayat": 38,
+     "bytes": 14818,
+     "sha256": "7ee6329a441e70f679112cef9e867785661ef14cd5948a3a66f7498b73667e76"
+    },
+    {
+     "sura": 48,
+     "path": "mokhtasar/048.json",
+     "ayat": 29,
+     "bytes": 14411,
+     "sha256": "423ee470627218ad89d97a46d2694da64b1357656515b105fd45276bf89de05a"
+    },
+    {
+     "sura": 49,
+     "path": "mokhtasar/049.json",
+     "ayat": 18,
+     "bytes": 9087,
+     "sha256": "edaa5a1c54b5a766e405923b9de767203755a5532e453898688a5d583f8b0be1"
+    },
+    {
+     "sura": 50,
+     "path": "mokhtasar/050.json",
+     "ayat": 45,
+     "bytes": 9471,
+     "sha256": "c75a09b54c6e2580e9fdc6f2526cae1343e5d3b571c81963f1614d2fdec030e1"
+    },
+    {
+     "sura": 51,
+     "path": "mokhtasar/051.json",
+     "ayat": 60,
+     "bytes": 10123,
+     "sha256": "46145a43f31bdaaa41facc5a77cc55abbf4696ef3351c547b302efb6dee2e138"
+    },
+    {
+     "sura": 52,
+     "path": "mokhtasar/052.json",
+     "ayat": 49,
+     "bytes": 8897,
+     "sha256": "a979e7cfba0406549ba60995e4fcebdcee5ad27fa530f6ff984fe9afcaac56c9"
+    },
+    {
+     "sura": 53,
+     "path": "mokhtasar/053.json",
+     "ayat": 62,
+     "bytes": 9740,
+     "sha256": "6ded4ecca92506518185e134b6d2ceb338ed2a86ed2e6166fb51ddb2e99c1874"
+    },
+    {
+     "sura": 54,
+     "path": "mokhtasar/054.json",
+     "ayat": 55,
+     "bytes": 10021,
+     "sha256": "1ed8e38447220a021548e80dcdb43c6765600d3bdab39409731b484c56e1cb4c"
+    },
+    {
+     "sura": 55,
+     "path": "mokhtasar/055.json",
+     "ayat": 78,
+     "bytes": 9987,
+     "sha256": "5a25d8b1bcacd5baa6d421ea23ff0954629d2603899a517cf3f219dbf2f31e5a"
+    },
+    {
+     "sura": 56,
+     "path": "mokhtasar/056.json",
+     "ayat": 96,
+     "bytes": 11335,
+     "sha256": "fecf72e80b3b777408e81eabc983cf139d7266f5920561872f921cde98d94dc8"
+    },
+    {
+     "sura": 57,
+     "path": "mokhtasar/057.json",
+     "ayat": 29,
+     "bytes": 13783,
+     "sha256": "9af2bd296c1c8e1be8858bc1e8c4189ddfc57bb3625cf1dacee8c0459c745a27"
+    },
+    {
+     "sura": 58,
+     "path": "mokhtasar/058.json",
+     "ayat": 22,
+     "bytes": 12224,
+     "sha256": "ffdef5795d62ee3bd27f78cd4901b02be04f25e0fe3f218265512d24643710bc"
+    },
+    {
+     "sura": 59,
+     "path": "mokhtasar/059.json",
+     "ayat": 24,
+     "bytes": 12446,
+     "sha256": "3d33acf2b15e22a76ef25b1f6efebd5639adf51fbafda74e04d4526259c92c0c"
+    },
+    {
+     "sura": 60,
+     "path": "mokhtasar/060.json",
+     "ayat": 13,
+     "bytes": 8135,
+     "sha256": "4285ae805543a59fac3fd44a4b48882b0cbc4e2b43e05cabaaa8949d2644cafe"
+    },
+    {
+     "sura": 61,
+     "path": "mokhtasar/061.json",
+     "ayat": 14,
+     "bytes": 5385,
+     "sha256": "f579c42e4be6c4fb0132ebd59acda8d8fb2c3419ca9cbf34a801f73a8f328157"
+    },
+    {
+     "sura": 62,
+     "path": "mokhtasar/062.json",
+     "ayat": 11,
+     "bytes": 5073,
+     "sha256": "c5ce6eccb277d52f696ad9ec005c76ee22280aa793ef605d5e4f105a6a9d8b17"
+    },
+    {
+     "sura": 63,
+     "path": "mokhtasar/063.json",
+     "ayat": 11,
+     "bytes": 4962,
+     "sha256": "d40e531c4fe37e2933f625e77b869ca825065c8cab74b9eb4261ea70a7d9c454"
+    },
+    {
+     "sura": 64,
+     "path": "mokhtasar/064.json",
+     "ayat": 18,
+     "bytes": 7391,
+     "sha256": "e2ff0f927d15498fd9678e3651d4a506f0570fdd9691714a04e31c5ed5c0607a"
+    },
+    {
+     "sura": 65,
+     "path": "mokhtasar/065.json",
+     "ayat": 12,
+     "bytes": 6910,
+     "sha256": "c5a057187e325a82bf6b7c76980530b7074e3f3b55b046b36bea839979969c2f"
+    },
+    {
+     "sura": 66,
+     "path": "mokhtasar/066.json",
+     "ayat": 12,
+     "bytes": 6116,
+     "sha256": "46491eaac1e5daf556c39c98067c6ff0003864b94c1ebf26f1ff192cded38f07"
+    },
+    {
+     "sura": 67,
+     "path": "mokhtasar/067.json",
+     "ayat": 30,
+     "bytes": 8270,
+     "sha256": "ec805dbe7a77a654c370a026f1682ec5923ff55ef3bd6644f8a71c72ca2326e0"
+    },
+    {
+     "sura": 68,
+     "path": "mokhtasar/068.json",
+     "ayat": 52,
+     "bytes": 8289,
+     "sha256": "d9d574fa0911a55a617eddf49c04da5d7ad670421f8b3973cca5a98a9a619707"
+    },
+    {
+     "sura": 69,
+     "path": "mokhtasar/069.json",
+     "ayat": 52,
+     "bytes": 6721,
+     "sha256": "9501e85c0ceaff18e033dfb3728dfe69f2042a5a53e7feb38dc3ee09c6fba668"
+    },
+    {
+     "sura": 70,
+     "path": "mokhtasar/070.json",
+     "ayat": 44,
+     "bytes": 6415,
+     "sha256": "63b44dc21a4c0a9e84b5dd388610d6808dfeb22427f8d3e8ad37beb4b7e0f867"
+    },
+    {
+     "sura": 71,
+     "path": "mokhtasar/071.json",
+     "ayat": 28,
+     "bytes": 5965,
+     "sha256": "f57728f2eaa705482bae9fee0fdd59997b91d7c7cca6d59c70f5286e010673e4"
+    },
+    {
+     "sura": 72,
+     "path": "mokhtasar/072.json",
+     "ayat": 28,
+     "bytes": 7200,
+     "sha256": "cd1d2cb386aafa2d18179c7d6fe72c955753d81ad52d841d8f0d9195ae7e1de5"
+    },
+    {
+     "sura": 73,
+     "path": "mokhtasar/073.json",
+     "ayat": 20,
+     "bytes": 4878,
+     "sha256": "ce96ff74722b13be2772b1870bc85e9de2a708af69ab0781cf05891407c32c41"
+    },
+    {
+     "sura": 74,
+     "path": "mokhtasar/074.json",
+     "ayat": 56,
+     "bytes": 7430,
+     "sha256": "dcb2e95edf4dff94831d45d83ddeb7ad345e0aae22ef69beb3eefdaa6ff9d56a"
+    },
+    {
+     "sura": 75,
+     "path": "mokhtasar/075.json",
+     "ayat": 40,
+     "bytes": 5129,
+     "sha256": "1bda075224a5b09711e080d5e15f6c33fed8efe186101b2b4804bd0047eb238a"
+    },
+    {
+     "sura": 76,
+     "path": "mokhtasar/076.json",
+     "ayat": 31,
+     "bytes": 6727,
+     "sha256": "14f1174d04884acb554b616e3df3f36f55314e16b1b9e38de2cf1cf979447038"
+    },
+    {
+     "sura": 77,
+     "path": "mokhtasar/077.json",
+     "ayat": 50,
+     "bytes": 6206,
+     "sha256": "55ed911d95b7c3654140a363fab3b270dfb5c8e6eaea20e6403b3cea9aceffef"
+    },
+    {
+     "sura": 78,
+     "path": "mokhtasar/078.json",
+     "ayat": 40,
+     "bytes": 5564,
+     "sha256": "df5436c13144e0e85a497a3078541ef84e7eaba66b96b0018c71c1a4401a501f"
+    },
+    {
+     "sura": 79,
+     "path": "mokhtasar/079.json",
+     "ayat": 46,
+     "bytes": 5987,
+     "sha256": "da4581660f5471364bf9cba55c78c45c01a28adacfec9474acf493598abfd549"
+    },
+    {
+     "sura": 80,
+     "path": "mokhtasar/080.json",
+     "ayat": 42,
+     "bytes": 4299,
+     "sha256": "79b3533724dd48db8a368b2a888bf8156a3e0293b3fc9b1f9db005b448593d43"
+    },
+    {
+     "sura": 81,
+     "path": "mokhtasar/081.json",
+     "ayat": 29,
+     "bytes": 3491,
+     "sha256": "cf3da3489480dc149d30bf272b84b6633716d759390e58545469368f1edec8e9"
+    },
+    {
+     "sura": 82,
+     "path": "mokhtasar/082.json",
+     "ayat": 19,
+     "bytes": 2458,
+     "sha256": "a104e8af9b70ed8979ca3bb8d043ef395e03cfc5d930d1b7a60997d20c9cd3f8"
+    },
+    {
+     "sura": 83,
+     "path": "mokhtasar/083.json",
+     "ayat": 36,
+     "bytes": 5106,
+     "sha256": "932497a82193ef4abf6d13d9877481005cb0ce8b015a8a828a80b3b2350e86ab"
+    },
+    {
+     "sura": 84,
+     "path": "mokhtasar/084.json",
+     "ayat": 25,
+     "bytes": 2982,
+     "sha256": "9863ec17d2c12f0bee93f75fa714694c4287900cc0e05e4930ffb1268e38c946"
+    },
+    {
+     "sura": 85,
+     "path": "mokhtasar/085.json",
+     "ayat": 22,
+     "bytes": 3645,
+     "sha256": "77dab8d0838f72274ce6d8a55212e619f29c452eb88fc1e54dc7e56aa2efb93b"
+    },
+    {
+     "sura": 86,
+     "path": "mokhtasar/086.json",
+     "ayat": 17,
+     "bytes": 2639,
+     "sha256": "5a40ab3a7e81b0a6bde9cef4b3f11f193fc5812b9c4fcd7d726e7703e9d079d8"
+    },
+    {
+     "sura": 87,
+     "path": "mokhtasar/087.json",
+     "ayat": 19,
+     "bytes": 3069,
+     "sha256": "0f2855e36c943091966b55e60d06ba22d26cef2c26c568e8ed0220c783ad0c34"
+    },
+    {
+     "sura": 88,
+     "path": "mokhtasar/088.json",
+     "ayat": 26,
+     "bytes": 3376,
+     "sha256": "f665f740cea606659aa45c360635fae1b0096bd2c2c1a4339360e76b138351b2"
+    },
+    {
+     "sura": 89,
+     "path": "mokhtasar/089.json",
+     "ayat": 30,
+     "bytes": 4729,
+     "sha256": "ebfea2ffedfb0511991f229470faff7450257b1387d88ad4f930685b6758ea25"
+    },
+    {
+     "sura": 90,
+     "path": "mokhtasar/090.json",
+     "ayat": 20,
+     "bytes": 2720,
+     "sha256": "11eaeed1b53fa49fc2cc83b681823b96319695c2f9366d574f02dee3c54a00ae"
+    },
+    {
+     "sura": 91,
+     "path": "mokhtasar/091.json",
+     "ayat": 15,
+     "bytes": 2349,
+     "sha256": "580c7f1d48a950774200d6a77d2aee46bf77df68136f667094a06b83e3628e66"
+    },
+    {
+     "sura": 92,
+     "path": "mokhtasar/092.json",
+     "ayat": 21,
+     "bytes": 2883,
+     "sha256": "3b1cf9dc6ed7fdb5657acf26dcba194cd5df5fc1208e6f3486d2918026637e94"
+    },
+    {
+     "sura": 93,
+     "path": "mokhtasar/093.json",
+     "ayat": 11,
+     "bytes": 1658,
+     "sha256": "d88e2668fbcf4d4c1736f7179b27381a3ddf0aa1aa35ac0dfe6ff897f4fade79"
+    },
+    {
+     "sura": 94,
+     "path": "mokhtasar/094.json",
+     "ayat": 8,
+     "bytes": 1416,
+     "sha256": "d4eb4b0774c1cfdfe122aad50f8fd8e1a0c3370851e669b65f8f159842b1d673"
+    },
+    {
+     "sura": 95,
+     "path": "mokhtasar/095.json",
+     "ayat": 8,
+     "bytes": 1947,
+     "sha256": "dce781e5341d6371cd82bbe7f691191c30014548a4a7e4512259bef5a07bdbc3"
+    },
+    {
+     "sura": 96,
+     "path": "mokhtasar/096.json",
+     "ayat": 19,
+     "bytes": 3089,
+     "sha256": "d6305d4da23f5100c6fd55710f2534445afa4620ac99cc9152eca3f239768fb9"
+    },
+    {
+     "sura": 97,
+     "path": "mokhtasar/097.json",
+     "ayat": 5,
+     "bytes": 1419,
+     "sha256": "387d3d609b8dab96b551255c9f102a7281d3f39e910d6567633348dc41c32de2"
+    },
+    {
+     "sura": 98,
+     "path": "mokhtasar/098.json",
+     "ayat": 8,
+     "bytes": 2586,
+     "sha256": "77e1e94662d125980bfbf957a71307e92facff89e88c9cdf950551940102414e"
+    },
+    {
+     "sura": 99,
+     "path": "mokhtasar/099.json",
+     "ayat": 8,
+     "bytes": 1436,
+     "sha256": "fd7200131fd2fe667a01152b37f733dc66072d71284fd1071f49b10764e5fb22"
+    },
+    {
+     "sura": 100,
+     "path": "mokhtasar/100.json",
+     "ayat": 11,
+     "bytes": 1837,
+     "sha256": "06e912f6cfef5677b75f129e0fcb75212b41873e5c3527b02effc1fe1aed7778"
+    },
+    {
+     "sura": 101,
+     "path": "mokhtasar/101.json",
+     "ayat": 11,
+     "bytes": 1560,
+     "sha256": "a1ac4a47591bc802474ef97fdf750acf26f70637574d78d3ea9c15274d5ec0ec"
+    },
+    {
+     "sura": 102,
+     "path": "mokhtasar/102.json",
+     "ayat": 8,
+     "bytes": 1408,
+     "sha256": "9e95661334bd60aff208ea375b5ad8015a8d72ae01c769175ae4e61697a8dc48"
+    },
+    {
+     "sura": 103,
+     "path": "mokhtasar/103.json",
+     "ayat": 3,
+     "bytes": 943,
+     "sha256": "6e523f01a0fc70d1aeb003798a0a0518f122f0fa07aba6f53d9a03d04f6d9d93"
+    },
+    {
+     "sura": 104,
+     "path": "mokhtasar/104.json",
+     "ayat": 9,
+     "bytes": 1441,
+     "sha256": "d32b319b0c276ef73950133de634feb0690f3f3e330e6279ac1ebe1801868b83"
+    },
+    {
+     "sura": 105,
+     "path": "mokhtasar/105.json",
+     "ayat": 5,
+     "bytes": 1151,
+     "sha256": "7d1420cc7925693bc6e935de9f6696d3dfeab5a156311ada759792b0d5f6e255"
+    },
+    {
+     "sura": 106,
+     "path": "mokhtasar/106.json",
+     "ayat": 4,
+     "bytes": 1034,
+     "sha256": "0244ec9c819fd5fcad8cb7a27f810d7a81666fcc49ba1e4a36d304c68f07df9f"
+    },
+    {
+     "sura": 107,
+     "path": "mokhtasar/107.json",
+     "ayat": 7,
+     "bytes": 1309,
+     "sha256": "18e23275ffe77543b755cb00f235a4aa5e5c019b362a1725841de0d39fff95f6"
+    },
+    {
+     "sura": 108,
+     "path": "mokhtasar/108.json",
+     "ayat": 3,
+     "bytes": 1008,
+     "sha256": "1dd6be739f9b7df640a4c8a3daf7dd6cf96937866ed0c2352b4ddff1d0cc2b17"
+    },
+    {
+     "sura": 109,
+     "path": "mokhtasar/109.json",
+     "ayat": 6,
+     "bytes": 1099,
+     "sha256": "14c16d98d442ad8f4db27d9bb90cd56b96a32f1fcc9020564405315264872ca0"
+    },
+    {
+     "sura": 110,
+     "path": "mokhtasar/110.json",
+     "ayat": 3,
+     "bytes": 1074,
+     "sha256": "fadbe64c54cabc8754ba889224111c5d76e7921af452db0ff21165de57622c01"
+    },
+    {
+     "sura": 111,
+     "path": "mokhtasar/111.json",
+     "ayat": 5,
+     "bytes": 1245,
+     "sha256": "b5686b0e9ce80e0fff9021bc2d5e5fccc53535b9051484a5e45cd7d6e703a767"
+    },
+    {
+     "sura": 112,
+     "path": "mokhtasar/112.json",
+     "ayat": 4,
+     "bytes": 992,
+     "sha256": "d0b76766202388f7f76e000d8dfd502ca35eeb433c4af721ee31aa891011fd19"
+    },
+    {
+     "sura": 113,
+     "path": "mokhtasar/113.json",
+     "ayat": 5,
+     "bytes": 1011,
+     "sha256": "7cc8d438a5b4897c8ea277867be2f554bf9e5f9db0a6932f32a3379bb85c8e70"
+    },
+    {
+     "sura": 114,
+     "path": "mokhtasar/114.json",
+     "ayat": 6,
+     "bytes": 1096,
+     "sha256": "268c268b475834dddcf7ba5f8500f8afda4a1984683b138548ad04cdbaa0905d"
+    }
+   ]
+  }
+ },
+ "verification": {
+  "moyassar": {
+   "ayatTotal": 6236,
+   "expected": 6236,
+   "missingKeys": 0,
+   "extraKeys": 0,
+   "emptyTexts": 0,
+   "suras": 114,
+   "perSuraCounts": {
+    "1": 7,
+    "2": 286,
+    "3": 200,
+    "4": 176,
+    "5": 120,
+    "6": 165,
+    "7": 206,
+    "8": 75,
+    "9": 129,
+    "10": 109,
+    "11": 123,
+    "12": 111,
+    "13": 43,
+    "14": 52,
+    "15": 99,
+    "16": 128,
+    "17": 111,
+    "18": 110,
+    "19": 98,
+    "20": 135,
+    "21": 112,
+    "22": 78,
+    "23": 118,
+    "24": 64,
+    "25": 77,
+    "26": 227,
+    "27": 93,
+    "28": 88,
+    "29": 69,
+    "30": 60,
+    "31": 34,
+    "32": 30,
+    "33": 73,
+    "34": 54,
+    "35": 45,
+    "36": 83,
+    "37": 182,
+    "38": 88,
+    "39": 75,
+    "40": 85,
+    "41": 54,
+    "42": 53,
+    "43": 89,
+    "44": 59,
+    "45": 37,
+    "46": 35,
+    "47": 38,
+    "48": 29,
+    "49": 18,
+    "50": 45,
+    "51": 60,
+    "52": 49,
+    "53": 62,
+    "54": 55,
+    "55": 78,
+    "56": 96,
+    "57": 29,
+    "58": 22,
+    "59": 24,
+    "60": 13,
+    "61": 14,
+    "62": 11,
+    "63": 11,
+    "64": 18,
+    "65": 12,
+    "66": 12,
+    "67": 30,
+    "68": 52,
+    "69": 52,
+    "70": 44,
+    "71": 28,
+    "72": 28,
+    "73": 20,
+    "74": 56,
+    "75": 40,
+    "76": 31,
+    "77": 50,
+    "78": 40,
+    "79": 46,
+    "80": 42,
+    "81": 29,
+    "82": 19,
+    "83": 36,
+    "84": 25,
+    "85": 22,
+    "86": 17,
+    "87": 19,
+    "88": 26,
+    "89": 30,
+    "90": 20,
+    "91": 15,
+    "92": 21,
+    "93": 11,
+    "94": 8,
+    "95": 8,
+    "96": 19,
+    "97": 5,
+    "98": 8,
+    "99": 8,
+    "100": 11,
+    "101": 11,
+    "102": 8,
+    "103": 3,
+    "104": 9,
+    "105": 5,
+    "106": 4,
+    "107": 7,
+    "108": 3,
+    "109": 6,
+    "110": 3,
+    "111": 5,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   }
+  },
+  "mokhtasar": {
+   "ayatTotal": 6236,
+   "expected": 6236,
+   "missingKeys": 0,
+   "extraKeys": 0,
+   "emptyTexts": 0,
+   "suras": 114,
+   "perSuraCounts": {
+    "1": 7,
+    "2": 286,
+    "3": 200,
+    "4": 176,
+    "5": 120,
+    "6": 165,
+    "7": 206,
+    "8": 75,
+    "9": 129,
+    "10": 109,
+    "11": 123,
+    "12": 111,
+    "13": 43,
+    "14": 52,
+    "15": 99,
+    "16": 128,
+    "17": 111,
+    "18": 110,
+    "19": 98,
+    "20": 135,
+    "21": 112,
+    "22": 78,
+    "23": 118,
+    "24": 64,
+    "25": 77,
+    "26": 227,
+    "27": 93,
+    "28": 88,
+    "29": 69,
+    "30": 60,
+    "31": 34,
+    "32": 30,
+    "33": 73,
+    "34": 54,
+    "35": 45,
+    "36": 83,
+    "37": 182,
+    "38": 88,
+    "39": 75,
+    "40": 85,
+    "41": 54,
+    "42": 53,
+    "43": 89,
+    "44": 59,
+    "45": 37,
+    "46": 35,
+    "47": 38,
+    "48": 29,
+    "49": 18,
+    "50": 45,
+    "51": 60,
+    "52": 49,
+    "53": 62,
+    "54": 55,
+    "55": 78,
+    "56": 96,
+    "57": 29,
+    "58": 22,
+    "59": 24,
+    "60": 13,
+    "61": 14,
+    "62": 11,
+    "63": 11,
+    "64": 18,
+    "65": 12,
+    "66": 12,
+    "67": 30,
+    "68": 52,
+    "69": 52,
+    "70": 44,
+    "71": 28,
+    "72": 28,
+    "73": 20,
+    "74": 56,
+    "75": 40,
+    "76": 31,
+    "77": 50,
+    "78": 40,
+    "79": 46,
+    "80": 42,
+    "81": 29,
+    "82": 19,
+    "83": 36,
+    "84": 25,
+    "85": 22,
+    "86": 17,
+    "87": 19,
+    "88": 26,
+    "89": 30,
+    "90": 20,
+    "91": 15,
+    "92": 21,
+    "93": 11,
+    "94": 8,
+    "95": 8,
+    "96": 19,
+    "97": 5,
+    "98": 8,
+    "99": 8,
+    "100": 11,
+    "101": 11,
+    "102": 8,
+    "103": 3,
+    "104": 9,
+    "105": 5,
+    "106": 4,
+    "107": 7,
+    "108": 3,
+    "109": 6,
+    "110": 3,
+    "111": 5,
+    "112": 4,
+    "113": 5,
+    "114": 6
+   }
+  }
+ }
+}
