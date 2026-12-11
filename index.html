@@ -974,11 +974,11 @@ html[data-theme='dark'] .ic3d { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); 
   <script>
 /* ختم البناء — يُولَّد آلياً بواسطة tools/stamp-build.mjs */
 window.SK_BUILD = {
-  version: '1.1.3',
+  version: '1.1.4',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: 'b262521',
-  fingerprint: '9fb5b40a'
+  commit: 'ca0794c',
+  fingerprint: '79e16c19'
 };
 
 </script>
@@ -1235,8 +1235,19 @@ window.SK_BUILD = {
     state.data[path] = json;
     return json;
   }
+  // داخل التطبيق المثبّت تكون الملفات كلها على الجهاز، فلا معنى لحالة «يحتاج تنزيل»
+  const bundled = () => {
+    try {
+      if (window.SakinahNative && typeof window.SakinahNative === 'object') return true;
+      if (location.protocol === 'file:') return true;
+      const ua = navigator.userAgent || '';
+      if (/; wv\)/.test(ua) || /SakinahApp/i.test(ua)) return true;
+    } catch (e) { }
+    return false;
+  };
   const isCached = async path => {
     if (INLINE && INLINE[path]) return true;
+    if (bundled()) return true;
     if (!('caches' in window)) return false;
     const c = await caches.open(cacheName);
     return !!(await c.match(path));
@@ -1347,7 +1358,7 @@ window.SK_BUILD = {
   }
   function go(hash) { location.hash = hash; }
 
-  window.SK = { latn, setBasmala, store, state, loadJSON, isCached, norm, ar, esc, toast, sheet, closeSheet, copy, route, render, go, log, BASMALA, stripBasmala, DEFAULTS, INLINE, cacheName, icon, icon3d, CAT_ICON };
+  window.SK = { latn, setBasmala, store, state, loadJSON, isCached, bundled, norm, ar, esc, toast, sheet, closeSheet, copy, route, render, go, log, BASMALA, stripBasmala, DEFAULTS, INLINE, cacheName, icon, icon3d, CAT_ICON };
 })();
 
 </script>
@@ -1666,7 +1677,7 @@ window.SK_BUILD = {
       return (s > 0 ? '…' : '') + esc(t.slice(s, at)) + '<mark>' + esc(t.slice(at, at + q0.length + 4)) + '</mark>' + esc(t.slice(at + q0.length + 4, e)) + (e < t.length ? '…' : '');
     };
     return `<div class="section"><h1>البحث</h1>
-      <small class="muted">بحث محلي في المحتوى المنزَّل. كتب الحديث تُبحث فقط بعد تنزيلها من <a href="#/downloads">التنزيلات</a>.</small></div>
+      <small class="muted">${(window.SK && window.SK.bundled && window.SK.bundled()) ? 'بحث محلي في كل المحتوى، وكل كتب الحديث مضمّنة على جهازك.' : 'بحث محلي في المحتوى المنزَّل. كتب الحديث تُبحث فقط بعد تنزيلها من <a href="#/downloads">التنزيلات</a>.'}</small></div>
       <form class="searchbar search-form" onsubmit="return SKS.go(this)">
         <input type="search" name="q" value="${esc(q0)}" placeholder="اكتب كلمة أو جزءًا من آية أو حديث">
         <button class="btn primary sm" type="submit">ابحث</button>
@@ -1898,7 +1909,7 @@ window.SK_BUILD = {
         <div class="list" style="margin-top:.8rem">
         ${rows.map(b => `<a class="item" href="#/hadith/${b.id}">
           <span class="num">${ar(b.count)}</span>
-          <span class="body"><b>${esc(b.name)}</b><small>${esc(b.author)}${b.cached ? ' · منزَّل' : ' · يحتاج تنزيل <span style="unicode-bidi:isolate">' + Math.round(b.bytes / 1048576 * 10) / 10 + ' م.ب</span>'}</small></span>
+          <span class="body"><b>${esc(b.name)}</b><small>${esc(b.author)}${b.cached ? ' · متاح على جهازك' : ' · يحتاج تنزيل <span style="unicode-bidi:isolate">' + Math.round(b.bytes / 1048576 * 10) / 10 + ' م.ب</span>'}</small></span>
           <span class="chev">‹</span></a>`).join('')}</div>`;
     }
     const meta = idx.books.find(b => b.id === parts[0]);
@@ -2102,8 +2113,8 @@ window.SK_BUILD = {
       countryGroups[cc].map(c => `<option value="${c.id}" ${store.get('cityId') === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('') + '</optgroup>').join('');
 
     return `<div class="section"><h1>مواقيت الصلاة</h1>
-      <small class="muted">${esc(store.get('city'))} · <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">${(+lat).toFixed(3)}, ${(+lng).toFixed(3)}</span> · ${P.toHijri(now).text} · ${now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</small>
-      ${locSet ? '' : '<div class="notice warn" style="margin-top:.6rem">لم يُضبط موقعك بعد؛ تُعرض مواقيت القاهرة الافتراضية. اضغط «تحديد موقعي الآن» أو اختر مدينتك من القائمة لتصحيح المواقيت.</div>'}
+      <small class="muted">${esc(store.get('city'))}${store.get('locSet') ? '' : ' (افتراضي)'} · <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">${(+lat).toFixed(3)}, ${(+lng).toFixed(3)}</span> · ${P.toHijri(now).text} · ${now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</small>
+      ${locSet ? '' : '<div class="notice" style="margin-top:.6rem">تُعرض مواقيت <b>القاهرة</b> كمدينة افتراضية. أكّد مدينتك مرة واحدة لتصحيح المواقيت. <button class="btn sm" style="margin-top:.45rem" onclick="SKP.cityHint()">تأكيد مدينتي</button></div>'}
       ${(window.SKP && SKP._locFail) ? `<div class="notice bad" style="margin-top:.6rem">${SKP._locFail === 'denied' ? 'الإذن بالموقع مرفوض.' : 'تعذر تحديد موقعك تلقائيًا.'} اختار مدينتك من القائمة وستُحسب المواقيت فورًا. <button class="btn sm" style="margin-top:.45rem" onclick="SKP.cityHint()">اختار مدينتك</button></div>` : ''}</div>
       ${body}
       <div class="section"><h2>الموقع <span class="line"></span></h2>
@@ -2303,7 +2314,7 @@ window.SK_BUILD = {
     const asma = await loadJSON('data/asma.json');
     const items = [
       { t: 'القرآن الكريم', d: 'النص الكامل بالرسم العثماني مع فهرس الأجزاء والصفحات', s: 'ok', h: '#/quran' },
-      { t: 'مكتبة الحديث', d: '٩ كتب · ٣٦٠٦٤ حديثًا', s: 'ok', h: '#/hadith' },
+      { t: 'مكتبة الحديث', d: '٩ كتب · ٣٦٠٦٤ حديثًا — الحقوق موثّقة، والنصوص تحتاج اعتمادًا علميًا', s: 'warn', h: '#/hadith' },
       { t: 'الأذكار والأدعية', d: '٦٢ ذكرًا بمصادرها', s: 'ok', h: '#/adhkar' },
       { t: 'أسماء الله الحسنى', d: '٩٩ اسمًا من رواية الترمذي ٣٥٠٧', s: 'warn', h: '#/asma' },
       { t: 'التفسير الميسر', d: 'تفسير كامل للقرآن كله (٦٢٣٦ آية) — مجمع الملك فهد لطباعة المصحف الشريف، عبر QuranEnc', s: 'ok', h: '#/tafsir' },
@@ -2391,7 +2402,8 @@ window.SK_BUILD = {
   // ---------------- DOWNLOADS ----------------
   route('downloads', async () => {
     const idx = await loadJSON('data/hadith/index.json');
-    const rows = await Promise.all(idx.books.map(async b => ({ ...b, cached: await isCached('data/hadith/' + b.id + '.json') })));
+    const bundledNow = !!(window.SK && window.SK.bundled && window.SK.bundled());
+    const rows = await Promise.all(idx.books.map(async b => ({ ...b, cached: bundledNow ? true : await isCached('data/hadith/' + b.id + '.json') })));
     let storage = '';
     if (navigator.storage && navigator.storage.estimate) {
       const est = await navigator.storage.estimate();
@@ -2410,7 +2422,7 @@ window.SK_BUILD = {
       <div class="section"><h2>كتب الحديث <span class="line"></span></h2>
         <div class="list">${rows.map(b => `<div class="item">
           <span class="body"><b>${esc(b.name)}</b><small>${ar(b.count)} حديثًا · ${(b.bytes / 1048576).toFixed(1)} م.ب</small></span>
-          ${b.cached ? `<button class="btn sm" onclick="SKD.del('${b.id}')">حذف</button>` : `<button class="btn sm primary" onclick="SKD.get('${b.id}',this)">تنزيل</button>`}
+          ${bundledNow ? '<span class="pill ok">مضمّن في التطبيق</span>' : (b.cached ? `<button class="btn sm" onclick="SKD.del('${b.id}')">حذف</button>` : `<button class="btn sm primary" onclick="SKD.get('${b.id}',this)">تنزيل</button>`)}
         </div>`).join('')}</div></div>
       <div class="notice" style="margin-top:1rem">التنزيل يحفظ الملف كاملًا على جهازك فيعمل البحث والقراءة دون إنترنت. لا يُحذف شيء تلقائيًا، والحذف بيدك فقط.</div>`;
   });
@@ -2538,8 +2550,7 @@ window.SK_BUILD = {
       <table class="table" style="margin-top:.5rem">
         <tr><th>رقم الإصدار</th><td dir="ltr" style="unicode-bidi:isolate">${esc(b.version || '—')}</td></tr>
         <tr><th>تاريخ البناء</th><td>${esc(b.dateAr || '—')} <span class="muted" dir="ltr" style="unicode-bidi:isolate">(${esc(b.date || '')})</span></td></tr>
-        <tr><th>الكوميت</th><td dir="ltr" style="unicode-bidi:isolate">${esc(b.commit || '—')}</td></tr>
-        <tr><th>بصمة البناء</th><td dir="ltr" style="unicode-bidi:isolate">${esc(b.fingerprint || '—')}</td></tr>
+        <tr><th>بصمة المصادر</th><td dir="ltr" style="unicode-bidi:isolate">${esc(b.fingerprint || '—')}</td></tr>
       </table>
     </div>`;
   };
@@ -2707,7 +2718,7 @@ window.SK_BUILD = {
       <tr><td>مواقيت الصلاة والقبلة والتقويم</td><td><span class="pill ok">مكتمل</span></td></tr>
       <tr><td>العمل دون إنترنت والتنزيلات</td><td><span class="pill ok">مكتمل</span></td></tr>
       <tr><td>سلامة المحتوى (SHA-256)</td><td><span class="pill ok">مكتمل</span></td></tr>
-      <tr><td>التفاسير</td><td><span class="pill bad">بانتظار مصدر مرخص</span></td></tr>
+      <tr><td>التفاسير (الميسر والمختصر)</td><td><span class="pill ok">مكتمل</span></td></tr>
       <tr><td>التلاوات الصوتية</td><td><span class="pill bad">بانتظار ترخيص</span></td></tr>
       <tr><td>المكتبة (سيرة/فقه/عقيدة)</td><td><span class="pill bad">بانتظار نصوص مرخصة</span></td></tr>
       <tr><td>تطبيق Android/iOS أصلي</td><td><span class="pill warn">المرحلة التالية</span></td></tr>
@@ -2718,6 +2729,12 @@ window.SK_BUILD = {
       <p><b>لا حساب مطلوب.</b> كل الوظائف الأساسية تعمل بلا تسجيل.</p>
       <p><b>ما يُحفظ على جهازك فقط:</b> الموقع (إن سمحت به) لحساب المواقيت والقبلة، علامات القراءة، الملاحظات، عدادات الأذكار، تقدم الختمة، والإعدادات. لا يُرسل شيء منها إلى أي خادم.</p>
       <p><b>لا تتبّع ولا إعلانات ولا تحليلات.</b> لا نبيع بيانات ولا نشاركها.</p>
+      <p><b>عدّاد الزوار والتحميلات (على الموقع فقط):</b> صفحة الموقع تنادي خدمة عدّ ثالثة مجانية هي
+        <a href="https://abacus.jasoncameron.dev" target="_blank" rel="noopener">abacus.jasoncameron.dev</a>
+        لعدّ الزيارات والتحميلات. هذا النداء يمرّ عبر مزوّد الخدمة، فيصل إليه عنوان IP الخاص بالزائر ووقت الزيارة
+        كأي طلب ويب عادي. لا يُرسل أي شيء آخر: لا اسم، ولا حساب، ولا موقع جغرافي، ولا سجل قراءة.
+        الرقمان ظاهران لكل زائر في صفحة التنزيلات وفي أسفل الموقع.</p>
+      <p><b>داخل التطبيق:</b> لا يُرسل التطبيق أي شيء إلى أي خادم على الإطلاق، ولا يتصل بخدمة العدّ ولا يظهر فيها العدّاد.</p>
       <p><b>المحتوى</b> يأتي من مصادر موثقة مذكورة في سجل المصادر، ويُخزَّن على جهازك عند التنزيل.</p>
       <p><b>حذف بياناتك:</b> من الإعدادات ← مسح كل البيانات المحلية.</p>
     </div>`);
@@ -2777,6 +2794,8 @@ window.SK_BUILD = {
 
   async function status(id) {
     const ix = await idx(), files = ix.sources[id].files, c = await cacheOpen();
+    const isBundled = (() => { try { return !!(window.SK && window.SK.bundled && window.SK.bundled()); } catch (e) { return false; } })();
+    if (isBundled) return { have: files.length, total: files.length };
     if (!c) return { have: 0, total: files.length };
     let have = 0;
     for (const f of files) { if (await c.match('data/tafsir/' + f.path)) have++; }
