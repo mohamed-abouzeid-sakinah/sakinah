@@ -977,8 +977,8 @@ window.SK_BUILD = {
   version: '1.0.0-rc1',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: 'cc418e7',
-  fingerprint: 'cd6e22a2'
+  commit: '4ee6cfc',
+  fingerprint: '554157f7'
 };
 
 </script>
@@ -3080,8 +3080,8 @@ window.SK_BUILD = {
       } catch (e) { }
       return false;
     },
-    _cache() { try { return JSON.parse(localStorage.getItem('sk_stats') || '{}') || {}; } catch (e) { return {}; } },
-    _save(o) { try { localStorage.setItem('sk_stats', JSON.stringify(o)); } catch (e) { } },
+    _cache() { try { return JSON.parse(localStorage.getItem('sk_stats_v2') || '{}') || {}; } catch (e) { return {}; } },
+    _save(o) { try { localStorage.setItem('sk_stats_v2', JSON.stringify(o)); } catch (e) { } },
     _fmt(n) { try { return typeof ar === 'function' ? ar(n) : String(n); } catch (e) { return String(n); } },
     async _req(path) {
       try {
@@ -3118,10 +3118,10 @@ window.SK_BUILD = {
       try { counted = sessionStorage.getItem('sk_visit') === '1'; } catch (e) { }
       const c = this._cache();
       if (!counted) {
-        const v = await this._req('/hit/' + this.NS + '/visits');
+        const v = await this._req('/hit/' + this.NS + '/visits-v2');
         if (v != null) { c.visits = v; try { sessionStorage.setItem('sk_visit', '1'); } catch (e) { } }
       }
-      const d = await this._req('/get/' + this.NS + '/downloads');
+      const d = await this._req('/get/' + this.NS + '/downloads-v2');
       if (d != null) c.downloads = d;
       this._save(c);
       this.paint();
@@ -3131,7 +3131,7 @@ window.SK_BUILD = {
       const c = this._cache();
       c.downloads = (typeof c.downloads === 'number' ? c.downloads : 0) + 1;
       this._save(c); this.paint();
-      this._req('/hit/' + this.NS + '/downloads').then(v => {
+      this._req('/hit/' + this.NS + '/downloads-v2').then(v => {
         if (v != null) { const cc = this._cache(); cc.downloads = v; this._save(cc); this.paint(); }
       });
       return true;
