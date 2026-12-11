@@ -974,6 +974,15 @@ body.sk-audio-on #view { padding-bottom: 104px; }
 .qitem-btns { display: flex; gap: .3rem; flex: none; }
 .qitem-btns .btn { min-width: 38px; padding-inline: .4rem; }
 
+/* ---------- بانر قسم التلاوات ---------- */
+.section-hero {
+  display: block; width: 100%; height: auto;
+  border-radius: 18px;
+  margin: 0 0 .7rem;
+  border: 1px solid var(--gold-line);
+  box-shadow: var(--shadow-sm);
+}
+
 </style>
   
 <link rel="manifest" href="manifest.webmanifest">
@@ -1025,7 +1034,7 @@ body.sk-audio-on #view { padding-bottom: 104px; }
 <nav class="bottomnav">
   <a href="#/home" data-route="home"><span class="icwrap icph"><svg class="i"><use href="#i-home"/></svg></span><span>الرئيسية</span></a>
   <a href="#/quran" data-route="quran"><span class="icwrap"><img class="ic3d" src="assets/icons3d/quran-96.png" srcset="assets/icons3d/quran-96.png 96w, assets/icons3d/quran-192.png 192w" width="96" height="96" alt="" decoding="async"></span><span>المصحف</span></a>
-  <a href="#/audio" data-route="audio"><span class="icwrap icph"><svg class="i"><use href="#i-speaker"/></svg></span><span>التلاوات</span></a>
+  <a href="#/audio" data-route="audio"><span class="icwrap"><img class="ic3d" src="assets/icons3d/tilawat-96.png" srcset="assets/icons3d/tilawat-96.png 96w, assets/icons3d/tilawat-192.png 192w" width="96" height="96" alt="" decoding="async"></span><span>التلاوات</span></a>
   <a href="#/hadith" data-route="hadith"><span class="icwrap"><img class="ic3d" src="assets/icons3d/hadith-96.png" srcset="assets/icons3d/hadith-96.png 96w, assets/icons3d/hadith-192.png 192w" width="96" height="96" alt="" decoding="async"></span><span>الحديث</span></a>
   <a href="#/adhkar" data-route="adhkar"><span class="icwrap"><img class="ic3d" src="assets/icons3d/adhkar-96.png" srcset="assets/icons3d/adhkar-96.png 96w, assets/icons3d/adhkar-192.png 192w" width="96" height="96" alt="" decoding="async"></span><span>الأذكار</span></a>
   <a href="#/prayer" data-route="prayer"><span class="icwrap"><img class="ic3d" src="assets/icons3d/prayer-96.png" srcset="assets/icons3d/prayer-96.png 96w, assets/icons3d/prayer-192.png 192w" width="96" height="96" alt="" decoding="async"></span><span>الصلاة</span></a>
@@ -1043,8 +1052,8 @@ window.SK_BUILD = {
   version: '1.1.7',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: '7899d86',
-  fingerprint: 'a14570bc'
+  commit: 'c85e7eb',
+  fingerprint: '31d50642'
 };
 
 </script>
@@ -3286,7 +3295,7 @@ window.SK_BUILD = {
         </span></div>`;
     }).join('');
 
-    return `<div class="section"><h1>التلاوات</h1>
+    return `<div class="section"><img class="section-hero" src="assets/img/tilawat-hero.jpg" alt="" width="720" height="601" decoding="async"><h1>التلاوات</h1>
         <small class="muted">بصوت ${esc(RECITER.name)} — ١١٤ سورة، تُبَثّ من خوادم Quran Foundation وتُنزَّل بطلبك للاستماع دون إنترنت.</small></div>
       <div class="notice" style="font-size:.8rem">
         <b>المصدر والترخيص:</b> التسجيلات من <a href="${RECITER.sourceUrl}" target="_blank" rel="noopener">QuranicAudio — Quran Foundation</a>.
