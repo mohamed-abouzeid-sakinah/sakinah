@@ -118,6 +118,8 @@ small { color: var(--muted); }
 
 /* ---------- layout ---------- */
 main { max-width: 760px; margin: 0 auto; padding: 1rem 1rem 2rem; }
+.sk-foot { max-width: 760px; margin: -.5rem auto .6rem; padding: 0 1rem; text-align: center; font-size: .72rem; color: var(--muted); opacity: .85; }
+.sk-foot [data-sk-stats][hidden] { display: none; }
 .section { margin: 1.2rem 0; }
 .section > h2 { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; color: var(--emerald); }
 html[data-theme='dark'] .section > h2 { color: var(--gold-soft); }
@@ -951,6 +953,7 @@ html[data-theme='dark'] .ic3d { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); 
 </header>
 
 <main id="view"></main>
+<footer class="sk-foot"><span data-sk-stats hidden></span></footer>
 
 <nav class="bottomnav">
   <a href="#/home" data-route="home"><span class="icwrap icph"><svg class="i"><use href="#i-home"/></svg></span><span>الرئيسية</span></a>
@@ -972,8 +975,8 @@ window.SK_BUILD = {
   version: '1.0.0-rc1',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: 'ce64987',
-  fingerprint: '5c744bda'
+  commit: '4db2f98',
+  fingerprint: '893ab107'
 };
 
 </script>
@@ -1333,6 +1336,7 @@ window.SK_BUILD = {
         <a class="btn" href="#/downloads">إدارة التنزيلات</a></div>`;
     }
     updateNav(key);
+    try { if (window.SKStats) window.SKStats.paint(); } catch (e) { }
   }
   function updateNav(key) {
     document.querySelectorAll('.bottomnav a').forEach(a => {
@@ -2373,8 +2377,9 @@ window.SK_BUILD = {
         <div class="card">
           <b>سكينة لأندرويد</b>
           <div class="muted" style="font-size:.8rem;margin:.2rem 0 .7rem">الإصدار 1.1.0 · <span style="unicode-bidi:isolate">11.3 م.ب</span> · <span dir="ltr" style="unicode-bidi:isolate">APK</span></div>
-          <a class="btn primary block" href="download/sakinah-1.1.0.apk" download>تحميل التطبيق</a>
-          <p class="muted" style="font-size:.74rem;margin-top:.6rem">بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر.</p></div></div>
+          <a class="btn primary block" href="download/sakinah-1.1.0.apk" download onclick="try{SKStats.download()}catch(e){}">تحميل التطبيق</a>
+          <p class="muted" style="font-size:.74rem;margin-top:.6rem">بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر.</p>
+          <p class="muted" data-sk-stats hidden style="font-size:.72rem;margin-top:.5rem;text-align:center"></p></div></div>
       <div class="section"><h2>كتب الحديث <span class="line"></span></h2>
         <div class="list">${rows.map(b => `<div class="item">
           <span class="body"><b>${esc(b.name)}</b><small>${ar(b.count)} حديثًا · ${(b.bytes / 1048576).toFixed(1)} م.ب</small></span>
@@ -3043,7 +3048,6 @@ window.SK_BUILD = {
     openSettings() { this.call('openNotificationSettings'); }
   };
   window.SKNative = SKNative;
-  // الـnative يستبدل الكائن عند التحميل، فنعيد تثبيت معالج التصريح
   try {
     let _evt = Object.assign({}, window.SakinahNativeEvent || {});
     const handler = p => {
@@ -3059,7 +3063,79 @@ window.SK_BUILD = {
     });
   } catch (e) { }
 
-  // ---- صوت الأذان (ملف CC0 من ويكيميديا كومنز) ----
+  // ---- عدادات الزوار والتحميلات (خدمة مجانية بلا حساب؛ أي فشل يخفيها بهدوء) ----
+  const SKStats = {
+    NS: 'sakinah-app-2026',
+    BASE: 'https://abacus.jasoncameron.dev',
+    hidden: false,
+    isApp() {
+      try {
+        if (window.SakinahNative && typeof window.SakinahNative === 'object') return true;
+        if (window.SakinahNativeEvent && window.SakinahNativeEvent.available) return true;
+        const ua = navigator.userAgent || '';
+        if (/; wv\)/.test(ua) || /SakinahApp|sakinah-android/i.test(ua)) return true;
+        if (location.protocol === 'file:') return true;
+      } catch (e) { }
+      return false;
+    },
+    _cache() { try { return JSON.parse(localStorage.getItem('sk_stats') || '{}') || {}; } catch (e) { return {}; } },
+    _save(o) { try { localStorage.setItem('sk_stats', JSON.stringify(o)); } catch (e) { } },
+    _fmt(n) { try { return typeof ar === 'function' ? ar(n) : String(n); } catch (e) { return String(n); } },
+    async _req(path) {
+      try {
+        if (typeof fetch !== 'function') return null;
+        const ctl = new AbortController();
+        const to = setTimeout(() => ctl.abort(), 6000);
+        const r = await fetch(this.BASE + path, { signal: ctl.signal, cache: 'no-store', mode: 'cors' });
+        clearTimeout(to);
+        if (!r.ok) return null;
+        const j = await r.json();
+        return (j && typeof j.value === 'number' && isFinite(j.value)) ? j.value : null;
+      } catch (e) { return null; }
+    },
+    paint() {
+      if (this.hidden) {
+        document.querySelectorAll('[data-sk-stats]').forEach(el => { el.hidden = true; el.textContent = ''; });
+        return;
+      }
+      const c = this._cache();
+      const parts = [];
+      if (typeof c.visits === 'number') parts.push('الزوار ' + this._fmt(c.visits));
+      if (typeof c.downloads === 'number') parts.push('التحميلات ' + this._fmt(c.downloads));
+      document.querySelectorAll('[data-sk-stats]').forEach(el => {
+        if (!parts.length) { el.hidden = true; el.textContent = ''; return; }
+        el.hidden = false;
+        el.textContent = parts.join(' · ');
+      });
+    },
+    async init() {
+      if (this.isApp()) { this.hidden = true; this.paint(); return; }
+      this.paint();
+      if (typeof fetch !== 'function' || navigator.onLine === false) return;
+      let counted = false;
+      try { counted = sessionStorage.getItem('sk_visit') === '1'; } catch (e) { }
+      const c = this._cache();
+      if (!counted) {
+        const v = await this._req('/hit/' + this.NS + '/visits');
+        if (v != null) { c.visits = v; try { sessionStorage.setItem('sk_visit', '1'); } catch (e) { } }
+      }
+      const d = await this._req('/get/' + this.NS + '/downloads');
+      if (d != null) c.downloads = d;
+      this._save(c);
+      this.paint();
+    },
+    download() {
+      if (this.hidden || this.isApp()) return true;
+      const c = this._cache();
+      c.downloads = (typeof c.downloads === 'number' ? c.downloads : 0) + 1;
+      this._save(c); this.paint();
+      this._req('/hit/' + this.NS + '/downloads').then(v => {
+        if (v != null) { const cc = this._cache(); cc.downloads = v; this._save(cc); this.paint(); }
+      });
+      return true;
+    }
+  };
+  window.SKStats = SKStats;
   const SKAdhan = {
     src: 'assets/audio/adhan.mp3',
     audio: null,
@@ -3121,6 +3197,7 @@ window.SK_BUILD = {
     if (!location.hash) location.replace('#/home');
     render();
     SKAdhan.schedule();
+    try { SKStats.init(); } catch (e) { }
   }
 
   document.addEventListener('DOMContentLoaded', boot);
