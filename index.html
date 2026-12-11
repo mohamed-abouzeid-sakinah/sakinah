@@ -349,12 +349,25 @@ svg.i { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -0
 }
 #qtext .ayah.hl { background: rgba(201, 162, 39, .13); }
 #qtext .ayah.sel {
-  background: rgba(16, 77, 56, .14);
-  box-shadow: inset 0 -2px 0 rgba(201, 162, 39, .55);
+  background: rgba(16, 77, 56, .07);
+  border-radius: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .18em;
+  text-decoration-skip-ink: none;
 }
-html[data-theme='dark'] #qtext .ayah.sel { background: rgba(120, 200, 165, .16); }
+#qtext .ayah.sel .aya-num {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1b1204;
+}
+html[data-theme='dark'] #qtext .ayah.sel { background: rgba(120, 200, 165, .08); }
 html[data-theme='dark'] #qtext .ayah.hl { background: rgba(216, 180, 81, .16); }
 #qtext .ayah.sajda::after { content: ' ۩'; color: var(--gold); }
+#qtext .ayah.sel .aya-num { text-decoration: none; }
 #qtext .aya-num {
   display: inline-grid;
   place-items: center;
@@ -926,8 +939,8 @@ window.SK_BUILD = {
   version: '1.0.0-rc1',
   date: '2026-12-11',
   dateAr: '١١ ديسمبر ٢٠٢٦',
-  commit: '7f83fc4',
-  fingerprint: 'f5ed69e4'
+  commit: 'eb3a62e',
+  fingerprint: '82982b33'
 };
 
 </script>
