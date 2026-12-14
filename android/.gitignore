@@ -1,0 +1,6 @@
+build/
+debug.keystore
+res/raw/
+build-test-deps/
+build-test-aar/
+build-test-classes/
