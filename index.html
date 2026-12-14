@@ -1516,17 +1516,29 @@ img{max-width:100%}
 
 /* SK-MAX-V6.2 layout fixes */
 body[data-route="quran"] #sk-quick-dock,body[data-route="audio"] #sk-quick-dock{display:none!important}
-#sk-audio-tools{margin:0 0 10px}
 .sk-max-card{opacity:1!important;transform:none!important}
 
 /* SK-MAX-V6.3 visual fixes */
 #sk-home-search{width:auto!important;padding:0 16px!important;border-radius:999px!important;font-size:.9rem!important;font-weight:900}
 #sk-audio-body{padding-top:14px!important;-webkit-mask-image:none!important;mask-image:none!important}
-#sk-audio-tools{display:grid!important;grid-template-columns:repeat(3,1fr);gap:7px}
-#sk-audio-tools button{padding-inline:6px!important;font-size:.78rem!important}
 #sk-max-settings select{background:linear-gradient(160deg,#fff8e6,#ead9ab)!important;color:#2c2110!important;border-color:rgba(216,180,81,.65)!important;min-height:48px}
 
 #sk-audio-body{top:calc(var(--sk-appbar-h,58px) + var(--sk-card-h,110px) + 58px)!important}
+
+/* ===== شاشة القراءة: الورق الكريمي يغطي الشاشة بلا إطار ===== */
+body[data-route="quran"] .mushaf{
+  background:linear-gradient(180deg,#f7efdb 0%,#f6efdc 100%)!important;
+  border:0!important;outline:0!important;border-radius:0!important;
+  box-shadow:none!important;
+  margin:0 -.9rem!important;
+  padding:1.1rem .95rem 2.2rem!important;
+  min-height:calc(100vh - 230px)!important;
+}
+body[data-route="quran"] .mushaf::before,
+body[data-route="quran"] .mushaf::after{content:none!important;display:none!important;border:0!important}
+body[data-route="quran"] #qtext .ayah{color:#2a2110!important}
+body[data-route="quran"] .mushaf-end{color:#5d4a1d!important}
+#sk-mini-player{display:none!important}
 </style>
   
 <link rel="manifest" href="manifest.webmanifest">
@@ -1593,9 +1605,9 @@ body[data-route="quran"] #sk-quick-dock,body[data-route="audio"] #sk-quick-dock{
     <script>
 /* ختم البناء — يُولَّد آلياً بواسطة tools/stamp-build.mjs */
 window.SK_BUILD = {
-  version: '1.3.0',
-  date: '2026-12-11',
-  dateAr: '١١ ديسمبر ٢٠٢٦',
+  version: '1.3.1',
+  date: '2026-12-14',
+  dateAr: '١٤ ديسمبر ٢٠٢٦',
   commit: 'e8ecc00',
   fingerprint: '0dedb244'
 };
@@ -2635,7 +2647,7 @@ window.SK_BUILD = {
         <div class="sk-sunrise"></div>
         <div class="list sk-adhkar-list">${ad.categories.map(c => `<a class="tile" href="#/adhkar/${c.id}">
           <span class="ico">${icon(CAT_ICON[c.id] || 'star')}</span><b>${esc(c.name)}</b><small>${ar(c.count)} ذكر</small></a>`).join('')}</div>
-        <div class="notice" style="margin-top:1rem">${esc(ad.meta.reviewNote)}</div>`;
+        `;
     }
     const direct = ad.items.find(i => i.id === parts[0]);
     if (direct) {
@@ -3060,8 +3072,8 @@ window.SK_BUILD = {
       <div class="section"><h2>تطبيق أندرويد <span class="line"></span></h2>
         <div class="card">
           <b>سكينة لأندرويد</b>
-          <div class="muted" style="font-size:.8rem;margin:.2rem 0 .7rem">الإصدار 1.3.0 · <span style="unicode-bidi:isolate">14.3 م.ب</span> · <span dir="ltr" style="unicode-bidi:isolate">APK</span></div>
-          <a class="btn primary block" href="download/sakinah-1.3.0.apk" download onclick="try{SKStats.download()}catch(e){}">تحميل التطبيق</a>
+          <div class="muted" style="font-size:.8rem;margin:.2rem 0 .7rem">الإصدار 1.3.1 · <span style="unicode-bidi:isolate">14.3 م.ب</span> · <span dir="ltr" style="unicode-bidi:isolate">APK</span></div>
+          <a class="btn primary block" href="download/sakinah-1.3.1.apk" download onclick="try{SKStats.download()}catch(e){}">تحميل التطبيق</a>
           <p class="muted" style="font-size:.74rem;margin-top:.6rem">بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر.</p>
           <p class="muted" data-sk-stats hidden style="font-size:.72rem;margin-top:.5rem;text-align:center"></p></div></div>
       <div class="section"><h2>كتب الحديث <span class="line"></span></h2>
@@ -3364,6 +3376,10 @@ window.SK_BUILD = {
     <div class="card"><p>تطبيق إسلامي مجاني بالكامل: لا اشتراكات، ولا مزايا مدفوعة، ولا إعلانات داخل المصحف والأذكار، ولا بيع بيانات.</p>
     <p>يعمل دون إنترنت في القرآن والأذكار ومواقيت الصلاة والبحث في المحتوى المنزَّل.</p></div>
     ${buildCard()}
+    <div class="card">
+    <h3>مصادر الأذكار وطريقة التحقق</h3>
+    <p style="font-size:.86rem;line-height:1.9">${esc((await loadJSON('data/adhkar.json')).meta.reviewNote)}</p>
+    </div>
     <div class="card">
     <h3 style="margin-top:.8rem">حالة البناء</h3>
     <table class="table"><tr><th>الجزء</th><th>الحالة</th></tr>
@@ -4344,9 +4360,9 @@ document.addEventListener('DOMContentLoaded', function(){
 /* SAKINAH V4 micro-interactions: reveal on scroll, no content changes */
 (function(){
   function reveal(){
-    var els=document.querySelectorAll('.card,.tile,.item,.sk-progress,.sk-continue,.mushaf,.compass');
+    var els=document.querySelectorAll('.card,.tile,.item,.sk-progress,.sk-continue,.compass');
     if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('sk-in')});return;}
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('sk-in');io.unobserve(en.target);}})},{threshold:.06});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('sk-in');io.unobserve(en.target);}})},{threshold:0});
     els.forEach(function(e,i){if(!e.classList.contains('sk-in')){e.classList.add('sk-reveal');e.style.transitionDelay=Math.min(i%6,5)*35+'ms';io.observe(e);}});
   }
   document.addEventListener('DOMContentLoaded',function(){reveal();new MutationObserver(function(){reveal();}).observe(document.getElementById('view')||document.body,{childList:true,subtree:false});});
@@ -4429,7 +4445,7 @@ function paintMini(){
   const player=document.getElementById('sk-audio-player');
   const on=document.body.classList.contains('sk-audio-on')&&player&&player.src;
   const route=(location.hash||'').replace('#/','').split('/')[0];
-  mini.classList.toggle('show',!!on&&route!=='audio');
+  mini.classList.remove('show');
   if(!on)return;
   const title=document.querySelector('#sk-audiobar .sk-player-title,#sk-audiobar b');
   if(title&&title.textContent.trim())$('#sk-mini-title').textContent=title.textContent.trim();
@@ -4518,19 +4534,7 @@ function enhanceAudio(){
  if(route()!=='audio')return;
  const playerCard=$('.sk-player-in')||$('.sk-player');
  if(playerCard&&!$('.sk-wave',playerCard)){const w=document.createElement('div');w.className='sk-wave';w.setAttribute('aria-hidden','true');w.innerHTML='<i></i>'.repeat(27);playerCard.appendChild(w)}
- const b=(()=>{if(document.getElementById('sk-audio-tools'))return null;const el=document.createElement('div');el.id='sk-audio-tools';el.className='sk-max-bar';el.innerHTML='<button type="button" data-act="prev">السورة السابقة</button><button type="button" data-act="back">−15 ثانية</button><button type="button" data-act="speed">السرعة 1×</button><button type="button" data-act="repeat" aria-pressed="false">تكرار</button><button type="button" data-act="sleep">مؤقت النوم</button><button type="button" data-act="fwd">+15 ثانية</button><button type="button" data-act="next">السورة التالية</button>';const host=document.getElementById('sk-audio-body')||document.getElementById('view');if(host)host.prepend(el);return el})();
- if(!b)return;
- const speeds=[1,1.25,1.5,1.75,2,.75];let si=0;
- b.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const p=audioEl();const now=window.SKAudio&&SKAudio.nowPlaying?SKAudio.nowPlaying():null;
-  if(a.dataset.act==='prev'&&now>1)SKAudio.play(now-1);
-  if(a.dataset.act==='next'&&now&&now<114)SKAudio.play(now+1);
-  if(!p){if(['back','fwd','speed','repeat','sleep'].includes(a.dataset.act))toast('اختر سورة أولًا');return}
-  if(a.dataset.act==='back')p.currentTime=Math.max(0,p.currentTime-15);
-  if(a.dataset.act==='fwd')p.currentTime=Math.min(p.duration||p.currentTime+15,p.currentTime+15);
-  if(a.dataset.act==='speed'){si=(si+1)%speeds.length;p.playbackRate=speeds[si];a.textContent='السرعة '+speeds[si]+'×'}
-  if(a.dataset.act==='repeat'){p.loop=!p.loop;a.setAttribute('aria-pressed',p.loop);toast(p.loop?'التكرار يعمل':'أُوقف التكرار')}
-  if(a.dataset.act==='sleep'){clearTimeout(sleepTimer);const mins=get('sleepMins',0);const next=mins>=30?0:mins+10;set('sleepMins',next);a.textContent=next?'النوم بعد '+next+' دقيقة':'مؤقت النوم';if(next)sleepTimer=setTimeout(()=>{p.pause();toast('أُوقفت التلاوة بمؤقت النوم')},next*60000);toast(next?'سيتوقف التشغيل بعد '+next+' دقيقة':'أُلغي مؤقت النوم')}
- });
+
  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:'تلاوة القرآن الكريم',artist:'الشيخ مشاري راشد العفاسي',album:'سكينة SAKINAH',artwork:[{src:'icons/appicon-a-512.png',sizes:'512x512',type:'image/png'}]});
   navigator.mediaSession.setActionHandler('seekbackward',()=>{const p=audioEl();if(p)p.currentTime=Math.max(0,p.currentTime-15)});
   navigator.mediaSession.setActionHandler('seekforward',()=>{const p=audioEl();if(p)p.currentTime+=15});
