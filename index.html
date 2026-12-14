@@ -1110,6 +1110,423 @@ body.sk-audio-route .sk-foot { display: none; }
 
 }
 
+
+/* ===== SAKINAH ULTRA PREMIUM — reference design system ===== */
+:root{--emerald:#073b2c;--emerald-2:#04231b;--forest:#02150f;--gold:#d4af37;--gold-soft:#f3d98b;--gold-line:rgba(212,175,55,.55);--ivory:#f7efdb;--ivory-2:#eadfc2;--ink:#f7efdb;--muted:#c9bfa5;--surface:rgba(6,48,37,.92);--surface-2:rgba(10,66,50,.92);--bg:#02150f;--shadow:0 18px 42px rgba(0,0,0,.45),inset 0 1px 0 rgba(243,217,139,.18);--radius:22px}
+html[data-theme='light']{--ink:#f7efdb;--muted:#c9bfa5;--surface:rgba(6,48,37,.94);--surface-2:rgba(10,66,50,.94);--bg:#03251c}
+body{background:radial-gradient(900px 520px at 50% -120px,rgba(212,175,55,.28),transparent 60%),radial-gradient(700px 500px at 90% 20%,rgba(20,120,86,.35),transparent 60%),linear-gradient(180deg,#06382a 0%,#03251c 42%,#02150f 100%);color:var(--ivory);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(circle at 1px 1px,rgba(243,217,139,.7) 1px,transparent 1.6px);background-size:34px 34px;mask-image:linear-gradient(180deg,#000,transparent 55%)}
+main{max-width:560px;padding:.8rem .9rem 2.2rem;position:relative;z-index:1}
+.appbar{background:linear-gradient(180deg,rgba(3,37,28,.96),rgba(3,37,28,.82));backdrop-filter:blur(14px);border-bottom:1px solid var(--gold-line)}
+.appbar .name{color:var(--gold-soft);font-family:var(--naskh);font-size:1.35rem}
+.card,.tile,.item,.hit{background:linear-gradient(160deg,rgba(11,74,56,.96),rgba(4,35,27,.97));border:1px solid var(--gold-line);border-radius:22px;box-shadow:var(--shadow);color:var(--ivory)}
+.card{position:relative}.card::after{content:'';position:absolute;inset:5px;border:1px solid rgba(212,175,55,.22);border-radius:17px;pointer-events:none}
+.section>h2,html[data-theme='dark'] .section>h2{color:var(--gold-soft)}
+h1{color:#fff}.muted,small{color:var(--muted)}
+.btn{background:linear-gradient(160deg,#0b4a38,#04231b);color:var(--ivory);border:1px solid var(--gold-line);border-radius:999px}
+.btn.primary,.btn.gold{background:linear-gradient(135deg,#f3d98b,#c9a227);color:#241a00;border-color:#ffe9a8;font-weight:800}
+.btn.active{background:linear-gradient(135deg,#f3d98b,#c9a227);color:#241a00}
+input[type='text'],input[type='search'],input[type='number'],input[type='password'],select,textarea{background:rgba(247,239,219,.96);color:#17352b;border:1px solid var(--gold-line);border-radius:999px}
+.searchbar{background:rgba(247,239,219,.96);color:#5d6f66;border:1px solid var(--gold-line);border-radius:999px;padding:.65rem 1rem;display:flex;gap:.6rem;align-items:center;margin:.7rem 0}
+.bottomnav{background:linear-gradient(180deg,rgba(6,48,37,.97),rgba(2,21,15,.99));border-top:1px solid var(--gold-line);backdrop-filter:blur(16px);max-width:560px;margin-inline:auto;border-radius:24px 24px 0 0}
+.bottomnav a{color:#d8cdaa}.bottomnav a.active{color:#241a00;background:linear-gradient(180deg,#f3d98b,#c9a227);border-radius:18px 18px 8px 8px}
+.tile{align-items:center;text-align:center;padding:1rem .5rem;min-height:104px;justify-content:center}
+.tile .ico img,.tile .ic3d{width:46px;height:46px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
+.tile b{color:#fff}.grid.three{grid-template-columns:repeat(3,1fr)}
+.item .num{background:linear-gradient(135deg,#f3d98b,#c9a227);color:#241a00;border-radius:50%}
+.sk-hero{text-align:center;padding:1.1rem 1rem .4rem;position:relative;overflow:hidden;border-radius:28px;border:1px solid var(--gold-line);background:radial-gradient(420px 240px at 50% 0,rgba(212,175,55,.35),transparent 65%),linear-gradient(180deg,#0a4a38,#02150f);box-shadow:var(--shadow)}
+.sk-hero img.logo{width:118px;height:118px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
+.sk-hero .brand-ar{font-family:var(--naskh);font-size:2.6rem;line-height:1;color:var(--gold-soft);text-shadow:0 3px 18px #000}
+.sk-hero .brand-en{letter-spacing:.55em;color:#fff;font-weight:700;margin-inline-start:.55em}
+.sk-hero .tagline{color:var(--gold-soft);margin:.35rem 0 .8rem}
+.sk-greet{text-align:center;margin:1rem 0 .7rem}.sk-greet b{font-size:1.15rem;color:#fff}.sk-greet small{display:block}
+.prayercard{text-align:center;padding:1.2rem 1rem;background:radial-gradient(420px 220px at 50% 0,rgba(212,175,55,.28),transparent 65%),linear-gradient(160deg,#0b4a38,#02150f)!important}
+.pc-label{color:var(--gold-soft);font-weight:700}.pc-name{font-family:var(--naskh);font-size:2.2rem;color:#fff;line-height:1.2}
+.pc-countdown{font-size:2rem;font-weight:800;letter-spacing:.08em;color:#fff;direction:ltr}
+.sk-times{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;margin:.7rem 0}
+.sk-time{background:linear-gradient(160deg,#0b4a38,#04231b);border:1px solid var(--gold-line);border-radius:16px;padding:.55rem .15rem;text-align:center}
+.sk-time b{display:block;color:#fff;font-size:.82rem}.sk-time span{color:var(--gold-soft);font-size:.8rem;direction:ltr;display:block}
+.sk-time.next{background:linear-gradient(135deg,#f3d98b,#c9a227)}.sk-time.next b,.sk-time.next span{color:#241a00}
+.sk-progress{background:linear-gradient(135deg,#f7efdb,#eadfc2);color:#17352b;border-radius:22px;padding:1rem;border:1px solid var(--gold);box-shadow:var(--shadow)}
+.sk-progress .bar{height:8px;background:#d8cdaa;border-radius:99px;overflow:hidden;margin:.55rem 0}.sk-progress .bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a227,#073b2c);border-radius:99px}
+.sk-player,.sk-audiobar{background:linear-gradient(160deg,#0b4a38,#02150f)!important;border:1px solid var(--gold-line)!important;border-radius:24px!important;color:var(--ivory)}
+.mushaf,.reader-page,.page-card{background:linear-gradient(180deg,#fff8e6,#f3e8c8)!important;color:#2a2110!important;border:3px double #b8912f!important;border-radius:18px;box-shadow:0 18px 42px rgba(0,0,0,.45)}
+.ayah{color:#2a2110}.basmala{color:#8a6a14}
+.compass{background:radial-gradient(circle,#0b4a38 0 58%,#04231b 59% 100%);border:3px solid var(--gold);box-shadow:0 0 0 8px rgba(212,175,55,.15),var(--shadow)}
+.sheet{background:linear-gradient(180deg,#073b2c,#02150f);color:var(--ivory);border-top:1px solid var(--gold-line)}
+.toast{background:#04231b;border:1px solid var(--gold-line)}
+@media(max-width:420px){main{padding-inline:.65rem}.sk-hero img.logo{width:104px;height:104px}.tile{min-height:96px}.bottomnav a{font-size:.58rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#view{animation:skfade .28s ease}@keyframes skfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== SAKINAH V3 — مطابقة بصرية للمرجع (قوس/فوانيس/مسجد/عاجي) ===== */
+body{background:linear-gradient(180deg,rgba(2,21,15,.72),rgba(2,21,15,.94) 55%,#02150f),url('assets/img/arch-bg.jpg') center top/cover fixed no-repeat,#02150f}
+body::before{opacity:.10}
+main{max-width:480px;padding:.55rem .8rem 2rem}
+.appbar{padding:.45rem .8rem;background:linear-gradient(180deg,rgba(2,21,15,.92),rgba(4,35,27,.78));border-bottom:1px solid rgba(212,175,55,.35)}
+.appbar .tag{display:none}
+.appbar .brandmark{width:32px;height:32px}
+.appbar .name{font-size:1.25rem}
+.section{padding-inline:0;margin:.8rem 0}
+.section>h1,.section h1{text-align:center;color:#fff;font-family:var(--naskh);font-size:1.65rem;text-shadow:0 2px 14px #000}
+.section>h1+small,.section>small.muted{display:block;text-align:center}
+.section>h2{color:var(--gold-soft)}
+.card,.tile,.item,.hit{border-radius:20px}
+.btn{border-radius:999px}
+.tabs .btn,.qtabs .btn{border-radius:999px;padding:.45rem 1.1rem}
+.tabs .btn.active,.qtabs .btn.active{background:linear-gradient(135deg,#f7e7bd,#e3c36b);color:#3a2a05;border-color:#ffe9a8;font-weight:800}
+/* home hero */
+.sk-hero{margin:-.55rem -.8rem 0;padding:.7rem 1rem 1.1rem;border:0;border-radius:0 0 30px 30px;background:linear-gradient(180deg,rgba(2,21,15,.25),rgba(2,21,15,.08) 45%,rgba(2,21,15,.88) 92%),url('assets/img/mosque-hero.jpg') center 38%/cover no-repeat;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.sk-hero-top{display:flex;justify-content:space-between;direction:ltr}
+.sk-round{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(2,21,15,.45);border:1px solid rgba(243,217,139,.5);font-size:1.05rem}
+.sk-hero img.logo{width:104px;height:104px;margin-top:.2rem;border-radius:50% 50% 20px 20px;border:2px solid rgba(243,217,139,.85);background:rgba(2,21,15,.35)}
+.sk-hero .brand-ar{font-size:3.1rem;background:linear-gradient(180deg,#fff3cf,#e3c36b 55%,#a97e1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.7))}
+.sk-hero .brand-en{font-size:.82rem}
+.sk-greet{margin:.65rem 0 0;text-shadow:0 2px 10px #000}
+.sk-greet b{font-size:1.08rem}
+.sk-greet small{color:#f3e6c4}
+/* prayer card */
+.prayercard{margin-top:.85rem;padding:1.05rem 1rem 1.15rem;background:linear-gradient(180deg,rgba(3,37,28,.88),rgba(3,37,28,.55) 55%,rgba(3,37,28,.92)),url('assets/img/mosque-hero.jpg') center 72%/cover no-repeat!important;border:1px solid rgba(243,217,139,.65);border-radius:24px}
+.pc-label{font-size:.95rem}
+.pc-name{font-size:2.5rem}
+.pc-countdown{font-size:2.35rem;text-shadow:0 3px 16px #000}
+.pc-meta{color:#f3e6c4;font-size:.78rem;margin:.25rem 0 .55rem}
+.sk-times{gap:.4rem;margin:.65rem 0}
+.sk-time{padding:.55rem .1rem;border-radius:17px;background:linear-gradient(180deg,rgba(10,74,56,.95),rgba(3,37,28,.97))}
+.sk-time i{font-style:normal;color:var(--gold-soft);font-size:1rem;display:block;line-height:1.2}
+.sk-time b{font-size:.8rem}.sk-time span{font-size:.86rem;font-weight:700;color:#fff}
+.sk-time.next{background:linear-gradient(180deg,#0e6b4a,#073b2c);border-color:#f3d98b;box-shadow:0 0 0 1px rgba(243,217,139,.5),0 8px 20px rgba(0,0,0,.4)}
+.sk-time.next b,.sk-time.next span{color:#fff}
+/* ivory progress / continue */
+.sk-progress,.sk-continue{background:linear-gradient(160deg,#fff6df,#ecd9ae);color:#2c2110;border:1px solid #d4af37;border-radius:22px;padding:.95rem 1rem;box-shadow:0 14px 32px rgba(0,0,0,.45);margin:.65rem 0}
+.sk-progress small,.sk-continue small{color:#7a6428}
+.sk-progress h2,.sk-continue h2{color:#17352b}
+.sk-progress .ring>div{background:#073b2c}
+.sk-book-ico img{width:58px;height:58px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.sk-continue .btn.primary{background:linear-gradient(160deg,#0b4a38,#04231b);color:#f7efdb}
+/* shortcuts 3x2 */
+.sk-shortcuts{gap:.55rem;margin:.7rem 0}
+.sk-shortcuts .tile,.sk-more .tile{min-height:92px;padding:.75rem .3rem;background:linear-gradient(180deg,rgba(11,74,56,.96),rgba(3,37,28,.98));border:1px solid rgba(212,175,55,.5)}
+.sk-shortcuts .tile .ico img,.sk-more .tile .ico img{width:44px;height:44px}
+.sk-shortcuts .tile b{font-size:.86rem}
+.sk-more{margin:.55rem 0;opacity:.96}
+.sk-more .tile{min-height:78px}
+/* home player */
+.sk-home-player{text-align:center;padding:1rem;background:linear-gradient(180deg,rgba(3,37,28,.82),rgba(2,21,15,.95)),url('assets/img/arch-bg.jpg') center 30%/cover no-repeat!important}
+.sk-bigplay{width:64px;height:64px;border-radius:50%;border:2px solid #f3d98b;background:radial-gradient(circle at 50% 32%,#ffeeb8,#d4af37 65%,#a97e1c);color:#3a2a05;font-size:1.5rem;box-shadow:0 10px 26px rgba(0,0,0,.55);margin-top:.45rem}
+.sk-bigplay:active{transform:scale(.96)}
+/* mushaf ornate */
+.mushaf{position:relative;background:radial-gradient(circle at 50% 0,rgba(212,175,55,.16),transparent 55%),linear-gradient(180deg,#fff9e9,#f4e7c3)!important;color:#2a2110!important;border:2px solid #b8912f!important;outline:1px solid rgba(184,145,47,.65);outline-offset:-9px;border-radius:14px;padding:1.7rem 1.35rem 1.9rem;box-shadow:inset 0 0 0 6px #fff9e9,inset 0 0 0 7px rgba(184,145,47,.55),0 20px 44px rgba(0,0,0,.55)}
+.mushaf::before,.mushaf::after{content:'❖';position:absolute;color:#b8912f;font-size:1.1rem;line-height:1}
+.mushaf::before{top:10px;inset-inline-start:12px}
+.mushaf::after{bottom:10px;inset-inline-end:12px}
+.mflow{color:#2a2110}
+#qtext .ayah{color:#2a2110}
+.basmala{color:#7a5a10}
+.sk-reader-tabs{margin:.7rem 0 .2rem}
+.sk-reader-player{display:flex;align-items:center;gap:.8rem;margin:.8rem 0;padding:.7rem .9rem;border-radius:22px;background:linear-gradient(180deg,rgba(3,37,28,.9),rgba(2,21,15,.97)),url('assets/img/mosque-hero.jpg') center 80%/cover;border:1px solid rgba(243,217,139,.55)}
+.sk-reader-player .sk-bigplay{width:54px;height:54px;margin:0;flex:none}
+.sk-reader-player div{flex:1}.sk-reader-player small{display:block}
+/* ivory lists: quran index, prayer, adhkar, hadith, library */
+body[data-route="quran"] .item,body[data-route="hadith"] .item,body[data-route="library"] .item,body[data-route="tafsir"] .tf-chip{background:linear-gradient(160deg,#fff6df,#efe0ba);color:#2c2110;border:1px solid rgba(184,145,47,.65)}
+body[data-route="quran"] .item small,body[data-route="hadith"] .item small,body[data-route="library"] .item small{color:#7a6428}
+body[data-route="quran"] .item .num,body[data-route="hadith"] .item .num{background:linear-gradient(135deg,#0b4a38,#04231b);color:#f3d98b;border-radius:50%}
+.sk-kaaba-hero{height:168px;border-radius:24px;margin:.7rem 0 0;background:linear-gradient(180deg,transparent 45%,rgba(2,21,15,.82)),url('assets/img/kaaba-hero.jpg') center 42%/cover no-repeat;border:1px solid rgba(243,217,139,.55);display:flex;align-items:flex-end;justify-content:center;padding:.7rem;box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.sk-kaaba-hero span{color:#fff;font-weight:700;text-shadow:0 2px 10px #000}
+.sk-prayer-next{margin-top:.7rem;text-align:center;background:linear-gradient(180deg,rgba(3,37,28,.9),rgba(2,21,15,.96)),url('assets/img/mosque-hero.jpg') center 78%/cover!important}
+.sk-prayer-list{background:linear-gradient(160deg,#fff6df,#efe0ba);border:1px solid #d4af37;border-radius:22px;padding:.45rem;box-shadow:0 14px 32px rgba(0,0,0,.45)}
+.sk-prayer-list .item{background:transparent;border:0;border-bottom:1px solid rgba(184,145,47,.35);border-radius:14px;color:#2c2110;margin:0;box-shadow:none}
+.sk-prayer-list .item:last-child{border-bottom:0}
+.sk-prayer-list .item .num{background:transparent;color:#2c2110;font-size:1rem;width:auto;flex:none}
+.sk-prayer-list .item small{color:#7a6428}
+.sk-prayer-list .item.is-next{background:linear-gradient(160deg,#0b4a38,#04231b);color:#fff}
+.sk-prayer-list .item.is-next .num,.sk-prayer-list .item.is-next small{color:#f3d98b}
+.sk-sunrise{height:120px;border-radius:22px;margin:.6rem 0;background:linear-gradient(180deg,transparent 40%,rgba(2,21,15,.75)),url('assets/img/mosque-hero.jpg') center 30%/cover;border:1px solid rgba(243,217,139,.5)}
+.sk-adhkar-list .tile{flex-direction:row;align-items:center;justify-content:flex-start;text-align:right;min-height:0;padding:.85rem 1rem;background:linear-gradient(160deg,#fff6df,#efe0ba);color:#2c2110;border:1px solid rgba(184,145,47,.65)}
+.sk-adhkar-list .tile b{color:#2c2110;flex:1}
+.sk-adhkar-list .tile small{color:#7a6428}
+.sk-adhkar-list .tile .ico{color:#0b4a38}
+/* qibla compass */
+.compass{width:min(300px,82vw);height:min(300px,82vw);background:radial-gradient(circle,#0e5a42 0 52%,#04231b 72%,#02150f 100%);border:3px solid #d4af37;box-shadow:0 0 0 10px rgba(212,175,55,.14),0 0 0 11px rgba(243,217,139,.5),0 22px 48px rgba(0,0,0,.6)}
+.compass::before{content:'';position:absolute;inset:12px;border-radius:50%;background:repeating-conic-gradient(rgba(243,217,139,.55) 0 1deg,transparent 1deg 10deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%)}
+.compass .dir{position:absolute;color:#f3d98b;font-weight:800;z-index:2}
+.dir-n{top:16px;left:50%;transform:translateX(-50%)}
+.dir-s{bottom:16px;left:50%;transform:translateX(-50%)}
+.dir-e{right:18px;top:50%;transform:translateY(-50%)}
+.dir-w{left:18px;top:50%;transform:translateY(-50%)}
+.compass .kaaba{font-size:3rem;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+.compass .needle::before{top:34px;font-size:2rem;color:#f3d98b}
+.sk-qibla-deg{text-align:center;margin:.6rem 0}
+.sk-qibla-deg small{display:block}
+.sk-qibla-deg b{font-size:2.2rem;color:#fff;line-height:1.1}
+/* hadith/tafsir/adhkar detail ivory cards */
+body[data-route="hadith"] .card,body[data-route="adhkar"] .card,body[data-route="tafsir"] .card{background:linear-gradient(160deg,#fff6df,#efe0ba);color:#2c2110;border:1px solid rgba(184,145,47,.65)}
+body[data-route="hadith"] .card .muted,body[data-route="adhkar"] .card .muted,body[data-route="tafsir"] .card .muted{color:#7a6428}
+body[data-route="hadith"] .verses,body[data-route="adhkar"] .adhkar-text{color:#2c2110}
+body[data-route="tafsir"] .tf-body,body[data-route="tafsir"] .tf-ref{color:#2c2110}
+body[data-route="tafsir"] .tf-aya{background:rgba(255,255,255,.5);color:#2c2110}
+/* settings dark rows + mosque footer */
+body[data-route="settings"] .card{background:linear-gradient(180deg,rgba(6,48,37,.96),rgba(2,21,15,.98));border:1px solid rgba(212,175,55,.45)}
+body[data-route="settings"] .section:last-of-type::after{content:'';display:block;height:110px;margin-top:.8rem;border-radius:22px;background:linear-gradient(180deg,transparent,rgba(2,21,15,.65)),url('assets/img/mosque-hero.jpg') center 75%/cover;border:1px solid rgba(243,217,139,.45)}
+/* audio */
+.sk-player-art{background:url('assets/img/tilawat-hero.jpg') center 28%/cover no-repeat;opacity:.5}
+.sk-player{border:1px solid rgba(243,217,139,.6);border-radius:26px}
+.sk-pbtn-play{background:radial-gradient(circle at 50% 32%,#ffeeb8,#d4af37 65%,#a97e1c);color:#3a2a05}
+/* bottom nav arch active */
+.bottomnav{max-width:480px;border-radius:26px 26px 0 0;border-top:1px solid rgba(243,217,139,.55)}
+.bottomnav a.active{background:linear-gradient(180deg,#f3d98b,#c9a227);border-radius:20px 20px 10px 10px}
+@media(max-width:420px){main{padding-inline:.65rem}.sk-hero{margin-inline:-.65rem}.sk-hero .brand-ar{font-size:2.7rem}.pc-countdown{font-size:2.05rem}.compass{width:min(280px,84vw);height:min(280px,84vw)}}
+
+
+/* V3.1 fixes from screenshot review */
+body[data-route="home"] .appbar{display:none}
+.sk-hero{padding:.55rem 1rem .8rem}
+.sk-hero img.logo{width:82px;height:82px}
+.sk-hero .brand-ar{font-size:2.55rem;background:none;color:#f3d98b;-webkit-text-fill-color:#f3d98b;filter:none;text-shadow:0 3px 14px #000;line-height:1.15}
+.sk-greet{margin-top:.35rem}
+.prayercard{display:block!important;text-align:center;padding:.8rem 1rem .9rem;margin-top:.65rem}
+.pc-name{font-size:2.05rem}
+.pc-countdown{font-size:2rem}
+.pc-btn{width:auto;padding-inline:1.6rem}
+.sk-times{margin:.5rem 0}
+.sk-time{padding:.42rem .1rem}
+.sk-progress,.sk-continue{padding:.7rem .9rem;margin:.5rem 0}
+.sk-book-ico img{width:46px;height:46px}
+.sk-shortcuts .tile{min-height:80px;padding:.55rem .3rem}
+.sk-shortcuts .tile .ico img{width:38px;height:38px}
+.sk-kaaba-hero{height:196px;background-position:center 66%}
+.sk-player-art{opacity:.72}
+.sk-player-in{padding-top:6.2rem}
+.sk-player-inline.idle .sk-player-in{padding-top:6.2rem}
+.sk-player-title{text-shadow:0 2px 12px #000}
+body[data-route="settings"] #buildStamp{opacity:.92}
+@media(max-width:420px){.sk-hero img.logo{width:76px;height:76px}.sk-hero .brand-ar{font-size:2.35rem}}
+
+
+/* V3.2 compact home to reference one-screen composition */
+.sk-hero{padding:.45rem 1rem .65rem}
+.sk-round{width:34px;height:34px}
+.sk-hero img.logo{width:64px;height:64px;margin-top:-.4rem}
+.sk-hero .brand-ar{font-size:2.05rem}
+.sk-hero .brand-en{font-size:.68rem}
+.sk-greet b{font-size:.98rem}
+.sk-greet small:last-child{display:none}
+.prayercard{padding:.6rem 1rem .7rem;margin-top:.55rem}
+.pc-name{font-size:1.7rem;line-height:1.15}
+.pc-countdown{font-size:1.75rem;line-height:1.15}
+.pc-meta{margin:.1rem 0 .4rem;font-size:.72rem}
+.sk-time{padding:.34rem .1rem}
+.sk-time i{font-size:.85rem}
+.sk-progress,.sk-continue{padding:.55rem .85rem}
+.sk-continue h2,.sk-progress h2{font-size:1.05rem}
+.sk-shortcuts{gap:.45rem;margin:.55rem 0}
+.sk-shortcuts .tile{min-height:70px;padding:.45rem .25rem;gap:.15rem}
+.sk-shortcuts .tile .ico img{width:34px;height:34px}
+.sk-kaaba-hero{height:224px;background-size:auto 190%;background-position:center 70%}
+.sk-player-art{background:url('assets/img/tilawat-hero.jpg') center 30%/cover no-repeat;opacity:.8}
+
+
+/* V3.3 tilawat player presence */
+.sk-player-inline{min-height:238px}
+.sk-player::after{background:linear-gradient(180deg,rgba(6,30,22,.18) 0%,rgba(6,30,22,.55) 58%,rgba(6,30,22,.94) 100%)}
+.sk-player-art{opacity:.92}
+
+
+.sk-player-inline.idle .sk-player-art{opacity:.92}
+
+/* ===== SAKINAH V4 — Ultra premium polish (reference-faithful) ===== */
+:root{--gold-hi:#ffeeb8;--gold-mid:#e3c36b;--gold-deep:#a97e1c;--emerald-hi:#0e6b4a;--glass:rgba(6,48,37,.78);--ivory-hi:#fffaf0;--ease:cubic-bezier(.22,.9,.28,1)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(720px 420px at 50% -90px,rgba(255,214,120,.34),transparent 62%),radial-gradient(560px 420px at 100% 12%,rgba(14,107,74,.5),transparent 60%),linear-gradient(180deg,rgba(2,21,15,.62),rgba(2,21,15,.93) 52%,#02150f),url('assets/img/arch-bg.jpg') center top/cover fixed no-repeat,#02150f}
+body::before{opacity:.13;background-image:radial-gradient(circle at 1px 1px,rgba(255,238,184,.85) 1px,transparent 1.7px);background-size:30px 30px}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(420px 260px at 50% 0,rgba(255,214,120,.20),transparent 65%);mix-blend-mode:screen}
+main{position:relative;z-index:1}
+#view{animation:skview .38s var(--ease)}
+@keyframes skview{from{opacity:0;transform:translateY(12px) scale(.995)}to{opacity:1;transform:none}}
+.card,.tile,.item,.hit{transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s}
+.card{box-shadow:0 20px 46px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,238,184,.22),inset 0 0 0 1px rgba(212,175,55,.10)}
+.tile:active,.item:active,.btn:active{transform:scale(.975)}
+@media(hover:hover){.tile:hover,.item:hover{transform:translateY(-2px);border-color:rgba(243,217,139,.85);box-shadow:0 22px 44px rgba(0,0,0,.52),0 0 0 1px rgba(243,217,139,.22)}}
+.btn{transition:transform .18s var(--ease),filter .18s,box-shadow .18s}
+.btn.primary,.btn.gold,.btn.active{box-shadow:0 10px 24px rgba(169,126,28,.35),inset 0 1px 0 #fff8dc}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:12px}
+/* hero: lantern glow + crescent + arch */
+.sk-hero{isolation:isolate;background:linear-gradient(180deg,rgba(2,21,15,.18),rgba(2,21,15,.04) 42%,rgba(2,21,15,.9) 94%),radial-gradient(360px 200px at 50% 6%,rgba(255,214,120,.38),transparent 65%),url('assets/img/mosque-hero.jpg') center 36%/cover no-repeat}
+.sk-hero::before{content:'☾';position:absolute;top:10px;inset-inline-end:16%;z-index:-1;color:#ffeeb8;font-size:1.7rem;text-shadow:0 0 18px rgba(255,214,120,.95),0 0 42px rgba(255,214,120,.55);animation:skmoon 5s ease-in-out infinite}
+.sk-hero::after{content:'';position:absolute;inset:auto -12% -34px;height:74px;z-index:-1;background:radial-gradient(50% 100% at 50% 0,rgba(255,214,120,.34),transparent 70%)}
+@keyframes skmoon{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(4px) rotate(2deg)}}
+.sk-round{background:rgba(2,21,15,.55);backdrop-filter:blur(8px);box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,238,184,.35)}
+.sk-hero img.logo{box-shadow:0 0 0 5px rgba(212,175,55,.16),0 16px 34px rgba(0,0,0,.6)}
+.sk-hero .brand-ar{background:linear-gradient(180deg,#fff8dc 0%,#f3d98b 42%,#c9a227 72%,#8a6410 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 12px rgba(0,0,0,.75))}
+.sk-greet b{letter-spacing:.01em}
+/* prayer + times */
+.prayercard{border-color:rgba(243,217,139,.78);box-shadow:0 22px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,238,184,.3)}
+.pc-name{text-shadow:0 4px 20px #000}
+.pc-countdown{font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(255,214,120,.35),0 3px 16px #000}
+.sk-time{box-shadow:inset 0 1px 0 rgba(255,238,184,.18),0 10px 22px rgba(0,0,0,.35)}
+.sk-time.next{box-shadow:0 0 0 1px rgba(255,238,184,.75),0 0 24px rgba(212,175,55,.38),0 12px 26px rgba(0,0,0,.45)}
+/* ivory cards richer */
+.sk-progress,.sk-continue,.sk-prayer-list{background:linear-gradient(155deg,var(--ivory-hi) 0%,#f7efdb 48%,#ecd9ae 100%);box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(212,175,55,.35)}
+.sk-progress .bar{height:9px;background:linear-gradient(90deg,#e3d3a4,#d8cdaa);box-shadow:inset 0 1px 3px rgba(90,65,10,.35)}
+.sk-progress .bar i{background:linear-gradient(90deg,#a97e1c,#d4af37 55%,#0e6b4a);box-shadow:0 0 12px rgba(212,175,55,.55)}
+/* shortcuts */
+.sk-shortcuts .tile,.sk-more .tile{background:linear-gradient(165deg,rgba(14,92,66,.97),rgba(3,37,28,.98) 62%,rgba(2,21,15,.99));box-shadow:inset 0 1px 0 rgba(255,238,184,.2),0 14px 30px rgba(0,0,0,.42)}
+.sk-shortcuts .tile .ico,.sk-more .tile .ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:radial-gradient(circle at 50% 28%,rgba(255,238,184,.22),rgba(2,21,15,.35));border:1px solid rgba(212,175,55,.35)}
+/* mushaf */
+.mushaf{background:radial-gradient(circle at 50% 0,rgba(212,175,55,.22),transparent 55%),linear-gradient(180deg,#fffdf4,#f7efdb 55%,#f0e0b8)!important;box-shadow:inset 0 0 0 6px #fffaf0,inset 0 0 0 7px rgba(184,145,47,.6),inset 0 0 44px rgba(184,145,47,.16),0 24px 52px rgba(0,0,0,.6)}
+.sk-reader-player{box-shadow:0 18px 40px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,238,184,.25)}
+.sk-bigplay{transition:transform .18s var(--ease),box-shadow .18s}
+.sk-bigplay:hover{box-shadow:0 0 0 6px rgba(212,175,55,.18),0 14px 32px rgba(0,0,0,.6)}
+/* player */
+.sk-player{box-shadow:0 24px 54px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,238,184,.28)}
+.sk-pbtn-play{box-shadow:0 12px 30px rgba(169,126,28,.45),inset 0 1px 0 #fff8dc}
+input[type='range']{accent-color:#d4af37}
+/* qibla */
+.compass{box-shadow:0 0 0 10px rgba(212,175,55,.14),0 0 0 11px rgba(243,217,139,.55),0 0 44px rgba(212,175,55,.28),0 26px 56px rgba(0,0,0,.65)}
+.sk-qibla-deg b{text-shadow:0 0 24px rgba(255,214,120,.35)}
+/* search / states */
+.searchbar{box-shadow:0 14px 32px rgba(0,0,0,.38),inset 0 1px 0 #fff}
+.searchbar:focus-within{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.28),0 16px 36px rgba(0,0,0,.42)}
+.toast{border-radius:999px;padding:.7rem 1.1rem;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,238,184,.3);backdrop-filter:blur(12px)}
+.empty,.sk-empty{border:1px dashed rgba(212,175,55,.55);border-radius:20px;padding:1.1rem;text-align:center;color:var(--muted);background:rgba(6,48,37,.55)}
+.sk-reveal{opacity:0;transform:translateY(10px)}
+.sk-reveal.sk-in{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+/* bottom nav */
+.bottomnav{box-shadow:0 -14px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,238,184,.22)}
+.bottomnav a{transition:transform .2s var(--ease),background .2s,color .2s}
+.bottomnav a.active{box-shadow:0 10px 24px rgba(169,126,28,.38),inset 0 1px 0 #fff8dc;transform:translateY(-3px)}
+@media(max-width:360px){.sk-shortcuts .tile .ico{width:46px;height:46px}.pc-countdown{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){#view,.sk-hero::before{animation:none!important}.sk-reveal{opacity:1;transform:none}}
+
+
+/* ===== SK-UX-V5: UI/UX stage ===== */
+:root{--sk-touch:48px;--sk-dock-h:52px}
+html.sk-touch-large{--sk-touch:56px}
+html.sk-contrast-high{--muted:#33473d;--gold-line:rgba(150,110,20,.55)}
+html[data-theme='dark'].sk-contrast-high{--muted:#d7e2da;--gold-line:rgba(239,216,148,.65)}
+html.sk-motion-reduce *,html.sk-motion-reduce *::before,html.sk-motion-reduce *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.btn,.iconbtn,.tile,.item,.bottomnav a,.tabs a,.tabs button{min-height:var(--sk-touch)}
+.bottomnav a{justify-content:center}
+.bottomnav a.active{position:relative}
+.bottomnav a.active::after{content:"";position:absolute;bottom:4px;width:22px;height:3px;border-radius:99px;background:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.skel{position:relative;overflow:hidden;background:linear-gradient(100deg,rgba(13,74,56,.10) 40%,rgba(216,180,81,.22) 50%,rgba(13,74,56,.10) 60%);background-size:200% 100%;animation:skShimmer 1.2s infinite;border-radius:14px;min-height:72px}
+@keyframes skShimmer{to{background-position:-200% 0}}
+#sk-route-progress{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),#fff2c4);z-index:200;transition:width .35s ease,opacity .3s;box-shadow:0 0 12px rgba(216,180,81,.8)}
+#sk-quick-dock{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-start:12px;z-index:90;display:flex;gap:8px;align-items:center}
+#sk-quick-dock button,#sk-quick-dock a{height:var(--sk-dock-h);min-width:var(--sk-dock-h);padding:0 14px;border-radius:999px;border:1px solid var(--gold-line);background:linear-gradient(160deg,rgba(10,53,39,.96),rgba(6,26,20,.96));color:#f3e9cf;box-shadow:0 10px 28px rgba(0,0,0,.35);display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:.86rem;backdrop-filter:blur(10px)}
+#sk-quick-dock .sk-continue{max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sk-net-dot{width:9px;height:9px;border-radius:50%;background:#43d17c;box-shadow:0 0 0 3px rgba(67,209,124,.18);display:inline-block}
+#sk-net-dot.off{background:#e0a23c;box-shadow:0 0 0 3px rgba(224,162,60,.18)}
+#sk-search-overlay{position:fixed;inset:0;z-index:180;background:rgba(3,18,13,.72);backdrop-filter:blur(8px);display:none;padding:18px 14px}
+#sk-search-overlay.open{display:block}
+.sk-search-panel{max-width:620px;margin:4vh auto;background:linear-gradient(165deg,#0d4a38,#061a14);border:1px solid var(--gold-line);border-radius:24px;padding:18px;color:#f6efdc;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.sk-search-panel h2{color:#f6efdc;margin-bottom:4px}.sk-search-panel small{color:#d8c99a}
+.sk-search-row{display:flex;gap:8px;margin:14px 0}.sk-search-row input{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--gold-line);padding:0 14px;font:inherit;background:#fffaf0;color:#17352a}
+.sk-search-row button{min-height:52px;border-radius:14px;border:0;padding:0 18px;background:linear-gradient(160deg,#e8c96a,#b98a1e);color:#231a05;font-weight:900}
+.sk-chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.sk-chiprow a,.sk-chiprow button{border:1px solid var(--gold-line);background:rgba(255,250,240,.08);color:#f6efdc;border-radius:999px;padding:9px 13px;min-height:42px;font-weight:700}
+#sk-mini-player{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-end:12px;z-index:91;display:none;align-items:center;gap:10px;max-width:min(78vw,340px);padding:8px 10px;border-radius:999px;border:1px solid var(--gold-line);background:linear-gradient(160deg,rgba(13,74,56,.97),rgba(6,26,20,.97));color:#f6efdc;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+#sk-mini-player.show{display:flex}
+#sk-mini-player button{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(160deg,#e8c96a,#b98a1e);color:#231a05;font-size:1rem;font-weight:900;flex:none}
+#sk-mini-player .sk-mini-txt{min-width:0}#sk-mini-player b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.88rem}#sk-mini-player small{color:#d8c99a;font-size:.72rem}
+#sk-mini-bar{height:3px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:3px}#sk-mini-bar i{display:block;height:100%;width:0;background:var(--gold)}
+#sk-top-btn{position:fixed;bottom:calc(146px + env(safe-area-inset-bottom));inset-inline-start:14px;z-index:89;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold-line);background:rgba(6,26,20,.92);color:#f3e9cf;display:none;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+#sk-top-btn.show{display:block}
+#toast{z-index:220}
+@media(max-width:430px){#sk-quick-dock .sk-continue span{display:none}#sk-mini-player{max-width:62vw}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
+
+/* ===== SK-MAX-V6: maximum practical polish & UX ===== */
+:root{--sk-nav-h:78px;--sk-radius-xl:28px;--sk-gold-bright:#ffe9a8;--sk-pattern:radial-gradient(circle at 1px 1px,rgba(216,180,81,.16) 1px,transparent 1.6px)}
+html{scroll-behavior:smooth}
+body{background-image:var(--sk-pattern);background-size:22px 22px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(70% 42% at 50% -8%,rgba(216,180,81,.20),transparent 68%),radial-gradient(55% 35% at 0% 100%,rgba(16,110,82,.22),transparent 70%)}
+main{padding-bottom:calc(var(--sk-nav-h) + 92px)!important}
+.card,.tile,.item,.mushaf,.sk-player,.prayercard{position:relative}
+.card,.tile,.item{box-shadow:0 16px 38px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,244,196,.16)}
+.card::after,.tile::after{content:"";position:absolute;inset:5px;border:1px solid rgba(216,180,81,.14);border-radius:inherit;pointer-events:none}
+.btn,.tile,.item,.bottomnav a,.iconbtn{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease,background .18s ease}
+.btn:active,.tile:active,.item:active,.iconbtn:active{transform:scale(.975)}
+@media(hover:hover){.tile:hover,.item:hover{transform:translateY(-2px);filter:brightness(1.05)}}
+.bottomnav{height:calc(var(--sk-nav-h) + env(safe-area-inset-bottom));margin-inline:auto;backdrop-filter:blur(16px) saturate(1.25)}
+.bottomnav a{min-height:58px!important;border-radius:18px 18px 10px 10px}
+.bottomnav .icwrap{width:34px;height:34px}
+body[data-route="home"] #sk-quick-dock{display:none!important}
+#sk-quick-dock{bottom:calc(var(--sk-nav-h) + 12px + env(safe-area-inset-bottom))!important;inset-inline-start:10px!important;max-width:calc(100vw - 20px)}
+#sk-quick-dock button,#sk-quick-dock a{height:48px!important;min-height:48px!important;padding-inline:12px!important;font-size:.82rem!important}
+#sk-quick-dock .sk-continue{max-width:38vw!important}
+#sk-mini-player{bottom:calc(var(--sk-nav-h) + 68px + env(safe-area-inset-bottom))!important}
+html.sk-dock-off #sk-quick-dock{display:none!important}
+html.sk-density-compact .card{padding:.78rem!important}
+html.sk-density-compact .tile{min-height:68px!important;padding:.45rem .25rem!important}
+html.sk-density-compact .item{padding:.62rem .75rem!important}
+html.sk-accent-ivory{--gold:#e8d9ae;--gold-soft:#fff3cf}
+html.sk-accent-emerald{--gold:#35c48d;--gold-soft:#9fe8c7}
+html.sk-glow-off .sk-hero::before,html.sk-glow-off .compass,html.sk-glow-off .sk-player{box-shadow:none!important}
+.sk-hero{isolation:isolate;overflow:hidden}
+.sk-hero::after{content:"";position:absolute;inset:auto -12% -42% -12%;height:58%;background:radial-gradient(50% 100% at 50% 100%,rgba(255,214,110,.34),transparent 70%);pointer-events:none;z-index:-1}
+.sk-hero img.logo{filter:drop-shadow(0 0 18px rgba(255,217,112,.55)) drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.prayercard{overflow:hidden}
+.prayercard::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,238,184,.16) 48%,transparent 68%);transform:translateX(120%);animation:skSheen 7s ease-in-out infinite;pointer-events:none}
+@keyframes skSheen{0%,72%{transform:translateX(120%)}88%,100%{transform:translateX(-120%)}}
+.mushaf{border-radius:30px!important;outline:1px solid rgba(184,145,47,.42);outline-offset:-9px;background-image:linear-gradient(rgba(255,252,240,.92),rgba(250,240,214,.96)),var(--sk-pattern)!important}
+.mushaf::before{content:"❖";position:absolute;top:8px;inset-inline-start:14px;color:#b8912f;font-size:1rem}
+.mushaf::after{content:"❖";position:absolute;bottom:8px;inset-inline-end:14px;color:#b8912f;font-size:1rem}
+html.sk-reading-wide .mushaf{margin-inline:-.35rem;padding-inline:.72rem!important}
+html.sk-reading-narrow .mushaf{max-width:620px;margin-inline:auto}
+body.sk-focus .appbar,body.sk-focus .bottomnav,body.sk-focus #sk-quick-dock,body.sk-focus #sk-mini-player,body.sk-focus .sk-reader-head{display:none!important}
+body.sk-focus main{padding-top:12px!important;padding-bottom:96px!important}
+.sk-max-bar{position:sticky;top:8px;z-index:55;display:flex;gap:7px;align-items:center;overflow-x:auto;padding:8px;margin:0 0 10px;border:1px solid rgba(216,180,81,.45);border-radius:999px;background:linear-gradient(160deg,rgba(8,48,37,.96),rgba(3,24,18,.96));box-shadow:0 14px 34px rgba(0,0,0,.32);scrollbar-width:none}
+.sk-max-bar::-webkit-scrollbar{display:none}
+.sk-max-bar button,.sk-max-bar a{flex:0 0 auto;min-height:42px;padding:0 13px;border-radius:999px;border:1px solid rgba(243,217,139,.35);background:rgba(255,250,240,.08);color:#f6efdc;font:inherit;font-weight:800;font-size:.82rem;display:inline-flex;align-items:center;gap:6px}
+.sk-max-bar button[aria-pressed="true"]{background:linear-gradient(160deg,#f3d98b,#c9a227);color:#2c2110}
+.sk-read-progress{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;z-index:210;background:linear-gradient(90deg,#b98a1e,#ffe9a8);box-shadow:0 0 14px rgba(255,217,112,.8)}
+.sk-wave{display:flex;align-items:center;justify-content:center;gap:3px;height:28px;margin:4px 0 2px}
+.sk-wave i{display:block;width:3px;height:8px;border-radius:99px;background:linear-gradient(#ffe9a8,#b98a1e);opacity:.55}
+body.sk-audio-on .sk-wave i{animation:skWave 1.1s ease-in-out infinite}
+.sk-wave i:nth-child(3n){animation-delay:.18s}.sk-wave i:nth-child(4n){animation-delay:.36s}.sk-wave i:nth-child(5n){animation-delay:.52s}
+@keyframes skWave{0%,100%{height:7px}50%{height:25px}}
+.compass{background:repeating-conic-gradient(from 0deg,rgba(216,180,81,.34) 0 1deg,transparent 1deg 10deg),radial-gradient(circle at 50% 50%,#0d4a38 0 52%,#061a14 72%)!important;box-shadow:0 0 0 8px rgba(216,180,81,.08),0 24px 54px rgba(0,0,0,.42),inset 0 0 42px rgba(255,217,112,.16)!important}
+.compass.sk-aligned{box-shadow:0 0 0 10px rgba(67,209,124,.16),0 0 46px rgba(67,209,124,.55),inset 0 0 42px rgba(255,217,112,.2)!important}
+.sk-max-card{border:1px solid rgba(216,180,81,.5)!important}
+.sk-max-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sk-max-grid label{font-size:.82rem;color:var(--muted)}
+.sk-max-grid select{margin-top:5px}
+.sk-filter-row{display:flex;gap:8px;margin:0 0 12px}
+.sk-filter-row input{flex:1}
+.sk-fav-btn{flex:0 0 auto;width:44px;min-height:44px;border-radius:50%;border:1px solid rgba(216,180,81,.45);background:rgba(255,250,240,.08);color:#c9a227;font-size:1.05rem}
+.sk-fav-btn[aria-pressed="true"]{background:linear-gradient(160deg,#f3d98b,#c9a227);color:#2c2110}
+.sk-skip{position:fixed;top:-80px;inset-inline-start:12px;z-index:300;background:#f3d98b;color:#2c2110;padding:10px 14px;border-radius:999px;font-weight:900}
+.sk-skip:focus{top:12px}
+.sk-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.list .item,.grid .tile{content-visibility:auto;contain-intrinsic-size:76px}
+img{max-width:100%}
+@media(max-width:420px){.sk-max-grid{grid-template-columns:1fr}.sk-max-bar{top:4px}.bottomnav a{font-size:.58rem}.bottomnav .icwrap{width:30px;height:30px}}
+@media(min-width:900px){main{max-width:820px}.bottomnav{max-width:620px;border-radius:28px 28px 0 0}}
+@media(prefers-reduced-motion:reduce){.prayercard::before,.sk-wave i{animation:none!important}html{scroll-behavior:auto}}
+@media print{.bottomnav,#sk-quick-dock,#sk-mini-player,.appbar,.sk-max-bar{display:none!important}main{padding:0!important}.mushaf{box-shadow:none!important}}
+
+
+/* SK-MAX-V6.1 fixes from real-device-style testing */
+.sk-max-bar{flex-wrap:wrap;overflow-x:visible;border-radius:24px}
+.sk-max-bar button,.sk-max-bar a{flex:1 1 auto;justify-content:center}
+#sk-home-search{position:absolute;top:14px;inset-inline-end:64px;z-index:8;width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,217,139,.55);background:rgba(3,24,18,.72);color:#ffe9a8;font-size:1.25rem;backdrop-filter:blur(8px)}
+#sk-quick-dock{opacity:.97}
+@media(max-width:420px){#sk-quick-dock .sk-continue span{max-width:24vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* SK-MAX-V6.2 layout fixes */
+body[data-route="quran"] #sk-quick-dock,body[data-route="audio"] #sk-quick-dock{display:none!important}
+#sk-audio-tools{margin:0 0 10px}
+.sk-max-card{opacity:1!important;transform:none!important}
+
+/* SK-MAX-V6.3 visual fixes */
+#sk-home-search{width:auto!important;padding:0 16px!important;border-radius:999px!important;font-size:.9rem!important;font-weight:900}
+#sk-audio-body{padding-top:14px!important;-webkit-mask-image:none!important;mask-image:none!important}
+#sk-audio-tools{display:grid!important;grid-template-columns:repeat(3,1fr);gap:7px}
+#sk-audio-tools button{padding-inline:6px!important;font-size:.78rem!important}
+#sk-max-settings select{background:linear-gradient(160deg,#fff8e6,#ead9ab)!important;color:#2c2110!important;border-color:rgba(216,180,81,.65)!important;min-height:48px}
+
+#sk-audio-body{top:calc(var(--sk-appbar-h,58px) + var(--sk-card-h,110px) + 58px)!important}
 </style>
   
 <link rel="manifest" href="manifest.webmanifest">
@@ -1544,7 +1961,7 @@ window.SK_BUILD = {
     state.route = { parts, query };
     const main = document.getElementById('view');
     const key = parts[0] || 'home';
-    document.body.classList.toggle('sk-audio-route', key === 'audio');
+    document.body.classList.toggle('sk-audio-route', key === 'audio'); document.body.dataset.route = key;
     const handler = routes[key] || routes.home;
     try {
       main.innerHTML = '<div class="section"><div class="skel" style="height:2.2rem"></div><div style="height:.6rem"></div><div class="skel"></div></div>';
@@ -1603,7 +2020,7 @@ window.SK_BUILD = {
     const lat = store.get('lat'), lng = store.get('lng'), tz = store.get('tzId') || store.get('tz');
     const now = new Date();
     const nowMin = now.getHours() * 60 + now.getMinutes();
-    let prayerCard = '';
+    let prayerCard = ''; let timesRow = '';
     try {
       const t = P.compute(now, lat, lng, tz, { method: store.get('method'), madhab: store.get('madhab'), offsets: store.get('offsets', {}) });
       if (t.error) throw new Error(t.error);
@@ -1613,19 +2030,16 @@ window.SK_BUILD = {
       const mins = Math.max(0, Math.round(nx.diff));
       const hh = Math.floor(mins / 60), mm = mins % 60;
       const when = nx.tomorrow ? 'غدًا' : 'اليوم';
+      const secsLeft = Math.max(0, Math.round(nx.diff * 60));
+      const cd = [Math.floor(secsLeft/3600), Math.floor(secsLeft%3600/60), secsLeft%60].map(v=>String(v).padStart(2,'0')).join(':');
+      timesRow = ['fajr','dhuhr','asr','maghrib','isha'].map(k=>{const ff=P.fmt(t[k]);return `<div class="sk-time ${nx.key===k?'next':''}"><i>${{fajr:'☀',dhuhr:'☀',asr:'☀',maghrib:'🕌',isha:'☾'}[k]}</i><b>${P.NAMES[k]}</b><span>${ff.text}</span></div>`}).join('');
       prayerCard = `
         <div class="card hero prayercard">
-          <div class="pc-main">
-            <div class="pc-label">الصلاة القادمة</div>
-            <div class="pc-name">${nx.name}</div>
-            <div class="pc-time"><span dir="ltr" class="pc-hm">${f.text}</span> <span class="pc-suffix">${f.suffix}</span></div>
-          </div>
-          <div class="pc-side">
-            <div class="pc-count">${when} · بعد ${hh > 0 ? ar(hh) + ' س ' : ''}${ar(mm)} د</div>
-            <div class="pc-meta pc-wrap">${esc(store.get('city'))}${store.get('locSet') ? '' : ' · موقع افتراضي'} · ${hijriLine()}</div>
-            <div class="pc-meta">الشروق <span dir="ltr" style="unicode-bidi:isolate">${sh.text}</span> ${sh.suffix}</div>
-            <a class="btn sm gold pc-btn" href="#/prayer">المواقيت</a>
-          </div>
+          <div class="pc-label">الصلاة القادمة</div>
+          <div class="pc-name">${nx.name}</div>
+          <div class="pc-countdown" data-countdown="${secsLeft}">${cd}</div>
+          <div class="pc-meta">${when} · ${esc(store.get('city'))}${store.get('locSet') ? '' : ' · موقع افتراضي'} · الشروق <span dir="ltr" style="unicode-bidi:isolate">${sh.text}</span> ${sh.suffix}</div>
+          <a class="btn sm gold pc-btn" href="#/prayer">مواقيت أكثر</a>
         </div>`;
     } catch (e) {
       prayerCard = `<div class="card hero"><small>مواقيت الصلاة</small><h2>لم تُضبط الإحداثيات</h2>
@@ -1634,19 +2048,21 @@ window.SK_BUILD = {
 
     const last = store.get('lastRead');
     const continueCard = last ? `
-      <div class="card">
+      <div class="card sk-continue">
         <div class="row between">
-          <div>
-            <small>متابعة القراءة</small>
+          <span class="sk-book-ico">${icon3d('quran')}</span>
+          <div style="flex:1">
+            <small>متابعتك للقرآن</small>
             <h2 style="margin:.1rem 0">سورة ${esc(suraOf(q, last.sura).name)} · آية ${ar(last.aya)}</h2>
             <small class="muted">${esc(last.at ? new Date(last.at).toLocaleDateString('ar-EG') : '')}</small>
           </div>
           <a class="btn primary" href="#/quran/${last.sura}?a=${last.aya}">تابع</a>
         </div>
       </div>` : `
-      <div class="card">
+      <div class="card sk-continue">
         <div class="row between">
-          <div><small>ابدأ من هنا</small><h2 style="margin:.1rem 0">المصحف الشريف</h2><small class="muted">١١٤ سورة · ٦٢٣٦ آية</small></div>
+          <span class="sk-book-ico">${icon3d('quran')}</span>
+          <div style="flex:1"><small>متابعتك للقرآن</small><h2 style="margin:.1rem 0">المصحف الشريف</h2><small class="muted">١١٤ سورة · ٦٢٣٦ آية</small></div>
           <a class="btn primary" href="#/quran/1">افتح</a>
         </div>
       </div>`;
@@ -1656,10 +2072,10 @@ window.SK_BUILD = {
     let khCard = '';
     if (kh) {
       const read = kh.read || 0, total = 6236, pct = Math.round(read / total * 100);
-      khCard = `<div class="card"><div class="row" style="gap:1rem">
+      khCard = `<div class="sk-progress"><div class="row" style="gap:1rem">
         <div class="ring" style="--p:${pct}"><div>${ar(pct)}%</div></div>
         <div><small>الختمة</small><h2 style="margin:.1rem 0">${ar(read)} / ${ar(total)} آية</h2>
-        <small class="muted">هدفك اليومي ${ar(kh.daily)} آية</small><br>
+        <div class="bar"><i style="width:${pct}%"></i></div><small>هدفك اليومي ${ar(kh.daily)} آية · متابعتك للقرآن</small><br>
         <a class="btn sm" style="margin-top:.35rem" href="#/khatma">إدارة الختمة</a></div></div></div>`;
     }
 
@@ -1685,30 +2101,33 @@ window.SK_BUILD = {
     } catch (e) { }
 
     return `
-      <div class="section">
-        <h1>${greeting()}${store.get('name') ? '، ' + esc(store.get('name')) : ''}</h1>
-        <small class="muted">${hijriLine()} · ${new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' })}</small>
+      <div class="sk-hero">
+        <div class="sk-hero-top"><a class="sk-round" href="#/settings" aria-label="الإعدادات">⚙</a><a class="sk-round" href="#/prayer" aria-label="تنبيهات الصلاة">🔔</a></div>
+        <img class="logo" src="assets/logo-mark.png" alt="شعار سكينة">
+        <div class="brand-ar">سكينة</div><div class="brand-en">SAKINAH</div>
+        <div class="sk-greet"><b>السلام عليكم</b><small>نسأل الله أن يجعل يومك مباركًا</small><small>${hijriLine()} · ${new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' })}</small></div>
       </div>
-      <a class="searchbar" href="#/search" aria-label="بحث في القرآن والحديث">
-        <span class="ico">${icon('search')}</span>
-        <span>ابحث في القرآن والحديث…</span>
-        <span class="kbd">بحث</span>
-      </a>
-      ${prayerCard}
-      <div class="section"><div class="duo">${continueCard}${khCard}</div></div>
-      <div class="section"><h2>أقسام <span class="line"></span></h2>
-        <div class="grid two">
-          <a class="tile" href="#/quran"><span class="ico">${icon3d('quran')}</span><b>المصحف</b><small>١١٤ سورة بالرسم العثماني</small></a>
-          <a class="tile" href="#/hadith"><span class="ico">${icon3d('hadith')}</span><b>مكتبة الحديث</b><small>٩ كتب · ٣٦٠٦٤ حديثًا</small></a>
-          <a class="tile" href="#/adhkar"><span class="ico">${icon3d('adhkar')}</span><b>الأذكار</b><small>عدّاد وتخريج لكل ذكر</small></a>
-          <a class="tile" href="#/prayer"><span class="ico">${icon3d('prayer')}</span><b>الصلاة والقبلة</b><small>مواقيت محسوبة محليًا</small></a>
-          <a class="tile" href="#/assistant"><span class="ico">${icon3d('search')}</span><b>المساعد</b><small>يبحث في النصوص بمصادرها</small></a>
-          <a class="tile" href="#/library"><span class="ico">${icon3d('library')}</span><b>المكتبة</b><small>الفهرس وحالة كل مادة</small></a>
-        </div>
+      ${prayerCard}<div class="sk-times">${timesRow}</div>
+      ${khCard || continueCard}
+      <div class="grid three sk-shortcuts">
+          <a class="tile" href="#/quran"><span class="ico">${icon3d('quran')}</span><b>القرآن الكريم</b></a>
+          <a class="tile" href="#/adhkar"><span class="ico">${icon3d('adhkar')}</span><b>الأذكار</b></a>
+          <a class="tile" href="#/audio"><span class="ico">${icon3d('tilawat')}</span><b>التلاوات</b></a>
+          <a class="tile" href="#/hadith"><span class="ico">${icon3d('hadith')}</span><b>الحديث</b></a>
+          <a class="tile" href="#/tafsir"><span class="ico">${icon3d('reading')}</span><b>التفسير</b></a>
+          <a class="tile" href="#/qibla"><span class="ico">${icon3d('prayer')}</span><b>القبلة</b></a>
       </div>
+      <div class="card sk-home-player"><small>التلاوات · الشيخ مشاري راشد العفاسي</small><h2>سورة ${esc(suraOf(q, last ? last.sura : 1).name)}</h2><button class="sk-bigplay" onclick="SKAudio.play(${last ? last.sura : 1})" aria-label="تشغيل التلاوة">▶</button></div>
+      <a class="searchbar" href="#/search" aria-label="بحث في القرآن والحديث"><span class="ico">${icon('search')}</span><span>ابحث في القرآن والحديث…</span><span class="kbd">بحث</span></a>
+      <div class="grid three sk-more">
+          <a class="tile" href="#/prayer"><span class="ico">${icon3d('times')}</span><b>الصلاة</b></a>
+          <a class="tile" href="#/library"><span class="ico">${icon3d('library')}</span><b>المكتبة</b></a>
+          <a class="tile" href="#/assistant"><span class="ico">${icon3d('search')}</span><b>المساعد</b></a>
+      </div>
+      ${khCard ? continueCard : ''}
       ${hadithCard ? '<div class="section"><h2>من السنة <span class="line"></span></h2>' + hadithCard + '</div>' : ''}
       ${adhkarCard ? '<div class="section"><h2>ذكر اليوم <span class="line"></span></h2>' + adhkarCard + '</div>' : ''}
-      <div class="foot">سكينة — رفيق المسلم إلى القرآن والسنة والطمأنينة</div>`;
+      <div class="foot">سكينة — طمأنينة .. في كل لحظة</div>`;
   });
 
   // ---------------- QURAN INDEX ----------------
@@ -1794,7 +2213,20 @@ window.SK_BUILD = {
     rl[day] = (rl[day] || 0) + 1; store.set('readingLog', rl);
 
     if (jump) setTimeout(() => { const el = document.getElementById('a' + jump); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); }, 120);
-    return `<div class="section">
+    return `<div class="section sk-reader-head">
+      <div class="row between">
+        <div><h1>المصحف الشريف</h1><small class="muted">سورة ${esc(s.name)} · ${ar(s.ayas)} آية · ${s.type === 'Meccan' ? 'مكية' : 'مدنية'} · الجزء ${ar(juzOf(q, s.i, 1))} · صفحة ${ar(pageOf(q, s.i, 1))}</small></div>
+        <div class="row">
+          <button class="iconbtn" onclick="SKQ.bookmark(${s.i})" title="علامة مرجعية">${bm ? '★' : '☆'}</button>
+          <button class="iconbtn" onclick="SKQ.font()" title="حجم الخط">أ</button>
+        </div>
+      </div>
+      <div class="tabs qtabs sk-reader-tabs">
+        <a class="btn sm active" href="#/quran/page/${pageOf(q, s.i, 1)}">الصفحة</a>
+        <button class="btn sm" onclick="SKQ.bookmark(${s.i})">المحفوظات</button>
+        <a class="btn sm" href="#/tafsir/${s.i}">التفسير</a>
+      </div></div>
+      <div class="section" style="display:none">
       <div class="row between">
         <div><h1>سورة ${esc(s.name)}</h1>
           <small class="muted">${ar(s.ayas)} آية · ${s.type === 'Meccan' ? 'مكية' : 'مدنية'} · الجزء ${ar(juzOf(q, s.i, 1))} · صفحة ${ar(pageOf(q, s.i, 1))}</small></div>
@@ -1813,6 +2245,7 @@ window.SK_BUILD = {
         <button data-op="note">ملاحظة</button>
         <button data-op="bookmark">علامة مرجعية</button>
       </div>
+      <div class="sk-reader-player"><button class="sk-bigplay" onclick="SKAudio.play(${s.i})" aria-label="تشغيل تلاوة السورة">▶</button><div><b>سورة ${esc(s.name)}</b><small>الشيخ مشاري راشد العفاسي</small></div><a class="btn sm gold" href="#/audio">التلاوات</a></div>
       <div class="navbtns">${prev}<a class="btn" href="#/quran">الفهرس</a>${next}</div>
       <div class="notice mushaf-end">النص من ${esc(q.meta.source)} — نسخ حرفي بلا تعديل. <a href="#/integrity">تحقق من السلامة</a></div>`;
   }
@@ -2196,9 +2629,11 @@ window.SK_BUILD = {
   route('adhkar', async (parts, query) => {
     const ad = await loadJSON('data/adhkar.json');
     if (!parts[0]) {
-      return `<div class="section"><h1>الأذكار والأدعية</h1>
+      return `<div class="section"><h1>الأذكار</h1>
+        <div class="tabs qtabs"><a class="btn sm active" href="#/adhkar/morning">الصباح</a><a class="btn sm" href="#/adhkar/evening">المساء</a></div>
         <small class="muted">${ar(ad.meta.count)} ذكرًا ودعاءً · كل نص بمصدره ورقمه</small></div>
-        <div class="grid two">${ad.categories.map(c => `<a class="tile" href="#/adhkar/${c.id}">
+        <div class="sk-sunrise"></div>
+        <div class="list sk-adhkar-list">${ad.categories.map(c => `<a class="tile" href="#/adhkar/${c.id}">
           <span class="ico">${icon(CAT_ICON[c.id] || 'star')}</span><b>${esc(c.name)}</b><small>${ar(c.count)} ذكر</small></a>`).join('')}</div>
         <div class="notice" style="margin-top:1rem">${esc(ad.meta.reviewNote)}</div>`;
     }
@@ -2301,16 +2736,16 @@ window.SK_BUILD = {
       const f = P.fmt(nx.at);
       const mm = Math.max(0, Math.round(nx.diff));
       const sh = P.fmt(t.sunrise);
-      body = `<div class="card hero">
+      body = `<div class="sk-kaaba-hero"><span>📍 ${esc(store.get('city'))}</span></div><div class="card hero sk-prayer-next">
         <small>الصلاة القادمة</small>
         <h1 style="margin:.1rem 0">${nx.name} <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">${f.text}</span> ${f.suffix}</h1>
         <div id="prayer-count" style="font-size:.95rem;color:var(--gold-soft)">${countText(nx)}</div>
         <small style="display:block;margin-top:.35rem;opacity:.8">الشروق <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">${sh.text}</span> ${sh.suffix} · ليس وقت صلاة</small>
       </div>
-      <div class="list" style="margin-top:.8rem">
+      <div class="list sk-prayer-list" style="margin-top:.8rem">
       ${PRAYER_KEYS6.map(k => {
         const ff = P.fmt(t[k]); const isNext = nx.key === k;
-        return `<div class="item" style="${isNext ? 'border-color:var(--gold);background:rgba(201,162,39,.08)' : ''}">
+        return `<div class="item ${isNext ? 'is-next' : ''}">
           <span class="num" dir="ltr" style="unicode-bidi:isolate">${ff.text}</span>
           <span class="body"><b>${P.NAMES[k]}</b><small>${ff.suffix}${k === 'sunrise' ? ' · ليس وقت صلاة' : ''}</small></span>
           ${isNext ? '<span class="pill ok">القادمة</span>' : ''}</div>`;
@@ -2492,11 +2927,12 @@ window.SK_BUILD = {
       <small class="muted">من ${esc(store.get('city'))} (<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">${lat.toFixed(3)}, ${lng.toFixed(3)}</span>) — المسافة إلى الكعبة ${ar(dist)} كم</small></div>
       <div class="card center">
         <div class="compass" id="compass">
+          <span class="dir dir-n">N</span><span class="dir dir-e">E</span><span class="dir dir-s">S</span><span class="dir dir-w">W</span>
           <div class="needle" id="needle"><span class="kaaba">🕋</span></div>
-          <div class="deg">${ar(Math.round(bearing))}° من الشمال</div>
         </div>
+        <div class="sk-qibla-deg"><small>اتجاه القبلة</small><b>${ar(Math.round(bearing))}°</b></div>
         <p class="muted">وجّه أعلى الشاشة نحو الشمال، ثم اتّبع سهم الكعبة.</p>
-        <button class="btn primary block" onclick="SKQb.start()">استخدم بوصلة الجهاز</button>
+        <button class="btn gold block" onclick="SKQb.start()">معايرة البوصلة</button>
         <button class="btn block" style="margin-top:.4rem" onclick="SKP.locate()">تحديث الموقع</button>
         <a class="btn block" style="margin-top:.4rem" href="#/prayer">اختار مدينتك من القائمة</a>
         <p class="muted" style="font-size:.76rem">البوصلة تعمل فقط على الأجهزة التي بها مستشعر اتجاه، وقد تحتاج تحريك الجهاز على شكل ∞ للمعايرة. الاتجاه المحسوب أدق من المستشعر.</p>
@@ -2776,19 +3212,29 @@ window.SK_BUILD = {
             <option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>ليلي فحمي</option>
           </select></label>
         <label class="field"><span>حجم خط المصحف: ${s.quranSize}px</span>
-          <input type="range" min="24" max="46" step="2" value="${s.quranSize}" onchange="SKSet.set('quranSize',+this.value)"></label>
+          <input type="range" min="24" max="46" step="2" value="${s.quranSize}" oninput="SKSet.set('quranSize',+this.value)"></label>
         <label class="field"><span>حجم نص الواجهة: ${s.uiSize}px</span>
-          <input type="range" min="13" max="21" step="1" value="${s.uiSize}" onchange="SKSet.set('uiSize',+this.value)"></label>
+          <input type="range" min="13" max="21" step="1" value="${s.uiSize}" oninput="SKSet.set('uiSize',+this.value)"></label>
         <label class="field"><span>تباعد أسطر الواجهة: ${s.uiLine}</span>
-          <input type="range" min="1.4" max="2.2" step="0.05" value="${s.uiLine}" onchange="SKSet.set('uiLine',+this.value)"></label>
+          <input type="range" min="1.4" max="2.2" step="0.05" value="${s.uiLine}" oninput="SKSet.set('uiLine',+this.value)"></label>
         <label class="field"><span>حجم النصوص التراثية: ${s.heritageSize}px</span>
-          <input type="range" min="18" max="30" step="1" value="${s.heritageSize}" onchange="SKSet.set('heritageSize',+this.value)"></label>
+          <input type="range" min="18" max="30" step="1" value="${s.heritageSize}" oninput="SKSet.set('heritageSize',+this.value)"></label>
         <label class="field"><span>تباعد أسطر النصوص التراثية: ${s.heritageLine}</span>
-          <input type="range" min="1.6" max="2.6" step="0.05" value="${s.heritageLine}" onchange="SKSet.set('heritageLine',+this.value)"></label>
+          <input type="range" min="1.6" max="2.6" step="0.05" value="${s.heritageLine}" oninput="SKSet.set('heritageLine',+this.value)"></label>
         <div class="switch"><span>خط كبير للقراءة (دعم كبار السن)</span>
           <input type="checkbox" ${s.largeText ? 'checked' : ''} onchange="SKSet.set('largeText',this.checked)"></div>
-        <div class="switch"><span>الاسم في الترحيب</span>
-          <input type="text" style="width:40%" value="${esc(s.name || '')}" onchange="SKSet.set('name',this.value)"></div>
+        <label class="field"><span>الحركة والانتقالات</span>
+          <select onchange="SKUX.set('motion',this.value)">
+            <option value="auto">تلقائية</option><option value="reduce">تقليل الحركة</option>
+          </select></label>
+        <label class="field"><span>التباين</span>
+          <select onchange="SKUX.set('contrast',this.value)">
+            <option value="normal">عادي</option><option value="high">عالٍ لسهولة القراءة</option>
+          </select></label>
+        <label class="field"><span>حجم أزرار اللمس</span>
+          <select onchange="SKUX.set('touch',this.value)">
+            <option value="normal">عادي</option><option value="large">كبير ومريح</option>
+          </select></label>
       </div>
       <div class="section"><h2>البيانات <span class="line"></span></h2>
         <div class="card">
@@ -2813,7 +3259,7 @@ window.SK_BUILD = {
       if (k === 'theme') window.SKTheme.apply();
       if (k === 'largeText') document.body.classList.toggle('large-text', !!v);
       const map = { quranSize: ['--quran-size', 'px'], uiSize: ['--ui-size', 'px'], uiLine: ['--ui-line', ''], heritageSize: ['--heritage-size', 'px'], heritageLine: ['--heritage-line', ''] };
-      if (map[k]) document.body.style.setProperty(map[k][0], v + map[k][1]);
+      if (map[k]) { document.body.style.setProperty(map[k][0], v + map[k][1]); return; }
       window.SK.render();
     },
     export() {
@@ -3871,7 +4317,7 @@ window.SK_BUILD = {
     // زر تثبيت PWA أُزيل بطلب المالك — التطبيق سيُوزّع عبر Google Play
 
     // service worker
-    if (false && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch(() => { });
     }
 
@@ -3893,5 +4339,324 @@ document.addEventListener('DOMContentLoaded', function(){
   var d = window.SKD; if (d) { d.get = function(){ SK.toast('المكتبة الكاملة متاحة في نسخة الموقع. النسخة المفردة تضم منتخب الصحيحين والأربعين النووية والقدسية.'); }; }
 });
 </script>
+<script>(function(){setInterval(function(){document.querySelectorAll('[data-countdown]').forEach(function(el){var v=Math.max(0,(+el.dataset.countdown||0)-1);el.dataset.countdown=v;el.textContent=[Math.floor(v/3600),Math.floor(v%3600/60),v%60].map(function(x){return String(x).padStart(2,'0')}).join(':')})},1000)})();</script>
+<script>
+/* SAKINAH V4 micro-interactions: reveal on scroll, no content changes */
+(function(){
+  function reveal(){
+    var els=document.querySelectorAll('.card,.tile,.item,.sk-progress,.sk-continue,.mushaf,.compass');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('sk-in')});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('sk-in');io.unobserve(en.target);}})},{threshold:.06});
+    els.forEach(function(e,i){if(!e.classList.contains('sk-in')){e.classList.add('sk-reveal');e.style.transitionDelay=Math.min(i%6,5)*35+'ms';io.observe(e);}});
+  }
+  document.addEventListener('DOMContentLoaded',function(){reveal();new MutationObserver(function(){reveal();}).observe(document.getElementById('view')||document.body,{childList:true,subtree:false});});
+  window.addEventListener('hashchange',function(){setTimeout(reveal,60);});
+})();
+</script>
+
+<script>
+/* ===== SK-UX-V5: quick access, global search, mini player, accessibility ===== */
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const get=(k,d)=>{try{const v=localStorage.getItem('sakinah:ux:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem('sakinah:ux:'+k,JSON.stringify(v))}catch(e){}};
+function apply(){
+  document.documentElement.classList.toggle('sk-motion-reduce',get('motion','auto')==='reduce');
+  document.documentElement.classList.toggle('sk-contrast-high',get('contrast','normal')==='high');
+  document.documentElement.classList.toggle('sk-touch-large',get('touch','normal')==='large');
+  $$('select[onchange^="SKUX.set"]').forEach(sel=>{
+    const m=sel.getAttribute('onchange').match(/SKUX\.set\('(\w+)'/); if(m) sel.value=get(m[1],sel.value);
+  });
+}
+window.SKUX={set(k,v){set(k,v);apply(); if(window.SK&&SK.toast)SK.toast('حُفظ الإعداد');},apply,
+  openSearch(){const o=$('#sk-search-overlay'); if(!o)return; o.classList.add('open'); paintRecent(); setTimeout(()=>{const i=$('#sk-global-q'); if(i)i.focus()},60);},
+  closeSearch(){const o=$('#sk-search-overlay'); if(o)o.classList.remove('open');}};
+
+const dock=document.createElement('div'); dock.id='sk-quick-dock';
+dock.innerHTML='<button type="button" id="sk-dock-search" aria-label="بحث شامل">⌕ <span>بحث</span><i id="sk-net-dot" title="متصل"></i></button><a class="sk-continue" id="sk-dock-continue" href="#/quran" aria-label="استكمال القراءة">📖 <span>استكمل القراءة</span></a>';
+document.body.appendChild(dock);
+
+const overlay=document.createElement('div'); overlay.id='sk-search-overlay'; overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-modal','true'); overlay.setAttribute('aria-label','البحث الشامل');
+overlay.innerHTML=`<div class="sk-search-panel"><div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h2>البحث الشامل</h2><small>ابحث في القرآن والحديث والأذكار من أي شاشة</small></div><button type="button" id="sk-search-close" aria-label="إغلاق" style="width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-line);background:transparent;color:#f6efdc">✕</button></div>
+<form class="sk-search-row" id="sk-global-form"><input id="sk-global-q" type="search" placeholder="اكتب كلمة أو جزءًا من آية أو حديث" autocomplete="off"><button type="submit">ابحث</button></form>
+<div class="sk-chiprow" aria-label="نطاق البحث"><button type="button" data-scope="all">الكل</button><button type="button" data-scope="quran">القرآن</button><button type="button" data-scope="hadith">الحديث</button><button type="button" data-scope="adhkar">الأذكار</button></div>
+<div id="sk-recent-wrap"><small>عمليات بحث أخيرة</small><div class="sk-chiprow" id="sk-recent"></div></div>
+<small>وصول سريع</small><div class="sk-chiprow"><a href="#/quran">المصحف</a><a href="#/audio">التلاوات</a><a href="#/prayer">الصلاة</a><a href="#/adhkar">الأذكار</a><a href="#/settings">الإعدادات</a></div></div>`;
+document.body.appendChild(overlay);
+let scope='all';
+function paintRecent(){
+  const list=get('recentSearches',[]); const box=$('#sk-recent'); if(!box)return;
+  box.innerHTML=list.length?list.map(q=>`<button type="button" data-q="${q.replace(/"/g,'&quot;')}">${q}</button>`).join(''):'<small>لا توجد عمليات بحث بعد</small>';
+  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('#sk-global-q').value=b.dataset.q;$('#sk-global-form').requestSubmit();});
+}
+overlay.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{scope=b.dataset.scope;overlay.querySelectorAll('[data-scope]').forEach(x=>x.style.background=x===b?'rgba(216,180,81,.35)':'');});
+$('#sk-dock-search').onclick=()=>SKUX.openSearch();
+$('#sk-search-close').onclick=()=>SKUX.closeSearch();
+overlay.addEventListener('click',e=>{if(e.target===overlay)SKUX.closeSearch();});
+overlay.querySelectorAll('a[href^="#/"]').forEach(a=>a.addEventListener('click',()=>SKUX.closeSearch()));
+$('#sk-global-form').addEventListener('submit',e=>{
+  e.preventDefault(); const q=$('#sk-global-q').value.trim(); if(q.length<2){if(window.SK)SK.toast('اكتب حرفين على الأقل');return;}
+  const list=[q,...get('recentSearches',[]).filter(x=>x!==q)].slice(0,6); set('recentSearches',list);
+  SKUX.closeSearch(); location.hash='#/search?q='+encodeURIComponent(q)+'&in='+scope;
+});
+
+function paintContinue(){
+  const a=$('#sk-dock-continue'); if(!a)return;
+  try{const last=JSON.parse(localStorage.getItem('sakinah:lastRead')||'null');
+    if(last&&last.sura){a.href='#/quran/'+last.sura+'?a='+(last.aya||1);a.querySelector('span').textContent='استكمل · سورة '+last.sura+' آية '+(last.aya||1);}
+    else{a.href='#/quran';a.querySelector('span').textContent='افتح المصحف';}
+  }catch(e){}
+}
+function paintNet(){const d=$('#sk-net-dot'); if(d){d.classList.toggle('off',!navigator.onLine);d.title=navigator.onLine?'متصل':'غير متصل — المحتوى المنزّل يعمل';}}
+addEventListener('online',()=>{paintNet();if(window.SK)SK.toast('عاد الاتصال');});
+addEventListener('offline',()=>{paintNet();if(window.SK)SK.toast('غير متصل — المحتوى المنزّل يعمل');});
+
+const bar=document.createElement('div'); bar.id='sk-route-progress'; document.body.appendChild(bar);
+let barTimer=null;
+function routeProgress(){bar.style.opacity='1';bar.style.width='72%';clearTimeout(barTimer);barTimer=setTimeout(()=>{bar.style.width='100%';setTimeout(()=>{bar.style.opacity='0';bar.style.width='0'},220)},450);}
+addEventListener('hashchange',()=>{routeProgress();paintContinue();setTimeout(apply,80);setTimeout(paintMini,350);});
+
+const topBtn=document.createElement('button'); topBtn.id='sk-top-btn'; topBtn.type='button'; topBtn.textContent='↑'; topBtn.setAttribute('aria-label','العودة للأعلى');
+topBtn.onclick=()=>scrollTo({top:0,behavior:get('motion','auto')==='reduce'?'auto':'smooth'});
+document.body.appendChild(topBtn);
+addEventListener('scroll',()=>topBtn.classList.toggle('show',scrollY>700),{passive:true});
+
+const mini=document.createElement('div'); mini.id='sk-mini-player';
+mini.innerHTML='<button type="button" id="sk-mini-toggle" aria-label="تشغيل أو إيقاف التلاوة">▶</button><div class="sk-mini-txt"><b id="sk-mini-title">التلاوة</b><small>الشيخ مشاري راشد العفاسي</small><div id="sk-mini-bar"><i></i></div></div><a href="#/audio" aria-label="فتح التلاوات" style="color:#f3e9cf;font-weight:900;padding:10px">فتح</a>';
+document.body.appendChild(mini);
+function paintMini(){
+  const player=document.getElementById('sk-audio-player');
+  const on=document.body.classList.contains('sk-audio-on')&&player&&player.src;
+  const route=(location.hash||'').replace('#/','').split('/')[0];
+  mini.classList.toggle('show',!!on&&route!=='audio');
+  if(!on)return;
+  const title=document.querySelector('#sk-audiobar .sk-player-title,#sk-audiobar b');
+  if(title&&title.textContent.trim())$('#sk-mini-title').textContent=title.textContent.trim();
+  $('#sk-mini-toggle').textContent=player.paused?'▶':'⏸';
+  const pct=player.duration?Math.min(100,player.currentTime/player.duration*100):0;
+  mini.querySelector('#sk-mini-bar i').style.width=pct+'%';
+}
+$('#sk-mini-toggle').onclick=async()=>{const p=document.getElementById('sk-audio-player'); if(!p)return; try{p.paused?await p.play():p.pause();}catch(e){} paintMini();};
+setInterval(paintMini,1000);
+document.addEventListener('click',e=>{if(e.target.closest('[data-skplay],.sk-bigplay,#sk-audiobar'))setTimeout(paintMini,500);},true);
+
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();SKUX.openSearch();}
+  else if(e.key==='Escape')SKUX.closeSearch();
+  else if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();SKUX.openSearch();}
+});
+let tx=0,ty=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)<70||Math.abs(dy)>55)return;
+  const m=(location.hash||'').match(/^#\/quran\/(\d+)/); if(!m)return;
+  const n=+m[1]; const next=dx<0?n+1:n-1; // RTL: swipe left = next sura
+  if(next>=1&&next<=114)location.hash='#/quran/'+next;
+},{passive:true});
+
+const toastEl=document.getElementById('toast'); if(toastEl){toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');}
+$$('.bottomnav a').forEach(a=>a.setAttribute('aria-label',a.textContent.trim()));
+new MutationObserver(()=>{$$('.bottomnav a').forEach(a=>a.classList.contains('active')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));apply();})
+  .observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+apply();paintContinue();paintNet();paintMini();
+})();
+</script>
+
+<script>
+/* ===== SK-MAX-V6: maximum practical development ===== */
+(function(){
+'use strict';
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const get=(k,d)=>{try{const v=localStorage.getItem('sakinah:max:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem('sakinah:max:'+k,JSON.stringify(v))}catch(e){}};
+const toast=m=>{if(window.SK&&SK.toast)SK.toast(m)};
+const route=()=>((location.hash||'#/home').replace('#/','').split(/[/?]/)[0]||'home');
+const titles={home:'الرئيسية',quran:'المصحف الشريف',audio:'التلاوات',prayer:'مواقيت الصلاة',qibla:'القبلة',adhkar:'الأذكار',hadith:'الحديث',tafsir:'التفسير',settings:'الإعدادات',library:'المكتبة',downloads:'التنزيلات',search:'البحث',khatma:'الختمة',asma:'أسماء الله الحسنى',assistant:'المساعد'};
+function apply(){
+ const h=document.documentElement;
+ h.classList.toggle('sk-density-compact',get('density','comfortable')==='compact');
+ h.classList.toggle('sk-accent-ivory',get('accent','gold')==='ivory');
+ h.classList.toggle('sk-accent-emerald',get('accent','gold')==='emerald');
+ h.classList.toggle('sk-glow-off',get('glow','on')==='off');
+ h.classList.toggle('sk-dock-off',get('dock','show')==='hide');
+ h.classList.toggle('sk-reading-wide',get('readingWidth','normal')==='wide');
+ h.classList.toggle('sk-reading-narrow',get('readingWidth','normal')==='narrow');
+ $$('select[data-skmax]').forEach(sel=>{sel.value=get(sel.dataset.skmax,sel.value)});
+}
+window.SKMAX={set(k,v){set(k,v);apply();toast('حُفظ التخصيص')},get,apply,
+ async share(title,text){try{if(navigator.share){await navigator.share({title,text,url:location.href});return}throw 0}catch(e){try{await navigator.clipboard.writeText(text+'\n'+location.href);toast('نُسخ للمشاركة')}catch(_){toast('تعذرت المشاركة')}}}};
+
+const skip=document.createElement('a');skip.className='sk-skip';skip.href='#view';skip.textContent='تخطَّ إلى المحتوى';document.body.prepend(skip);
+const live=document.createElement('div');live.className='sk-live';live.setAttribute('aria-live','polite');document.body.appendChild(live);
+const readBar=document.createElement('div');readBar.className='sk-read-progress';document.body.appendChild(readBar);
+function paintTitle(){const t=titles[route()]||'سكينة';document.title=t+' | سكينة SAKINAH';live.textContent=t}
+function paintRead(){const max=document.documentElement.scrollHeight-innerHeight;readBar.style.width=(route()==='quran'&&max>0?Math.min(100,scrollY/max*100):0)+'%'}
+addEventListener('scroll',paintRead,{passive:true});
+
+function bar(id,html){if(document.getElementById(id))return null;const b=document.createElement('div');b.id=id;b.className='sk-max-bar';b.innerHTML=html;const view=$('#view');if(view)view.prepend(b);return b}
+function enhanceQuran(){
+ if(route()!=='quran')return;
+ const b=bar('sk-quran-tools','<button type="button" data-act="focus" aria-pressed="false">وضع التركيز</button><button type="button" data-act="font-">أ−</button><button type="button" data-act="font+">أ+</button><button type="button" data-act="line">تباعد الأسطر</button><button type="button" data-act="share">مشاركة الموضع</button><a href="#/tafsir">التفسير</a>');
+ if(!b)return;
+ const q=$('#qtext');let size=get('quranBoost',0),line=get('quranLine',1.9);if(!(line>=1.7&&line<=2.7))line=1.9;
+ const paint=()=>{if(q){q.style.fontSize='calc(var(--quran-size) + '+size+'px)';q.style.lineHeight=line?String(line):''}};
+ paint();
+ b.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
+  if(act==='focus'){const on=document.body.classList.toggle('sk-focus');a.setAttribute('aria-pressed',on);toast(on?'وضع التركيز يعمل':'خرجت من وضع التركيز')}
+  if(act==='font+'){size=Math.min(12,size+2);set('quranBoost',size);paint()}
+  if(act==='font-'){size=Math.max(-6,size-2);set('quranBoost',size);paint()}
+  if(act==='line'){line=line>=2.5?1.9:+(line+.2).toFixed(1);set('quranLine',line);paint();toast('تباعد الأسطر '+line)}
+  if(act==='share')SKMAX.share('سكينة — المصحف الشريف','موضع قراءة من تطبيق سكينة');
+ });
+ $$('#qtext .ayah').forEach(el=>{el.setAttribute('aria-label','آية '+(el.dataset.a||''));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}})});
+}
+let sleepTimer=null;
+function audioEl(){return document.getElementById('sk-audio-player')}
+function enhanceAudio(){
+ if(route()!=='audio')return;
+ const playerCard=$('.sk-player-in')||$('.sk-player');
+ if(playerCard&&!$('.sk-wave',playerCard)){const w=document.createElement('div');w.className='sk-wave';w.setAttribute('aria-hidden','true');w.innerHTML='<i></i>'.repeat(27);playerCard.appendChild(w)}
+ const b=(()=>{if(document.getElementById('sk-audio-tools'))return null;const el=document.createElement('div');el.id='sk-audio-tools';el.className='sk-max-bar';el.innerHTML='<button type="button" data-act="prev">السورة السابقة</button><button type="button" data-act="back">−15 ثانية</button><button type="button" data-act="speed">السرعة 1×</button><button type="button" data-act="repeat" aria-pressed="false">تكرار</button><button type="button" data-act="sleep">مؤقت النوم</button><button type="button" data-act="fwd">+15 ثانية</button><button type="button" data-act="next">السورة التالية</button>';const host=document.getElementById('sk-audio-body')||document.getElementById('view');if(host)host.prepend(el);return el})();
+ if(!b)return;
+ const speeds=[1,1.25,1.5,1.75,2,.75];let si=0;
+ b.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const p=audioEl();const now=window.SKAudio&&SKAudio.nowPlaying?SKAudio.nowPlaying():null;
+  if(a.dataset.act==='prev'&&now>1)SKAudio.play(now-1);
+  if(a.dataset.act==='next'&&now&&now<114)SKAudio.play(now+1);
+  if(!p){if(['back','fwd','speed','repeat','sleep'].includes(a.dataset.act))toast('اختر سورة أولًا');return}
+  if(a.dataset.act==='back')p.currentTime=Math.max(0,p.currentTime-15);
+  if(a.dataset.act==='fwd')p.currentTime=Math.min(p.duration||p.currentTime+15,p.currentTime+15);
+  if(a.dataset.act==='speed'){si=(si+1)%speeds.length;p.playbackRate=speeds[si];a.textContent='السرعة '+speeds[si]+'×'}
+  if(a.dataset.act==='repeat'){p.loop=!p.loop;a.setAttribute('aria-pressed',p.loop);toast(p.loop?'التكرار يعمل':'أُوقف التكرار')}
+  if(a.dataset.act==='sleep'){clearTimeout(sleepTimer);const mins=get('sleepMins',0);const next=mins>=30?0:mins+10;set('sleepMins',next);a.textContent=next?'النوم بعد '+next+' دقيقة':'مؤقت النوم';if(next)sleepTimer=setTimeout(()=>{p.pause();toast('أُوقفت التلاوة بمؤقت النوم')},next*60000);toast(next?'سيتوقف التشغيل بعد '+next+' دقيقة':'أُلغي مؤقت النوم')}
+ });
+ if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:'تلاوة القرآن الكريم',artist:'الشيخ مشاري راشد العفاسي',album:'سكينة SAKINAH',artwork:[{src:'icons/appicon-a-512.png',sizes:'512x512',type:'image/png'}]});
+  navigator.mediaSession.setActionHandler('seekbackward',()=>{const p=audioEl();if(p)p.currentTime=Math.max(0,p.currentTime-15)});
+  navigator.mediaSession.setActionHandler('seekforward',()=>{const p=audioEl();if(p)p.currentTime+=15});
+  navigator.mediaSession.setActionHandler('previoustrack',()=>{const n=SKAudio.nowPlaying();if(n>1)SKAudio.play(n-1)});
+  navigator.mediaSession.setActionHandler('nexttrack',()=>{const n=SKAudio.nowPlaying();if(n&&n<114)SKAudio.play(n+1)});
+ }catch(e){}}
+}
+function enhancePrayer(){
+ if(route()!=='prayer')return;
+ const b=bar('sk-prayer-tools','<button type="button" data-act="copy">نسخ المواقيت</button><button type="button" data-act="share">مشاركة</button><button type="button" data-act="notify">حالة التنبيهات</button><button type="button" data-act="locate">تحديث الموقع</button>');
+ if(!b)return;
+ b.addEventListener('click',async e=>{const a=e.target.closest('[data-act]');if(!a)return;
+  const times=$$('#view .sk-time').map(x=>{const n=$('b',x),t=$('span',x);return n&&t?n.textContent.trim()+': '+t.textContent.trim():x.textContent.trim()});const text=(times.length?times:$$('#view .item,#view tr').map(x=>x.textContent.trim().replace(/\s+/g,' '))).filter(Boolean).slice(0,8).join('\n')||document.title;
+  if(a.dataset.act==='copy'){try{await navigator.clipboard.writeText('مواقيت الصلاة — سكينة\n'+text);toast('نُسخت المواقيت')}catch(_){toast('تعذر النسخ')}}
+  if(a.dataset.act==='share')SKMAX.share('مواقيت الصلاة — سكينة',text);
+  if(a.dataset.act==='locate'&&window.SKP)SKP.locate();
+  if(a.dataset.act==='notify'){if(!('Notification' in window))toast('التنبيهات غير مدعومة هنا');else if(Notification.permission==='granted')toast('تنبيهات الصلاة مسموحة');else{const r=await Notification.requestPermission();toast(r==='granted'?'فُعّلت التنبيهات':'لم تُفعّل التنبيهات')}}
+ });
+}
+function enhanceQibla(){
+ if(route()!=='qibla')return;
+ const b=bar('sk-qibla-tools','<button type="button" data-act="cal">خطوات المعايرة</button><button type="button" data-act="vibe" aria-pressed="true">اهتزاز عند المحاذاة</button><span id="sk-qibla-state" style="padding-inline:8px;font-weight:800">حرّك الجهاز بهدوء</span>');
+ if(!b)return;let vibe=get('qiblaVibe',true),last=false;
+ const vb=b.querySelector('[data-act="vibe"]');vb.setAttribute('aria-pressed',vibe);
+ b.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act==='cal')toast('حرّك الهاتف على شكل ∞ بعيدًا عن المعادن ثم اضغط معايرة البوصلة');
+  if(a.dataset.act==='vibe'){vibe=!vibe;set('qiblaVibe',vibe);a.setAttribute('aria-pressed',vibe)}
+ });
+ const tick=()=>{const n=$('#needle'),c=$('#compass'),st=$('#sk-qibla-state');if(!n||!c)return;const m=(n.style.transform||'').match(/rotate\((-?[\d.]+)deg\)/);if(!m)return;let d=Math.abs(((+m[1]+540)%360)-180);const aligned=d<4;c.classList.toggle('sk-aligned',aligned);if(st)st.textContent=aligned?'أنت باتجاه القبلة':('تبقّى نحو '+Math.round(d)+'°');if(aligned&&!last&&vibe&&navigator.vibrate)navigator.vibrate(60);last=aligned};
+ setInterval(tick,500);tick();
+}
+function enhanceAdhkar(){
+ if(route()!=='adhkar')return;
+ const counts=$$('#view .counter .count');if(!counts.length)return;
+ const b=bar('sk-adhkar-tools','<span id="sk-adhkar-sum" style="padding-inline:10px;font-weight:900"></span><button type="button" data-act="top">أعلى الصفحة</button>');
+ if(!b)return;const paint=()=>{const sum=$('#sk-adhkar-sum');if(!sum){if(window.__skAdhkarObs)window.__skAdhkarObs.disconnect();return}const done=counts.reduce((a,c)=>a+(parseInt(c.textContent)||0),0);sum.textContent='مجموع العدّ الحالي: '+done};
+ paint();if(window.__skAdhkarObs)window.__skAdhkarObs.disconnect();window.__skAdhkarObs=new MutationObserver(paint);window.__skAdhkarObs.observe($('#view'),{subtree:true,characterData:true,childList:true});
+ b.onclick=e=>{if(e.target.closest('[data-act="top"]'))scrollTo({top:0,behavior:'smooth'})};
+}
+function enhanceLists(){
+ if(!['hadith','tafsir','library','downloads'].includes(route()))return;
+ const view=$('#view');if(!view||$('#sk-list-filter'))return;
+ const items=$$('.list .item,.list .tile,.tf-grid .tf-chip',view);if(items.length<4)return;
+ const row=document.createElement('div');row.className='sk-filter-row';row.id='sk-list-filter';
+ row.innerHTML='<input type="search" placeholder="صفِّ هذه القائمة…" aria-label="تصفية القائمة"><button type="button" class="btn" data-favonly aria-pressed="false">المفضلة</button>';
+ const list=$('.list,.tf-grid',view);if(!list)return;list.before(row);
+ const favs=new Set(get('favorites',[]));let favOnly=false;
+ items.forEach(it=>{const key=(it.getAttribute('href')||it.textContent.trim().slice(0,80));it.dataset.skfav=key;
+  const btn=document.createElement('button');btn.type='button';btn.className='sk-fav-btn';btn.textContent=favs.has(key)?'★':'☆';btn.setAttribute('aria-label','المفضلة');btn.setAttribute('aria-pressed',favs.has(key));
+  btn.onclick=e=>{e.preventDefault();e.stopPropagation();favs.has(key)?favs.delete(key):favs.add(key);set('favorites',[...favs]);btn.textContent=favs.has(key)?'★':'☆';btn.setAttribute('aria-pressed',favs.has(key));paint()};
+  it.appendChild(btn)});
+ const input=$('input',row);
+ function paint(){const q=input.value.trim();let shown=0;items.forEach(it=>{const ok=(!q||it.textContent.includes(q))&&(!favOnly||favs.has(it.dataset.skfav));it.style.display=ok?'':'none';if(ok)shown++});input.setAttribute('aria-label','تصفية القائمة، '+shown+' عنصر ظاهر')}
+ input.addEventListener('input',paint);
+ row.querySelector('[data-favonly]').onclick=e=>{favOnly=!favOnly;e.currentTarget.setAttribute('aria-pressed',favOnly);paint()};
+}
+async function enhanceDownloads(){
+ if(route()!=='downloads'||$('#sk-offline-card'))return;
+ const view=$('#view');if(!view)return;
+ const card=document.createElement('div');card.className='card sk-max-card';card.id='sk-offline-card';
+ card.innerHTML='<h2>جاهزية العمل دون إنترنت</h2><p class="muted" id="sk-offline-state">جارٍ فحص التخزين والكاش…</p><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" data-act="persist">حماية التخزين من الحذف</button><button type="button" class="btn" data-act="refresh">إعادة الفحص</button></div>';
+ view.appendChild(card);
+ async function paint(){let txt=[];try{const keys=window.caches?await caches.keys():[];txt.push('حزم كاش: '+keys.length)}catch(e){}
+  try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();txt.push('المستخدم: '+(e.usage/1048576).toFixed(1)+' م.ب من '+(e.quota/1048576).toFixed(0)+' م.ب')}
+  if(navigator.storage&&navigator.storage.persisted)txt.push((await navigator.storage.persisted())?'التخزين محمي':'التخزين غير محمي بعد')}catch(e){}
+  txt.push(navigator.onLine?'الاتصال متاح':'أنت دون إنترنت');$('#sk-offline-state').textContent=txt.join(' · ')}
+ card.addEventListener('click',async e=>{const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act==='persist'){try{const ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false;toast(ok?'حُمي التخزين':'المتصفح لم يمنح الحماية بعد')}catch(_){toast('تعذرت حماية التخزين')}}
+  paint()});
+ paint();
+}
+function enhanceSettings(){
+ if(route()!=='settings'||$('#sk-max-settings'))return;
+ const view=$('#view');if(!view)return;
+ const card=document.createElement('div');card.className='card sk-max-card';card.id='sk-max-settings';
+ card.innerHTML=`<h2>تخصيص سكينة الفاخر</h2><p class="muted">تُحفظ اختياراتك على جهازك وتُطبق فورًا.</p>
+ <div class="sk-max-grid">
+ <label>لون التمييز<select data-skmax="accent" onchange="SKMAX.set('accent',this.value)"><option value="gold">ذهبي المرجع</option><option value="ivory">عاجي هادئ</option><option value="emerald">زمردي مضيء</option></select></label>
+ <label>كثافة الواجهة<select data-skmax="density" onchange="SKMAX.set('density',this.value)"><option value="comfortable">مريحة</option><option value="compact">مدمجة</option></select></label>
+ <label>التوهج والإضاءة<select data-skmax="glow" onchange="SKMAX.set('glow',this.value)"><option value="on">فاخرة</option><option value="off">هادئة لتوفير الطاقة</option></select></label>
+ <label>شريط الوصول السريع<select data-skmax="dock" onchange="SKMAX.set('dock',this.value)"><option value="show">ظاهر</option><option value="hide">مخفي</option></select></label>
+ <label>عرض صفحة المصحف<select data-skmax="readingWidth" onchange="SKMAX.set('readingWidth',this.value)"><option value="normal">طبيعي</option><option value="wide">واسع</option><option value="narrow">مركّز</option></select></label>
+ <label>اهتزاز القبلة<select data-skmax="qiblaVibe" onchange="SKMAX.set('qiblaVibe',this.value==='true')"><option value="true">يعمل عند المحاذاة</option><option value="false">متوقف</option></select></label>
+ </div>
+ <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn" id="sk-shortcuts-btn">اختصارات لوحة المفاتيح</button><button type="button" class="btn" id="sk-reset-max">إعادة التخصيص</button></div>
+ <p class="muted" style="font-size:.78rem">Alt+1 إلى Alt+6 للتنقل، Ctrl/Cmd+K للبحث، و؟ لعرض الاختصارات.</p>`;
+ view.appendChild(card);apply();
+ $('#sk-shortcuts-btn').onclick=()=>toast('Alt+1 رئيسية · Alt+2 مصحف · Alt+3 تلاوات · Alt+4 حديث · Alt+5 أذكار · Alt+6 صلاة · Ctrl+K بحث');
+ $('#sk-reset-max').onclick=()=>{['accent','density','glow','dock','readingWidth','qiblaVibe','quranBoost','quranLine'].forEach(k=>localStorage.removeItem('sakinah:max:'+k));apply();toast('أُعيد التخصيص للوضع المرجعي')};
+}
+function enhanceSearch(){
+ const panel=$('.sk-search-panel');if(!panel||$('#sk-voice-search'))return;
+ const row=$('.sk-search-row',panel);if(!row)return;
+ const btn=document.createElement('button');btn.type='button';btn.id='sk-voice-search';btn.textContent='بحث صوتي';row.appendChild(btn);
+ btn.onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('البحث الصوتي غير مدعوم في هذا المتصفح');return}
+  const rec=new SR();rec.lang='ar-EG';rec.interimResults=false;btn.textContent='أستمع…';
+  rec.onresult=e=>{const t=e.results[0][0].transcript;const input=$('#sk-global-q');input.value=t;$('#sk-global-form').requestSubmit()};
+  rec.onend=()=>btn.textContent='بحث صوتي';rec.onerror=()=>{btn.textContent='بحث صوتي';toast('تعذر البحث الصوتي')};rec.start()};
+ const recentWrap=$('#sk-recent-wrap',panel);
+ if(recentWrap&&!$('#sk-clear-recent')){const c=document.createElement('button');c.type='button';c.id='sk-clear-recent';c.textContent='مسح الأخيرة';c.className='btn sm';c.onclick=()=>{localStorage.removeItem('sakinah:ux:recentSearches');const r=$('#sk-recent');if(r)r.innerHTML='<small>لا توجد عمليات بحث بعد</small>';toast('مُسحت عمليات البحث الأخيرة')};recentWrap.appendChild(c)}
+}
+function perf(){
+ $$('img').forEach(img=>{if(!img.hasAttribute('loading'))img.loading='lazy';img.decoding='async'});
+ if(navigator.connection&&navigator.connection.saveData)document.documentElement.classList.add('sk-glow-off');
+ const idle=window.requestIdleCallback||(cb=>setTimeout(cb,900));
+ idle(()=>{['assets/img/mosque-hero.jpg','assets/img/kaaba-hero.jpg','assets/img/arch-bg.jpg','assets/img/tilawat-hero.jpg'].forEach(src=>{const i=new Image();i.src=src})});
+}
+function enhanceHome(){if(route()!=='home')return;const hero=$('.sk-hero');if(!hero||$('#sk-home-search'))return;const b=document.createElement('button');b.type='button';b.id='sk-home-search';b.textContent='بحث';b.setAttribute('aria-label','بحث شامل');b.onclick=()=>window.SKUX&&SKUX.openSearch();hero.appendChild(b)}
+function enhance(){apply();enhanceHome();paintTitle();paintRead();enhanceQuran();enhanceAudio();enhancePrayer();enhanceQibla();enhanceAdhkar();enhanceLists();enhanceDownloads();enhanceSettings();enhanceSearch();perf();
+ $$('.bottomnav a').forEach(a=>a.classList.toggle('active',a.dataset.route===route()||(route()==='quran'&&a.dataset.route==='quran')))}
+let queued=false;function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;enhance()})}
+new MutationObserver(queue).observe(document.getElementById('view')||document.body,{childList:true,subtree:false});
+addEventListener('hashchange',()=>{document.body.classList.remove('sk-focus');setTimeout(queue,80);setTimeout(queue,450)});
+document.addEventListener('keydown',e=>{
+ if(e.altKey&&['1','2','3','4','5','6'].includes(e.key)){e.preventDefault();location.hash=['#/home','#/quran','#/audio','#/hadith','#/adhkar','#/prayer'][+e.key-1]}
+ else if(e.key==='?'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){toast('Alt+1..6 للتنقل · Ctrl+K للبحث · Esc للإغلاق')}
+});
+let errAt=0;addEventListener('error',()=>{const now=Date.now();if(now-errAt>15000){errAt=now;toast('حدث خطأ غير متوقع، يمكنك متابعة الاستخدام أو تحديث الصفحة')}});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+ navigator.serviceWorker.register('sw.js').then(reg=>{
+  reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('يتوفر تحديث لسكينة — حدّث الصفحة لتطبيقه')})});
+ }).catch(()=>{});
+}
+queue();setTimeout(queue,600);
+})();
+</script>
+
 </body>
 </html>

@@ -1,12 +1,12 @@
 /* SAKINAH - service worker (GitHub Pages build) */
-const SHELL = 'sakinah-shell-v7';
+const SHELL = 'sakinah-shell-v12';
 const PACKS = 'sakinah-packs-v5';
 const SHELL_FILES = [
   './', './index.html', './manifest.webmanifest',
   './icons/appicon-a-32.png', './icons/appicon-a-180.png', './icons/appicon-a-192.png',
   './icons/appicon-a-384.png', './icons/appicon-a-512.png',
   './icons/appicon-a-maskable-192.png', './icons/appicon-a-maskable-512.png',
-  './assets/logo-square.jpg', './assets/logo-mark.png', './data/hadith/index.json',
+  './assets/logo-square.jpg', './assets/logo-mark.png', './assets/img/mosque-hero.jpg', './assets/img/kaaba-hero.jpg', './assets/img/arch-bg.jpg', './assets/img/tilawat-hero.jpg', './data/hadith/index.json',
 './assets/icons3d/quran-96.png',
   './assets/icons3d/quran-192.png',
   './assets/icons3d/hadith-96.png',
@@ -56,7 +56,13 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
       const c = await caches.open(SHELL);
-      return (await c.match('./index.html')) || fetch(req);
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) await c.put('./index.html', fresh.clone());
+        return fresh;
+      } catch (err) {
+        return (await c.match('./index.html')) || (await c.match('./')) || Response.error();
+      }
     })());
     return;
   }
@@ -65,12 +71,14 @@ self.addEventListener('fetch', e => {
     const packs = await caches.open(PACKS);
     const shell = await caches.open(SHELL);
     const hit = (await packs.match(req)) || (await shell.match(req));
-    if (hit) return hit;
-    try {
-      const res = await fetch(req);
+    const network = fetch(req).then(async res => {
       if (res && res.ok && /\/data\//.test(url.pathname)) await packs.put(req, res.clone());
       else if (res && res.ok) await shell.put(req, res.clone());
       return res;
+    });
+    if (hit) { e.waitUntil(network.catch(() => {})); return hit; }
+    try {
+      return await network;
     } catch (err) {
       if (/\/data\//.test(url.pathname)) {
         return new Response(JSON.stringify({ error: 'offline', path: url.pathname }), { status: 503, headers: { 'Content-Type': 'application/json' } });
