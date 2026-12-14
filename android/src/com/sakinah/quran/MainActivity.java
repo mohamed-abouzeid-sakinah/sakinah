@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.webkit.GeolocationPermissions;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -72,6 +73,42 @@ public class MainActivity extends Activity {
     /** Holds the WebView's geolocation prompt while Android asks the user. */
     private final GeolocationGate geoGate = new GeolocationGate();
 
+    /**
+     * Android 15 and newer draw every app edge to edge once it targets API 35
+     * or higher, so the status and navigation bars would sit on top of the
+     * page. Pad the WebView by the system bar and cutout insets instead, with
+     * the brand colour showing behind the bars. The sideload build targets API
+     * 34 and keeps its ordinary inset window, so this returns immediately
+     * there and that build looks exactly as it did.
+     */
+    private void applySystemBarInsets(final View root) {
+        if (getApplicationInfo().targetSdkVersion < 35) {
+            return;
+        }
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                int left, top, right, bottom;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    android.graphics.Insets bars = insets.getInsets(
+                            WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                    left = bars.left;
+                    top = bars.top;
+                    right = bars.right;
+                    bottom = bars.bottom;
+                } else {
+                    left = insets.getSystemWindowInsetLeft();
+                    top = insets.getSystemWindowInsetTop();
+                    right = insets.getSystemWindowInsetRight();
+                    bottom = insets.getSystemWindowInsetBottom();
+                }
+                web.setPadding(left, top, right, bottom);
+                return insets;
+            }
+        });
+        root.requestApplyInsets();
+    }
+
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -108,6 +145,8 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
+
+        applySystemBarInsets(root);
 
         // Both channels exist up front so they show in the system settings.
         Notifier.ensureChannel(this, Notifier.SOUND_ADHAN);
