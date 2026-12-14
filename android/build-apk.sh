@@ -16,8 +16,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$ROOT/.." && pwd)"
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/android-sdk}}"
 
-VERSION_NAME="1.3.3"
-VERSION_CODE="16"
+VERSION_NAME="1.3.4"
+VERSION_CODE="17"
 MIN_SDK="24"          # Android 7.0
 TARGET_SDK="34"       # Android 14
 APP_ID="com.sakinah.quran"
