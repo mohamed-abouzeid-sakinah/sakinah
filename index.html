@@ -1539,6 +1539,47 @@ body[data-route="quran"] .mushaf::after{content:none!important;display:none!impo
 body[data-route="quran"] #qtext .ayah{color:#2a2110!important}
 body[data-route="quran"] .mushaf-end{color:#5d4a1d!important}
 #sk-mini-player{display:none!important}
+/* ===== V3.2 — شاشة التفسير على ورق المصحف، وضبط تباين الحديث والأذكار ===== */
+/* نفس توكنز ورق المصحف (.mushaf) حرفيًا */
+body[data-route="tafsir"] .tf-aya-card{
+  background:radial-gradient(circle at 50% 0,rgba(212,175,55,.16),transparent 55%),linear-gradient(180deg,#fff9e9,#f4e7c3);
+  color:#2a2110;border:1px solid #b8912f;outline:1px solid rgba(184,145,47,.55);outline-offset:-5px;
+  border-radius:14px;padding:.85rem .9rem;box-shadow:0 10px 22px rgba(0,0,0,.3)
+}
+body[data-route="tafsir"] .tf-aya-card .n{color:#6f5510}
+body[data-route="tafsir"] .tf-aya{background:rgba(255,252,242,.75);border:1px solid rgba(184,145,47,.55);color:#2a2110}
+body[data-route="tafsir"] .tf-body{color:#2a2110}
+body[data-route="tafsir"] .tf-ref{color:#0b4a38}
+body[data-route="tafsir"] .tf-src{color:#6b5720;border-top:1px solid rgba(184,145,47,.45)}
+body[data-route="tafsir"] .tf-sel button{background:#f6ebcf;color:#2a2110;border:1px solid rgba(184,145,47,.6)}
+body[data-route="tafsir"] .tf-sel button[aria-pressed="true"]{background:#0b4a38;color:#f7efdb;border-color:#0b4a38}
+body[data-route="tafsir"] .tf-prog{background:rgba(184,145,47,.28)}
+body[data-route="tafsir"] .tf-prog>i{background:#0b4a38}
+body[data-route="tafsir"] .tf-chip{background:linear-gradient(160deg,#fff6df,#efe0ba);color:#2a2110;border:1px solid rgba(184,145,47,.65)}
+/* إخفاء الزر العائم (بحث/استكمال) في شاشات القراءة — نفس سلوك المصحف والتلاوات */
+body[data-route="tafsir"] #sk-quick-dock,body[data-route="hadith"] #sk-quick-dock,body[data-route="adhkar"] #sk-quick-dock{display:none!important}
+/* شيت التفسير المفتوح من المصحف — صفحة ورق داخل الشيت */
+.sheet .tf-wrap{
+  background:radial-gradient(circle at 50% 0,rgba(212,175,55,.16),transparent 55%),linear-gradient(180deg,#fff9e9,#f4e7c3);
+  color:#2a2110;border:1px solid #b8912f;border-radius:14px;padding:.85rem .9rem
+}
+.sheet .tf-wrap .tf-ref{color:#0b4a38}
+.sheet .tf-wrap .tf-aya{background:rgba(255,252,242,.75);border:1px solid rgba(184,145,47,.55);color:#2a2110}
+.sheet .tf-wrap .tf-body{color:#2a2110}
+.sheet .tf-wrap .tf-src{color:#6b5720;border-top:1px solid rgba(184,145,47,.45)}
+.sheet .tf-wrap .muted{color:#6b5720}
+.sheet .tf-wrap .btn.ghost{color:#0b4a38;border-color:rgba(11,74,56,.4);background:rgba(255,255,255,.45)}
+.sheet .tf-wrap .tf-sel button{background:#f6ebcf;color:#2a2110;border:1px solid rgba(184,145,47,.6)}
+/* نصوص ثانوية على الورق — تباين أعلى */
+body[data-route="hadith"] .card .muted,body[data-route="adhkar"] .card .muted,body[data-route="tafsir"] .card .muted{color:#6b5720}
+body[data-route="hadith"] .card .table th{color:#6b5720}
+/* أقراص العدّاد داخل بطاقات الأذكار والحديث */
+body[data-route="adhkar"] .card .pill,body[data-route="hadith"] .card .pill{background:rgba(11,74,56,.94);color:#f3d98b;border-color:rgba(184,145,47,.55)}
+/* أسهم القوائم وزر المفضلة على الورق */
+body[data-route="hadith"] .item .chev,body[data-route="quran"] .item .chev,body[data-route="library"] .item .chev{color:#6f5510}
+body[data-route="hadith"] .item small,body[data-route="quran"] .item small,body[data-route="library"] .item small{color:#6b5720}
+body[data-route="hadith"] .sk-fav-btn,body[data-route="quran"] .sk-fav-btn,body[data-route="library"] .sk-fav-btn,body[data-route="tafsir"] .sk-fav-btn{color:#8a6a12;border-color:rgba(11,74,56,.35);background:rgba(255,255,255,.45)}
+
 </style>
   
 <link rel="manifest" href="manifest.webmanifest">
@@ -1605,10 +1646,10 @@ body[data-route="quran"] .mushaf-end{color:#5d4a1d!important}
     <script>
 /* ختم البناء — يُولَّد آلياً بواسطة tools/stamp-build.mjs */
 window.SK_BUILD = {
-  version: '1.3.2',
+  version: '1.3.3',
   date: '2026-12-14',
   dateAr: '١٤ ديسمبر ٢٠٢٦',
-  commit: 'e8ecc00',
+  commit: '947cf8c',
   fingerprint: '0dedb244'
 };
 
@@ -2556,6 +2597,8 @@ window.SK_BUILD = {
   const P = window.SK_PRAYER;
 
   // ---------------- HADITH ----------------
+  // أسماء الأبواب تأتي من المصدر بالإنجليزية؛ نعرضها عربية برقم الباب
+  const secLabel = (sec, ord) => /[\u0600-\u06FF]/.test(String(sec && sec.name || '')) ? sec.name : ('الباب ' + ar(ord));
   route('hadith', async (parts, query) => {
     const idx = await loadJSON('data/hadith/index.json');
     if (!parts[0]) {
@@ -2589,7 +2632,7 @@ window.SK_BUILD = {
       <form class="searchbar" onsubmit="SKH.find(this,'${meta.id}')"><input type="search" name="q" placeholder="ابحث داخل الكتاب"><button class="btn primary sm">بحث</button></form>
       <div class="tabs">
         <a class="btn sm ${!secFilter ? 'active' : ''}" href="#/hadith/${meta.id}">الكل</a>
-        ${pack.sections.slice(0, 30).map(s => `<a class="btn sm ${+secFilter === s.id ? 'active' : ''}" href="#/hadith/${meta.id}?sec=${s.id}">${esc(s.name)}</a>`).join('')}
+        ${pack.sections.slice(0, 30).map((s, si) => `<a class="btn sm ${+secFilter === s.id ? 'active' : ''}" href="#/hadith/${meta.id}?sec=${s.id}">${esc(secLabel(s, si + 1))}</a>`).join('')}
       </div>
       <div class="list">${slice.map(h => `<a class="item" href="#/hadith/${meta.id}/${h.n}">
         <span class="num">${ar(h.n)}</span>
@@ -2605,15 +2648,16 @@ window.SK_BUILD = {
     const h = pack.hadiths.find(x => x.n === n);
     if (!h) return '<div class="card"><h2>الحديث غير موجود</h2></div>';
     const sec = pack.sections.find(s => s.id === h.sec);
+    const secTxt = sec ? secLabel(sec, pack.sections.indexOf(sec) + 1) : '';
     const grades = h.g && h.g.length ? h.g.map(g => `<tr><td>${esc(g.by)}</td><td>${esc(g.grade)}</td></tr>`).join('') : '';
     return `<div class="section"><div class="row between"><div><h1>${esc(pack.meta.name)} · ${ar(h.n)}</h1>
-      <small class="muted">${sec ? esc(sec.name) : ''}</small></div><a class="btn sm" href="#/hadith/${meta.id}">رجوع</a></div></div>
+      <small class="muted">${esc(secTxt)}</small></div><a class="btn sm" href="#/hadith/${meta.id}">رجوع</a></div></div>
       <div class="card"><div class="verses">${esc(h.t)}</div></div>
       <div class="section"><h2>الحكم والتخريج <span class="line"></span></h2>
         <div class="card">
           ${grades ? `<table class="table"><tr><th>العالم</th><th>الحكم</th></tr>${grades}</table>` : '<div class="notice">لا يذكر المصدر حكمًا لهذا الحديث. الكتاب نفسه: ' + esc(pack.meta.name) + '، ولم يُنسب حكم لأحد دون دليل.</div>'}
           <div class="hr"></div>
-          <small class="muted">المصدر: ${esc(pack.meta.sourceName)} · ترقيم ${ar(h.n)} · <a href="https://sunnah.com/${meta.id}:${h.n}" target="_blank" rel="noopener">sunnah.com</a></small>
+          <small class="muted">المصدر: ${esc(pack.meta.name)} · ترقيم ${ar(h.n)} · <a href="https://sunnah.com/${meta.id}:${h.n}" target="_blank" rel="noopener">sunnah.com</a></small>
         </div></div>
       <div class="section"><h2>الشرح <span class="line"></span></h2>
         <div class="card"><div class="notice bad"><b>غير معتمد — يحتاج مصدرًا مرخصًا.</b><br>نصوص الشروح (كشرح النووي وفتح الباري) لم تُضمَّن بعد لعدم التحقق من ترخيص رقمي يسمح بإعادة التوزيع. لا يُعرض شرح مولَّد.</div></div></div>
@@ -3093,8 +3137,8 @@ window.SK_BUILD = {
       <div class="section"><h2>تطبيق أندرويد <span class="line"></span></h2>
         <div class="card">
           <b>سكينة لأندرويد</b>
-          <div class="muted" style="font-size:.8rem;margin:.2rem 0 .7rem">الإصدار 1.3.2 · <span style="unicode-bidi:isolate">14.3 م.ب</span> · <span dir="ltr" style="unicode-bidi:isolate">APK</span></div>
-          <a class="btn primary block" href="download/sakinah-1.3.2.apk" download onclick="try{SKStats.download()}catch(e){}">تحميل التطبيق</a>
+          <div class="muted" style="font-size:.8rem;margin:.2rem 0 .7rem">الإصدار 1.3.3 · <span style="unicode-bidi:isolate">14.3 م.ب</span> · <span dir="ltr" style="unicode-bidi:isolate">APK</span></div>
+          <a class="btn primary block" href="download/sakinah-1.3.3.apk" download onclick="try{SKStats.download()}catch(e){}">تحميل التطبيق</a>
           <p class="muted" style="font-size:.74rem;margin-top:.6rem">بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر.</p>
           <p class="muted" data-sk-stats hidden style="font-size:.72rem;margin-top:.5rem;text-align:center"></p></div></div>
       <div class="section"><h2>كتب الحديث <span class="line"></span></h2>
