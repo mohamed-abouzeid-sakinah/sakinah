@@ -1,5 +1,5 @@
 /* SAKINAH - service worker (GitHub Pages build) */
-const SHELL = 'sakinah-shell-v12';
+const SHELL = 'sakinah-shell-v13';
 const PACKS = 'sakinah-packs-v5';
 const SHELL_FILES = [
   './', './index.html', './manifest.webmanifest',
